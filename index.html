@@ -171,7 +171,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #title .menu{position:relative;padding:0 var(--gr) calc(18px + env(safe-area-inset-bottom,0px)) var(--gl);display:flex;flex-direction:column;gap:10px}
 #title .tag{font-weight:800;text-align:center;font-size:clamp(13px,3.9cqw,16px);color:#ffe9d2;text-shadow:0 2px 8px #000}
 #title .foot{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mut)}
-.age{position:absolute;left:var(--gl);top:12px;font-weight:900;font-size:12px;border:2px solid #fff;border-radius:8px;padding:2px 6px;opacity:.85}
 
 /* телефон в прологе */
 #phone{position:absolute;inset:0;z-index:8;background:#000;display:flex;flex-direction:column}
@@ -634,7 +633,6 @@ const CATALOG = {
   ],
   "giftcode": { "name": "Подарить игру другу", "price": 599 },
   "legal": {
-    "age": "Мне есть 18 лет",
     "waiver": "Хочу получить доступ сразу и понимаю, что теряю право отказаться от покупки в течение 14 дней"
   }
 }
@@ -4226,7 +4224,7 @@ function title() {
   Snd.music('title');
   const t = $('#title'), a = Eco.a, nE = openedN();
   t.hidden = false; t.style.backgroundImage = `url(${A('cg_title')})`;
-  t.innerHTML = `<div class="age">18+</div><div class="logo"><small>Свидание с</small><b>Крис</b></div>
+  t.innerHTML = `<div class="logo"><small>Свидание с</small><b>Крис</b></div>
     <div class="menu"><div class="tag">Она ответила на твоё сообщение.<br>Один вечер в Барселоне. ${TOTAL_E} концовок. Второй эпизод скоро.</div>
     ${RUN ? `<button class="btn" id="t-cont">Продолжить вечер</button><button class="btn alt" id="t-new">Новый вечер <small>${Eco.eveTag()}</small></button>` : `<button class="btn" id="t-new">${meta.runs ? 'Новый вечер' : 'Начать вечер'} <small>${Eco.eveTag()}</small></button>`}
     <div class="row"><button class="btn alt" id="t-gal">Концовки ${nE}/${TOTAL_E}</button><button class="btn alt spinb${spinReady() ? ' ready' : ''}" id="t-spin">${spinReady() ? 'Колесо дня' : `${ic('gem')} ${Eco.vip() ? '∞' : a.gems}`}</button></div>
