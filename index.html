@@ -534,6 +534,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .shr{width:62%;align-self:center;border-radius:16px;box-shadow:0 14px 40px #000a;flex:none}
 a.btn{text-decoration:none;box-sizing:border-box}
 .tabs.t4 button{font-size:10.5px;padding:8px 2px}
+.pol{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-weight:800;font-size:15px;color:var(--cream);background:rgba(255,244,230,.08);border-radius:14px;padding:13px 14px;overflow:hidden;border:2px solid transparent}
+.pol i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,216,132,.2);border-radius:12px 0 0 12px;transition:width .6s}
+.pol span,.pol b{position:relative} .pol b{color:var(--gold)} .pol.me{border-color:var(--gold)} .pol[disabled]{opacity:1}
 .sp.bear::after{content:"🧸";position:absolute;left:0;bottom:7%;translate:-185% 0;font-size:clamp(70px,26cqw,120px);filter:drop-shadow(0 8px 10px #0008);pointer-events:none}
 </style>
 
@@ -1789,30 +1792,8 @@ ch4: [
 /* ───────── ДОПСЦЕНЫ (решение Павла 29.11) ─────────
    Маленькие сцены за 2 алмаза. Купил один раз — открыта навсегда и в следующих вечерах идёт бесплатно.
    На шкалы, флаги и концовки не влияют: это только контент («деньги не покупают её расположение»).
-   Ставятся шагом { extra: 'id' } только на верхнем уровне сцены. Тексты выдуманы — Кристине проверить. */
-x_dance: [
-  ['n', 'У фонтана садится гитарист и начинает что-то медленное. Крис останавливается на полуслове.'],
-  ['k', 'excited', 'О нет. Это же моя песня. Пойдём.'],
-  ['me', 'Куда?'],
-  ['k', 'hand', 'Танцевать. Прямо тут. Не смотри так, нас тут никто не знает.'],
-  ['n', 'Ты не умеешь. Она, как выясняется, тоже. Вы топчетесь по кругу и наступаете друг другу на ноги.'],
-  ['k', 'laugh', 'Ты ведёшь или я? Кто-то из нас должен вести!'],
-  ['n', 'Туристы снимают вас на телефоны. Старушка на скамейке показывает большой палец.'],
-  ['k', 'shy', 'Всё, хватит. А то я привыкну.'],
-  ['n', 'Гитарист кивает вам, как старым знакомым.'],
-  { ret: true },
-],
-x_stars: [
-  ['n', 'На соседних столиках гасят свечи. Над крышей проступает небо.'],
-  ['k', 'dreamy', 'Смотри. Вон та, яркая. В детстве я думала, что это моя личная звезда.'],
-  ['me', 'А теперь?'],
-  ['k', 'smile', 'А теперь знаю, что это самолёт на Майорку. Но привычка осталась.'],
-  ['n', 'Она запрокидывает голову. Ты смотришь не на небо.'],
-  ['k', 'shy', 'Ты не туда смотришь.'],
-  ['me', 'Туда.'],
-  ['k', 'flirt', 'Ладно. Засчитано.'],
-  { ret: true },
-],
+   Ставятся шагом { extra: 'id' } только на верхнем уровне сцены.
+   Сами тексты лежат в src/extras/<сцена>.js (STORY.x_dance = [...]): в сборке с сервером их в странице нет. */
 ch4_marta: [
   ['n', 'Телефон вздрагивает. Сообщение от Марты: «Ну что, Крис тебя ещё не утомила? Мы с ней поспорили, что ты не решишься позвать нас обеих 😏»'],
   { choice: { id: 'c4_marta', title: 'Сообщение Марты', opts: [
@@ -2246,9 +2227,39 @@ toxic: [
 ],
 
 };
+/* Допсцена «Танец на площади». Лежит отдельно от story2.js: в сборке с сервером (./build.sh server) этого файла в странице нет,
+   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить. */
+STORY.x_dance = [
+  ['n', 'У фонтана садится гитарист и начинает что-то медленное. Крис останавливается на полуслове.'],
+  ['k', 'excited', 'О нет. Это же моя песня. Пойдём.'],
+  ['me', 'Куда?'],
+  ['k', 'hand', 'Танцевать. Прямо тут. Не смотри так, нас тут никто не знает.'],
+  ['n', 'Ты не умеешь. Она, как выясняется, тоже. Вы топчетесь по кругу и наступаете друг другу на ноги.'],
+  ['k', 'laugh', 'Ты ведёшь или я? Кто-то из нас должен вести!'],
+  ['n', 'Туристы снимают вас на телефоны. Старушка на скамейке показывает большой палец.'],
+  ['k', 'shy', 'Всё, хватит. А то я привыкну.'],
+  ['n', 'Гитарист кивает вам, как старым знакомым.'],
+  { ret: true },
+];
+/* Допсцена «Звёзды над крышей». Лежит отдельно от story2.js: в сборке с сервером (./build.sh server) этого файла в странице нет,
+   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить. */
+STORY.x_stars = [
+  ['n', 'На соседних столиках гасят свечи. Над крышей проступает небо.'],
+  ['k', 'dreamy', 'Смотри. Вон та, яркая. В детстве я думала, что это моя личная звезда.'],
+  ['me', 'А теперь?'],
+  ['k', 'smile', 'А теперь знаю, что это самолёт на Майорку. Но привычка осталась.'],
+  ['n', 'Она запрокидывает голову. Ты смотришь не на небо.'],
+  ['k', 'shy', 'Ты не туда смотришь.'],
+  ['me', 'Туда.'],
+  ['k', 'flirt', 'Ладно. Засчитано.'],
+  { ret: true },
+];
 /* ====== ЗАПИСИ КРИСТИНЫ: черновики текстов ======
    Всё, что Кристина должна записать сама (голосовые, фото, видео). Пока записей нет, игра показывает текст черновика
-   с пометкой «запись скоро». Когда запись готова — вписать путь в file, и игра начнёт её проигрывать.
+   с пометкой «запись скоро». Когда запись готова — положить файл в папку media/ рядом с index.html и вписать в file
+   путь вида 'media/<код>.<расширение>' (например 'media/end_block.m4a', 'media/w1.jpg'). В assets/ не класть:
+   сервер отдаёт media/ только тем, кому запись положена (thanks_* — есть тариф; end_*, w*, p* — запись открыта;
+   g_* — подарок куплен; b* — тариф «Меценат»).
    Из этого файла собирается список для Кристины: node tools/records.mjs → design/ЗАПИСИ-КРИСТИНЫ.md.
    kind: voice — голосовое, photo — фото, video — видео. t — черновик текста или описание кадра. Без откровенного. */
 const KRIS_REC = {
@@ -2458,6 +2469,17 @@ window.KD_BACKEND = {
       patrons: ['Дима', 'alex_bcn', ...(a.tier === 'patron' ? [(a.name && a.name.text) || 'Ты'] : [])] };
   },
   async setName(n) { a.name = { text: String((n && n.text) || '').slice(0, 24), public: !!(n && n.public) }; save(); return { acct: pub() }; },
+
+  /* допсцена: в прототипе текст уже лежит в странице; сервер здесь загружает файл сцены тем, у кого она открыта */
+  async scene(id) { if (!isVip(a.tier) && !a.scenes[id]) throw new Error('нет доступа'); },
+
+  /* голосование меценатов: раз в месяц, голосуют те, кто дарил подарки в этом месяце. В прототипе вопрос выдуман. */
+  async poll() {
+    const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), P = { id: 'proto1', q: 'Что Крис наденет в Париже?', options: [{ id: 'a', text: 'Красный берет' }, { id: 'b', text: 'Плащ и зонт' }, { id: 'c', text: 'Платье в горошек' }] };
+    const mine = (a.votes || {})[P.id] || null, res = { a: 12, b: 7, c: 9 }; if (mine) res[mine]++;
+    return { ...P, mine, canVote: a.gifts.some(g => g.ts >= m0), results: mine ? res : null, ends: new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime() };
+  },
+  async vote(optionId) { const p = await this.poll(); if (p.canVote && !p.mine && p.options.some(o => o.id === optionId)) { (a.votes = a.votes || {})[p.id] = optionId; save(); } return this.poll(); },
 
   track(ev, data) { try { const l = get('events', []); l.push([Date.now(), ev, data || null]); set('events', l.slice(-300)); } catch (e) {} },
 
@@ -3212,9 +3234,16 @@ const MAX_OFFERS = 2;
 let NAMED = {};
 const loadNamed = () => BK.hall().then(h => { NAMED = h.named || {}; }).catch(() => {});
 async function extraScene(id, tok) {
-  const X = EXTRAS[id]; if (!X || !STORY[X.scene]) return;
-  const play = () => { S.stack.push({ label: X.scene, i: 0 }); return 'jump'; };
-  if (Eco.vip() || Eco.a.scenes[id]) { floatChip('Допсцена', 'var(--gold)'); return play(); }
+  const X = EXTRAS[id]; if (!X) return;
+  /* С сервером текста сцены в странице нет: его отдаёт BK.scene(id) тем, у кого сцена открыта. Не пришёл — сцену не показываем. */
+  const ready = async () => { if (!STORY[X.scene] && BK.scene) { try { await BK.scene(id); } catch (e) {} } return !!STORY[X.scene]; };
+  const play = async fresh => {
+    const ok = await ready(); if (tok !== runTok) return 'dead';
+    if (!ok) { if (fresh) toast(`${ic('heart')}<div><small>Допсцена куплена</small>Она откроется, когда появится связь</div>`); return; }
+    if (!fresh) floatChip('Допсцена', 'var(--gold)');
+    S.stack.push({ label: X.scene, i: 0 }); return 'jump';
+  };
+  if (Eco.vip() || Eco.a.scenes[id]) return play(false);
   if ((S.offers || 0) >= MAX_OFFERS) return;
   S.offers = (S.offers || 0) + 1;
   $('#dialog').hidden = true;
@@ -3231,7 +3260,7 @@ async function extraScene(id, tok) {
     render();
   });
   if (tok !== runTok) return 'dead';
-  return yes ? play() : undefined;
+  return yes ? play(true) : undefined;
 }
 async function loop(tok) {
   while (tok === runTok) {
@@ -4138,6 +4167,7 @@ function menu() {
       <div class="row"><button class="btn alt" id="mn-snd">${ic(meta.mute ? 'mute' : 'snd')} Звук: ${meta.mute ? 'выкл' : 'вкл'}</button>
       ${['anime', 'pixel'].some(ALT_OK) ? `<button class="btn alt" id="mn-art">Рисовка: ${ART_NAME[artNow()]}</button>` : ''}</div>
       <button class="btn alt" id="mn-code">Подарить игру другу <small>${eur(CATALOG.giftcode.price)}</small></button>
+      ${BK.account ? '<button class="btn alt" id="mn-acc">Аккаунт и вход на другом устройстве</button>' : ''}
       <button class="btn alt" id="mn-coach">Показать подсказки заново</button>
       <button class="btn alt" id="mn-home">Выйти на заставку</button>
       <span style="flex:1"></span>
@@ -4158,11 +4188,12 @@ function menu() {
     $('#mn-hall').onclick = () => { Snd.sfx('tap'); hallScreen(); };
     $('#mn-code').onclick = async () => {
       Snd.sfx('tap');
-      if (!(await confirmBox('Подарить игру другу', `Подарочный код на тариф «Свидание» за ${eur(CATALOG.giftcode.price)}. Друг вводит код и играет со своего телефона.`, `Купить код за ${eur(CATALOG.giftcode.price)}`))) return;
+      if (BK.mode === 'local' && !(await confirmBox('Подарить игру другу', `Подарочный код на тариф «Свидание» за ${eur(CATALOG.giftcode.price)}. Друг вводит код и играет со своего телефона.`, `Купить код за ${eur(CATALOG.giftcode.price)}`))) return;
       const r = await BK.buy('giftcode'); if (!r.ok) return;
       BK.track('buy', { sku: 'giftcode' });
       await confirmBox('Код для друга', `<b style="font-size:26px;letter-spacing:.06em">${esc(r.code)}</b><br>${r.mock ? 'Прототип: код ненастоящий.' : 'Отправь его другу. Код одноразовый.'}`, 'Готово');
     };
+    if ($('#mn-acc')) $('#mn-acc').onclick = async () => { Snd.sfx('tap'); try { await BK.account(); Eco.set(await BK.init()); } catch (e) {} if (rebind === render && !ov.hidden) render(); };
     $('#mn-home').onclick = () => { ov.hidden = true; title(); };
     $('#mn-coach').onclick = () => { meta.coach = 0; meta.coachTabs = 0; meta.coach2 = 0; saveMeta(); ov.hidden = true; if (inGame()) { meta.coach = 1; saveMeta(); coach(COACH_INTRO); } else toast(`${ic('heart')}<div><small>Подсказки</small>Покажутся снова в начале свидания</div>`); };
     if ($('#mn-dev')) $('#mn-dev').onclick = () => { const o = ['date', 'vip', 'patron'], t = o[(o.indexOf(a.tier) + 1) % 3]; Eco.set(BK.dev.setTier(t)); drawBadges(); render(); };
@@ -4280,9 +4311,10 @@ function giftShop() {
     }
     async function give(sku) {
       const g = GIFT_ALL[sku.split(':')[1]];
-      if (!(await confirmBox(`${g.em} ${g.name}`, `${eur(g.price)}. Подарок не влияет на сюжет.`, `Подарить за ${eur(g.price)}`))) return;
+      /* в прототипе спрашиваем, чтобы не подарить случайно; с сервером подтверждением служит его окно оплаты */
+      if (BK.mode === 'local' && !(await confirmBox(`${g.em} ${g.name}`, `${eur(g.price)}. Подарок не влияет на сюжет.`, `Подарить за ${eur(g.price)}`))) return;
       const r = await BK.buy(sku, await nameOpts());
-      if (!r.ok) { toast(`${ic('heart')}<div><small>Подарок</small>${r.reason === 'stock' ? 'Этот тираж уже разобрали' : 'Оплата не прошла'}</div>`); return; }
+      if (!r.ok) { if (r.reason === 'stock') toast(`${ic('heart')}<div><small>Подарок</small>Этот тираж уже разобрали</div>`); return; }   // закрыл окно оплаты — остаёмся где были
       Eco.set(r.acct); BK.track('gift', { id: g.id, price: g.price });
       if (g.id === 'bear' && here) { S.f.bear = true; const sp = $('.sp[data-id="kris"]'); if (sp) sp.classList.add('bear'); }
       await giftScene(g, r.mock);
@@ -4321,6 +4353,7 @@ function hallScreen(opt = {}) {
       <div class="feed">${H.feed.slice(0, 4).map(feedLine).join('')}</div>
       <button class="btn gold" id="h-gift">🎁 Угостить Крис</button>
       <button class="btn alt" id="h-name">Моя подпись: ${Eco.a.name && Eco.a.name.text ? esc(Eco.a.name.text) : 'не задана'}</button>
+      ${BK.poll ? '<button class="btn alt" id="h-poll">Голосование: что будет во втором эпизоде</button>' : ''}
       <button class="btn alt" id="h-cred">Титры</button>
       ${up ? `<button class="btn alt" id="h-pat">Стать меценатом <small>${eur(up)}</small></button><p class="small">${CATALOG.tiers.patron.desc}.</p>` : ''}
       ${H.mock ? '<p class="small proto">Прототип: имена и места выдуманы.</p>' : ''}`}</div>`;
@@ -4332,9 +4365,33 @@ function hallScreen(opt = {}) {
     $('#h-gift').onclick = async () => { Snd.sfx('tap'); await giftShop(); reload(); };
     $('#h-name').onclick = async () => { Snd.sfx('tap'); const v = await askName(); if (!v) return; const r = await BK.setName({ text: v.name, public: v.public }); Eco.set(r.acct); reload(); };
     $('#h-cred').onclick = () => { Snd.sfx('tap'); credits(H); };
+    if ($('#h-poll')) $('#h-poll').onclick = () => { Snd.sfx('tap'); pollScreen(); };
   }
   render(); reload();
   return fin;
+}
+/* Голосование меценатов (п. 8): раз в месяц те, кто дарил подарки в этом месяце, выбирают деталь второго эпизода. Вопрос приходит с сервера. */
+async function pollScreen() {
+  const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
+  let P, busy = false;
+  function render() {
+    rebind = render;
+    const tot = P && P.results ? Math.max(1, Object.values(P.results).reduce((a, b) => a + b, 0)) : 0;
+    const days = P && P.ends ? Math.max(0, Math.ceil((P.ends - Date.now()) / 86400000)) : 0;
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Голосование меценатов</div>
+      ${P === undefined ? '<h3>Второй эпизод</h3><p>Загружаю…</p>' : !P ? '<h3>Второй эпизод</h3><p>Сейчас голосования нет. Новое появляется раз в месяц.</p>' : `<h3>${esc(P.q)}</h3>
+      <p class="small">Раз в месяц те, кто дарил Крис подарки в этом месяце, выбирают деталь второго эпизода.${days ? ` До конца: ${days} дн.` : ''}</p>
+      <div class="list">${P.options.map(o => { const n = P.results ? (P.results[o.id] || 0) : 0, pc = P.results ? Math.round(n * 100 / tot) : 0;
+        return `<button class="pol${P.mine === o.id ? ' me' : ''}" data-o="${esc(o.id)}"${P.canVote && !P.mine ? '' : ' disabled'}><i style="width:${pc}%"></i><span>${esc(o.text)}</span>${P.results ? `<b>${pc}%</b>` : ''}</button>`; }).join('')}</div>
+      ${P.mine ? '<p class="small">Твой голос учтён. Спасибо.</p>' : P.canVote ? '<p class="small">Нажми на вариант. Голос один, поменять нельзя.</p>'
+        : '<p>Голосуют те, кто дарил Крис подарки в этом месяце.</p><button class="btn gold" id="pl-gift">🎁 Угостить Крис</button>'}`}
+      ${BK.mode === 'local' ? '<p class="small proto">Прототип: вопрос и голоса выдуманы.</p>' : ''}</div>`;
+    ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
+    ov.querySelectorAll('[data-o]').forEach(b => b.onclick = async () => { if (busy) return; busy = true; Snd.sfx('good'); try { P = await BK.vote(b.dataset.o); BK.track('vote', { id: P && P.id }); } catch (e) {} busy = false; if (rebind === render && !ov.hidden) render(); });
+    const g = $('#pl-gift'); if (g) g.onclick = async () => { Snd.sfx('tap'); await giftShop(); load(); };
+  }
+  const load = async () => { try { P = await BK.poll(); } catch (e) { P = null; } if (rebind === render && !ov.hidden) render(); };
+  render(); load();
 }
 function credits(H) {
   const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
