@@ -427,6 +427,40 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .wheel .wd b span{position:absolute;top:12%;left:0;translate:-50% 0;font-family:var(--f-logo);font-weight:400;font-size:clamp(20px,6.5cqw,28px);color:#1b1220}
 .wheel .wp{position:absolute;left:50%;top:-14px;translate:-50% 0;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #fff4e6;filter:drop-shadow(0 3px 4px #000a)}
 .spinb.ready{background:linear-gradient(90deg,#ffd884,#ff9f6b);color:#3a2a10;box-shadow:0 6px 0 #b8762e}
+/* ===== кат-сцена «Ночное море»: кино-рамка, синий цвет, зерно, искры, субтитры ===== */
+#csv{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#020814;overflow:hidden}
+#stage.cs #csv{opacity:1}
+#csv .csi{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease}
+#csv .csi.on{opacity:1;animation:kb 16s ease-out forwards}
+#csv .csi.on.near{animation:kbn 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-1.5%)}}
+@keyframes kbn{from{transform:scale(1.04)}to{transform:scale(1.2)}}
+#csv .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 38%,rgba(0,4,18,.78) 100%),linear-gradient(180deg,rgba(60,140,220,.10),rgba(0,18,60,.22))}
+#csv .grain{position:absolute;inset:-60%;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>");opacity:.14;mix-blend-mode:overlay;animation:grain .45s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-2%)}100%{transform:translate(0,0)}}
+#csv canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#csv .bar{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.1s cubic-bezier(.2,.8,.2,1);z-index:3}
+#csv .bar.t{top:0} #csv .bar.b{bottom:0}
+#stage.cs #csv .bar{height:8.5%}
+#csv .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(210,240,255,.85),rgba(120,190,255,.2) 60%,transparent);opacity:0;z-index:2}
+#csv .flash.go{animation:csflash 1.6s ease-out}
+@keyframes csflash{15%{opacity:1}100%{opacity:0}}
+#stage.cs #hud,#stage.cs #vibe{opacity:0;pointer-events:none}
+.kflash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 38%,rgba(255,200,215,.85),rgba(255,140,170,.25) 55%,transparent 75%);animation:csflash 1.3s ease-out forwards;opacity:0}
+#stage.cs #sprites,#stage.cs #vig{opacity:0}
+#stage.cs #dialog{padding-bottom:calc(8.5% + 6px)}
+#stage.cs #dialog .box{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:center;padding:6px 10px 14px}
+#stage.cs #text{min-height:0;color:#eef8ff;text-shadow:0 2px 10px #000,0 0 26px rgba(0,30,80,.95);font-weight:700;font-size:clamp(15px,4.4cqw,19px)}
+#stage.cs #dialog[data-w="n"] #text{color:#bfe3ff}
+#stage.cs #name{position:static;display:inline-block;margin-bottom:4px;background:rgba(130,205,255,.16);color:#cfeeff;box-shadow:none;font-size:11.5px;padding:2px 10px}
+#stage.cs #dialog[data-w="n"] #name{display:none}
+#stage.cs #next{right:calc(50% - 7px);bottom:0}
+#stage.cs #choices{background:linear-gradient(180deg,transparent,rgba(0,6,22,.9) 28%);padding-bottom:calc(8.5% + 10px)}
+#stage.cs #choices .ttl{color:#a8dbff}
+#stage.cs #choices .ttl::after{background:linear-gradient(90deg,rgba(168,219,255,.6),transparent)}
+#stage.cs .opt{background:rgba(10,26,52,.66);color:#e8f5ff;border:1px solid rgba(160,215,255,.36);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#stage.cs .opt.key{border-color:rgba(255,216,132,.7);color:#fff3d6}
+#stage.cs .mtabs{background:rgba(6,18,40,.6)}
 @media (prefers-reduced-motion:reduce){.sp.breath,.kbtn,#next.on{animation:none}}
 </style>
 
@@ -451,6 +485,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   <div id="sprites"></div>
   <div id="vig"></div>
   <div id="cg"></div>
+  <div id="csv"><div class="csi"></div><div class="csi"></div><div class="tint"></div><canvas></canvas><div class="grain"></div><div class="flash"></div><div class="bar t"></div><div class="bar b"></div></div>
   <canvas id="fx"></canvas>
 
   <header id="hud" class="off">
@@ -496,23 +531,25 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 const START = { sp: 8, tr: 10, fu: 12 };
 
-/* Пороги. Подобраны автоподбором tools/tune2.js 2026-11-29 (версия 0.3: правки Кристины) под цели из ПЛАН-v2.md §5. */
+/* Пороги. Подобраны автоподбором tools/tune2.js 2026-11-29 (0.3: правки Кристины, кат-сцена и четыре места для поцелуя) под цели из ПЛАН-v2.md §5. */
 const T = {
   coffeeSp: 12, danceSp: 34, hugSp: 55, fightTr: 22,
   kissSp: 61, handKissBonus: 4,
-  nightSp: 90, nightTr: 76,   // позовёт подняться
-  taxiTr: 54, secondTr: 72, secondSp: 81,
+  roofKiss: 81, roofLips: 90,   // ранний поцелуй в ресторане: ход появляется / в губы, а не в щёку
+  doorKissSp: 88, waitKiss: 8,   // поцелуй у двери; «ждать, пока она сама» — нужно на столько искры больше
+  nightSp: 91, nightTr: 85,   // позовёт подняться
+  taxiTr: 55, secondTr: 72, secondSp: 90,
   trioFu: 55, trioSp: 55,     // когда шутки «втроём» ей заходят
 };
 const STREAK = { every: 3, fx: { fu: 3, sp: 1 } };
 /* «Тяжёлый верх»: выше soft очков прирост умножается на k (минусы — без изменений). Без этого к концу вечера всё упиралось в 100. */
-const CURVE = { soft: 55, k: 0.36 };
+const CURVE = { soft: 64, k: 0.3 };
 /* Бонус за цельный образ: сколько искры даёт 1-й, 2-й, 3-й ответ подряд в той же манере. */
 const COMBO = [0, 1, 1, 2];
 /* Числа «Сигналов» у неё дома. Вероятность сигнала: зелёный = g0 + gM·импульс, красный = r0 − rM·импульс, остальное жёлтый.
    После удачного сближения она чуть притормаживает (afterUp к красному): ритм «шаг — пауза». Подбирались симулятором. */
-const SIG = { max: 9, strikes: 2, g0: .25, gM: .08, r0: 0.45, rM: .04, afterUp: 0.3, afterStrike: .15,
-  yUp0: 0.31, yUpM: .07, boostHold: .3, boostLaugh: .25, boostRed: .4, artTurn: 3, phoneTurn: 4, artMax: 3 };
+const SIG = { max: 7, strikes: 2, g0: .25, gM: .08, r0: 0.33, rM: .04, afterUp: 0.3, afterStrike: .15,
+  yUp0: 0.35, yUpM: .07, boostHold: .3, boostLaugh: .25, boostRed: .4, artTurn: 3, phoneTurn: 4, artMax: 3 };
 /* «Умно и вовремя» (совет Кристины): в ресторане умный ответ после ответа в другой манере даёт сверху искру и доверие. */
 const SMART_ROOF = { ch: 4, sp: 4, tr: 2 };
 
@@ -554,8 +591,8 @@ const CHAPTERS = [
   { n: 1, title: 'Один кофе', time: '17:00', place: 'Эль Борн', forks: ['c1_first', 'c1_order', 'c1_topic', 'c1_japan', 'c1_blog', 'c1_topic2', 'c1_mood', 'c1_pause'] },
   { n: 2, title: 'Готика', time: '18:40', place: 'Готический квартал', forks: ['c2_spy', 'c2_bet', 'c2_music', 'c2_marta1', 'c2_marta2', 'c2_martanum', 'c2_next', 'c2_walk', 'c2_wall'] },
   { n: 3, title: 'Фокус', time: '20:10', place: 'Королевская площадь', forks: ['c3_react', 'c3_hat'] },
-  { n: 4, title: 'Крыша', time: '21:30', place: 'Ресторан «Террат»', forks: ['c4_compl', 'c4_toast', 'c4_food', 'c4_fan', 'c4_real', 'c4_marta', 'c4_bill', 'c4_ice', 'c4_truth'] },
-  { n: 5, title: 'Ночное море', time: '23:50', place: 'Барселонета', forks: ['c5_sea', 'c5_cold', 'c5_flirt', 'c5_door'] },
+  { n: 4, title: 'Крыша', time: '21:30', place: 'Ресторан «Террат»', forks: ['c4_compl', 'c4_toast', 'c4_food', 'c4_fan', 'c4_real', 'c4_marta', 'c4_bill', 'c4_ice', 'c4_truth', 'c4_kiss'] },
+  { n: 5, title: 'Ночное море', time: '23:50', place: 'Барселонета', forks: ['c5_sea', 'c5_water', 'c5_stars', 'c5_close', 'c5_cold', 'c5_jkiss', 'c5_flirt', 'c5_dkiss', 'c5_door'] },
   { n: 6, title: 'Третий этаж без лифта', time: '00:40', place: 'Её квартира', forks: ['c6_arrive', 'c6_arrive2', 'c6_couch'] },
 ];
 
@@ -1622,6 +1659,7 @@ ch4_bill: [
     toxic: [
       { t: 'Из-за ленты, конечно. Хотел проверить, такая же ты в жизни. Не такая', tag: 'Разочаровать', inc: { toxic: 1 }, fx: { sp: -8, tr: -10 }, then: [ ['k', 'offended', 'Не такая. Поняла.'], { call: 'toxic' } ] },
     ] } } },
+  { if: S => S.sp >= T.roofKiss && !S.f.kissed, then: [ { call: 'roof_kiss' } ] },
   ['k', 'hand', 'Пойдём к морю. Мне надо кое-что проверить.'],
   { if: S => S.f.hand, then: [ ['n', 'Она берёт тебя за руку сама. Как на площади.'] ] },
   { summary: 4 },
@@ -1667,22 +1705,107 @@ ch5: [
   { show: 'kris', e: 'smile' },
   ['k', 'smile', 'Туфли — в руку. Правило пляжа.'],
   ['k', 'sad', 'Я прихожу сюда, когда не могу что-то решить.'],
-  { choice: { id: 'c5_sea', title: 'Море', opts: [
-    { t: 'Тогда в воду. Решишь там', tag: 'Смело', fx: { sp: 8, fu: 5 }, flag: 'swam', then: [
-      ['k', 'laugh', 'В одежде? Ты псих.'],
-      ['k', 'flirt', 'Отвернись. У меня в сумке футболка. Я сюда часто хожу.'] ] },
-    { t: 'Что решаешь?', tag: 'Спросить', fx: { tr: 6 }, flag: 'swam', then: [
-      ['k', 'smile', 'Тебя.'],
-      ['k', 'flirt', 'Пока счёт в твою пользу. Идём окунёмся, раз пришли. Отвернись.'] ] },
-    { t: 'Козырь: спеть ей. Без гитары, под волны', tag: 'Козырь', trump: 'guitar', fx: { sp: 6, fu: 3 }, flag: 'swam', then: [
-      ['n', 'Без гитары ты звучишь честнее. И фальшивее.'],
-      ['k', 'laugh', 'Море аплодирует. Я тоже. Идём в воду, Меладзе.'] ] },
-    { t: 'Ночью? Там медузы', tag: 'Осторожно', fx: { sp: -4, fu: -2 }, then: [
-      ['k', 'smile', 'Медузы спят. А ты — зря.'],
-      ['n', 'Она уходит в воду одна. Ты сторожишь туфли. Туфлям с тобой спокойно.'] ] },
+  ['k', 'flirt', 'Отвернись. У меня в сумке футболка. Я сюда часто хожу.'],
+  ['n', 'Ты отворачиваешься и считаешь до двадцати. На пятнадцати слышишь плеск.'],
+  { hide: 'kris' },
+  /* ── кат-сцена «Ночное море»: аниме, синий ночной цвет, кино-рамка, вид от первого лица ── */
+  { cs: true }, { music: 'sea' }, { csimg: 'call', wait: 1600 },
+  ['k', 'smile', 'Ну? Идёшь?'],
+  { choice: { id: 'c5_sea', title: 'Она зовёт в море', opts: [
+    { t: 'Иду', tag: 'Иду', fx: { sp: 5, tr: 3 }, flag: 'swam', then: [ ['n', 'Вода тёплая, как чай, про который забыли.'] ] },
+    { t: 'Обогнать её и нырнуть первым', tag: 'Смело', fx: { sp: 7, fu: 5 }, flag: 'swam', then: [ ['k', 'laugh', 'Эй! Так нечестно!'] ] },
+    { t: 'Козырь: запеть, пока бежишь в воду', tag: 'Козырь', trump: 'guitar', fx: { sp: 7, fu: 5 }, flag: 'swam', then: [
+      ['n', 'Без гитары ты звучишь честнее. И фальшивее.'], ['k', 'laugh', 'Море аплодирует. Я тоже, Меладзе!'] ] },
+    { t: 'Ночью? Там медузы', tag: 'Осторожно', fx: { sp: -4, fu: -2 }, then: [ ['k', 'smile', 'Медузы спят. А ты — зря.'] ] },
   ] } },
-  { hide: 'kris' }, { outfit: 'wet' },
-  { if: S => S.f.swam, then: [ { go: 'ch5_water' } ] },
+  { if: S => !S.f.swam, then: [ { cs: false }, { music: 'night' }, { outfit: 'wet' }, { go: 'ch5_sand' } ] },
+  { csimg: 'splash' },
+  ['k', 'laugh', 'Ну? Ты плавать пришёл или смотреть?'],
+  { choice: { id: 'c5_water', title: 'В воде', opts: [
+    { t: 'Брызнуть в ответ. Со всей силы', tag: 'Война брызг', fx: { fu: 7, sp: 3 }, then: [ ['k', 'laugh', 'А-а-а! Всё, это война!'], ['n', 'Вы брызгаетесь, пока не начинаете задыхаться от смеха.'] ] },
+    { t: 'Нырнуть и подплыть к ней под водой', tag: 'Нырнуть', fx: { sp: 6, tr: 2 }, flag: 'dove', then: [
+      { muffle: true }, { csimg: 'under', near: true, wait: 1500 },
+      ['n', 'Под водой тихо. Только сердце. Она открывает глаза и улыбается тебе — прямо там.'],
+      { muffle: false } ] },
+    { t: 'Просто плыть рядом', tag: 'Рядом', fx: { tr: 6 }, then: [ ['k', 'smile', 'С тобой спокойно. Даже в чёрной воде.'] ] },
+    { t: 'Подхватить её и подбросить', tag: 'Подбросить', then: [
+      { if: S => S.sp >= 60 || S.mood === 'fun', then: [ ['k', 'laugh', 'Ты ненормальный! Ещё!'], { fx: { fu: 8, sp: 4 } } ],
+        else: [ ['k', 'annoyed', 'Эй! Предупреждать надо.'], { fx: { tr: -4 } } ] } ] },
+  ] } },
+  { csimg: 'stars', wait: 1500 },
+  ['k', 'dreamy', 'Смотри, сколько звёзд. В городе их не видно.'],
+  ['k', 'smile', 'Знаешь, о чём я сейчас думаю?'],
+  { choice: { id: 'c5_stars', title: 'Под звёздами', opts: [
+    { t: 'Что этот вечер не должен кончаться', tag: 'Вечер', fx: { sp: 5, tr: 4 }, then: [ ['k', 'shy', 'Почти угадал.'] ] },
+    { t: 'О Вади-Рам. Там звёзды ещё ярче', tag: 'Её пустыня', key: 'travel', fan: true, fx: { sp: 6, tr: 7 }, then: [ ['k', 'surprised', '…Как ты это делаешь? Именно о ней.'] ] },
+    { t: 'Что вода холодная, а ты — нет', tag: 'Дерзко', fx: { sp: 6, fu: 2 }, then: [ ['k', 'laugh', 'Наглец.'], ['k', 'flirt', 'Но не ошибся.'] ] },
+    { t: '(Молча лечь на воду рядом с ней)', tag: 'Молча', fx: { tr: 6, sp: 2 }, then: [ ['n', 'Вы лежите на воде рядом. Её пальцы находят твои.'] ] },
+  ] } },
+  { csimg: 'exit', wait: 1500 },
+  ['n', 'Вы выходите из воды и хохочете над какой-то ерундой. Она оборачивается — и вы вдруг слишком близко.'],
+  { csimg: 'close', near: true, wait: 1400 },
+  ['k', 'shy', '…Ой.'],
+  ['n', 'Капли на ресницах. Она смотрит на твои губы. Секунда. Другая.'],
+  /* поцелуй №2 (главный): на выходе из воды */
+  { choice: { id: 'c5_close', title: 'Слишком близко', opts: [
+    { t: 'Поцеловать её', tag: 'Поцеловать', then: [ { call: 'kiss_sea' } ] },
+    { t: 'Ждать. Пусть решит сама', tag: 'Ждать', then: [
+      { if: S => S.sp >= T.kissSp + T.waitKiss && S.tr >= T.taxiTr, then: [ ['n', 'Она не выдерживает первой и тянется к тебе сама.'], { call: 'kiss_sea_ok' } ],
+        else: [ { csimg: 'refuse' }, ['k', 'laugh', 'Ну и чего ты ждёшь? Шучу!'], ['n', 'Она брызгает в тебя водой и отворачивается. Момент ушёл. Но не насовсем.'], { fx: { tr: 3 } } ] } ] },
+    { t: 'Накрыть её плечи курткой: «Ты дрожишь»', tag: 'Укрыть', fx: { tr: 6 }, flag: 'jacketEarly', then: [ ['k', 'smile', 'Ты как плед. Тёплый и надёжный.'] ] },
+    { t: 'Пошутить: «У тебя водоросль на ухе»', tag: 'Шутка', fx: { fu: 5, sp: -1 }, then: [ { csimg: 'refuse' }, ['k', 'laugh', 'Где?! Сними! Нет, стой, я сама!'] ] },
+  ] } },
+  { cs: false }, { music: 'night' }, { outfit: 'wet' },
+  { if: S => S.f.kissed, then: [ { show: 'kris', e: 'wow' } ], else: [ { show: 'kris', e: 'laugh' } ] },
+  { if: S => S.f.jacketEarly, then: [ ['k', 'jacket', 'Куртку не отдам. Даже не проси.'], { go: 'ch5_jk' } ] },
+  ['k', 'cold', 'Б-р-р. Вот теперь холодно.'],
+  C5_COLD,
+  { go: 'ch5_jk' },
+],
+/* поцелуй в море: мини-игра «держи и отпусти» прямо в кат-сцене */
+kiss_sea: [
+  ['n', 'Держи кнопку и отпусти в нужный момент.'],
+  { mini: 'kiss' },
+  { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [ { call: 'kiss_sea_ok' } ],
+    else: [ { csimg: 'refuse' },
+      { if: S => S.m.kiss === 'perfect', then: [ ['k', 'shy', 'Не сегодня. Но попытка красивая. Я её запомню.'] ],
+        else: [ { if: S => S.m.kiss === 'early', then: [ ['k', 'laugh', 'Тормози, гонщик! Я даже моргнуть не успела.'], { fx: { sp: -3 } } ],
+          else: [ ['k', 'laugh', 'Ты так серьёзно смотрел. Я решила, у меня что-то в зубах.'], { fx: { sp: -2 } } ] } ] } ] },
+  { ret: true },
+],
+kiss_sea_ok: [
+  { csimg: 'kiss', near: true, wait: 700 }, { csfx: 'kiss' },
+  ['n', 'Море замолчало. Или тебе показалось.'],
+  ['n', 'Поцелуй получился солёный и очень долгий.'],
+  { csimg: 'after', near: true, wait: 1300 },
+  { flag: 'kissed' }, { flag: 'kissSea' }, { fx: { sp: 6 } },
+  ['k', 'wow', '…Так. Это было не по плану. У меня вообще не было плана.'],
+  { ret: true },
+],
+/* поцелуй №3: в твоей куртке после моря, если в воде не случилось */
+ch5_jk: [
+  { if: S => S.f.kissed, then: [ { go: 'ch5_end' } ] },
+  ['n', 'Она кутается в твою куртку и смотрит снизу вверх. Близко. Опять.'],
+  { choice: { id: 'c5_jkiss', title: 'В твоей куртке', opts: [
+    { t: 'Притянуть её за воротник куртки и поцеловать', tag: 'Поцеловать', then: [ { call: 'kiss_jacket' } ] },
+    { t: 'Обнять и просто постоять так', tag: 'Обнять', fx: { tr: 5, sp: 2 }, then: [ ['n', 'Она утыкается носом тебе в плечо. Так стоят люди, у которых всё впереди.'] ] },
+    { t: '«Пойдём. Провожу тебя»', tag: 'Проводить', fx: { tr: 3 }, then: [ ['k', 'smile', 'Пойдём.'] ] },
+  ] } },
+  { go: 'ch5_end' },
+],
+kiss_jacket: [
+  ['n', 'Держи кнопку и отпусти в нужный момент.'],
+  { mini: 'kiss' },
+  { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [
+      { kissfx: true }, ['n', 'Куртка сползает с одного плеча. Никто её не поправляет.'], { cg: null },
+      { flag: 'kissed' }, { fx: { sp: 6 } }, ['k', 'wow', 'Второй раз за вечер ты делаешь то, чего не было в плане.'] ],
+    else: [ { if: S => S.m.kiss === 'perfect', then: [ ['n', 'Она мягко кладёт палец тебе на губы.'], ['k', 'shy', 'Не сегодня. Но попытка красивая.'] ],
+      else: [ ['k', 'laugh', 'Тормози, гонщик!'], ['n', 'Она целует тебя в щёку. Тоже результат.'], { fx: { sp: -2 } } ] } ] },
+  { ret: true },
+],
+/* кто не пошёл в воду: ждёт на песке, как в 0.2 */
+ch5_sand: [
+  ['n', 'Она уходит в воду одна. Ты сторожишь туфли. Туфлям с тобой спокойно.'],
   { show: 'kris', e: 'laugh' },
   ['k', 'laugh', 'Ой. Я тебя не видела. Давно стоишь?'],
   ['me', 'Минут двадцать. Охраняю туфли.'],
@@ -1693,68 +1816,12 @@ ch5: [
   C5_FLIRT,
   ['n', 'Она поворачивается к тебе. Сейчас. Держи кнопку и отпусти в нужный момент.'],
   { mini: 'kiss' },
-  /* порог поцелуя: T.kissSp, а если держались за руки (флаг hand) — на T.handKissBonus меньше */
   { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [
-      { kissfx: true },   // наезд на её лицо, потом второй кадр — губы совсем близко
-      ['n', 'Море замолчало. Или тебе показалось.'],
-      ['n', 'Поцелуй получился солёный и очень долгий.'],
-      { cg: null },
-      { flag: 'kissed' }, { fx: { sp: 6 } },
-      ['k', 'wow', '…Так. Это было не по плану. У меня вообще не было плана.'],
-    ], else: [
-      { if: S => S.m.kiss === 'perfect', then: [
-          ['n', 'Она мягко кладёт палец тебе на губы.'],
-          ['k', 'shy', 'Не сегодня. Но попытка красивая. Я её запомню.'],
-        ], else: [
-          { if: S => S.m.kiss === 'early', then: [
-              ['k', 'laugh', 'Тормози, гонщик! Я даже моргнуть не успела.'],
-              ['n', 'Она целует тебя в щёку. Момент был — и ты его обогнал.'],
-              { fx: { sp: -3 } },
-            ], else: [
-              ['n', 'Ты ждал слишком долго. Она отвела взгляд и засмеялась.'],
-              ['k', 'laugh', 'Ты так серьёзно смотрел. Я решила, у меня что-то в зубах.'],
-              { fx: { sp: -2 } },
-            ] },
-        ] },
-    ] },
-  { go: 'ch5_end' },
-],
-ch5_water: [
-  ['n', 'Вода тёплая, как чай, про который забыли. Вы брызгаетесь и ржёте над медузой, которая оказалась пакетом.'],
-  { show: 'kris', e: 'laugh' },
-  ['k', 'laugh', 'У тебя водоросль на ухе. Оставь. Тебе идёт.'],
-  C5_FLIRT,
-  ['n', 'Вы выходите из воды, смеётесь над какой-то ерундой. Ты оборачиваешься — и вы вдруг слишком близко.'],
-  { show: 'kris', e: 'shy' },
-  ['k', 'shy', '…Что?'],
-  ['n', 'Мокрые волосы, мокрая футболка, и она больше не смеётся. Держи кнопку и отпусти в нужный момент.'],
-  { mini: 'kiss' },
-  /* порог поцелуя: T.kissSp, а если держались за руки (флаг hand) — на T.handKissBonus меньше */
-  { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [
-      { kissfx: true },   // наезд на её лицо, потом второй кадр — губы совсем близко
-      ['n', 'Море замолчало. Или тебе показалось.'],
-      ['n', 'Поцелуй получился солёный и очень долгий.'],
-      { cg: null },
-      { flag: 'kissed' }, { fx: { sp: 6 } },
-      ['k', 'wow', '…Так. Это было не по плану. У меня вообще не было плана.'],
-    ], else: [
-      { if: S => S.m.kiss === 'perfect', then: [
-          ['n', 'Она мягко кладёт палец тебе на губы.'],
-          ['k', 'shy', 'Не сегодня. Но попытка красивая. Я её запомню.'],
-        ], else: [
-          { if: S => S.m.kiss === 'early', then: [
-              ['k', 'laugh', 'Тормози, гонщик! Я даже моргнуть не успела.'],
-              ['n', 'Она целует тебя в щёку. Момент был — и ты его обогнал.'],
-              { fx: { sp: -3 } },
-            ], else: [
-              ['n', 'Ты ждал слишком долго. Она отвела взгляд и засмеялась.'],
-              ['k', 'laugh', 'Ты так серьёзно смотрел. Я решила, у меня что-то в зубах.'],
-              { fx: { sp: -2 } },
-            ] },
-        ] },
-    ] },
-  ['k', 'cold', 'Б-р-р. Вот теперь холодно.'],
-  C5_COLD,
+      { kissfx: true }, ['n', 'Море замолчало. Или тебе показалось.'], ['n', 'Поцелуй получился солёный и очень долгий.'], { cg: null },
+      { flag: 'kissed' }, { fx: { sp: 6 } }, ['k', 'wow', '…Так. Это было не по плану. У меня вообще не было плана.'] ],
+    else: [ { if: S => S.m.kiss === 'perfect', then: [ ['n', 'Она мягко кладёт палец тебе на губы.'], ['k', 'shy', 'Не сегодня. Но попытка красивая. Я её запомню.'] ],
+      else: [ { if: S => S.m.kiss === 'early', then: [ ['k', 'laugh', 'Тормози, гонщик! Я даже моргнуть не успела.'], ['n', 'Она целует тебя в щёку. Момент был — и ты его обогнал.'], { fx: { sp: -3 } } ],
+        else: [ ['n', 'Ты ждал слишком долго. Она отвела взгляд и засмеялась.'], ['k', 'laugh', 'Ты так серьёзно смотрел. Я решила, у меня что-то в зубах.'], { fx: { sp: -2 } } ] } ] } ] },
   { go: 'ch5_end' },
 ],
 jacket: [
@@ -1777,6 +1844,7 @@ ch5_end: [
 final: [
   { outfit: 'eve' }, { bg: 'door' }, { show: 'kris', e: 'smile' },
   ['n', 'Тихая улица, старая дверь, один фонарь. Вечер подошёл к месту, где всё решается.'],
+  { if: S => !S.f.kissed, then: [ { call: 'door_kiss' } ] },
   { if: S => S.f.kissed && S.sp >= T.nightSp && S.tr >= T.nightTr, then: [ { go: 'final_door' } ] },
   { if: S => S.f.trioOk && S.sp >= T.trioSp, then: [ { go: 'final_door' } ] },
   { if: S => S.f.kissed && S.tr < T.taxiTr, then: [
@@ -1898,6 +1966,37 @@ ch6: [
   { ending: 'shoulder' },
 ],
 
+/* поцелуй №1 (ранний): через стол в ресторане, только если искра очень высокая. Очень-очень — в губы, иначе — в щёку */
+roof_kiss: [
+  ['n', 'Она смотрит на тебя через стол. Свечка между вами вдруг кажется лишней.'],
+  { choice: { id: 'c4_kiss', title: 'Через стол', opts: [
+    { t: 'Наклониться через стол и поцеловать её', tag: 'Поцеловать', then: [
+      { if: S => S.sp >= T.roofLips, then: [ { kissfx: 'soft' }, ['n', 'Официант разворачивается на полпути и уходит обратно на кухню.'],
+          { flag: 'kissed' }, { flag: 'kissRoof' }, { fx: { sp: 5 } }, ['k', 'wow', '…Прямо тут? При всём ресторане?'], ['k', 'flirt', 'Повтори — и я забуду, где мы.'] ],
+        else: [ ['n', 'В последний момент она чуть поворачивает голову. Твои губы попадают в щёку.'], ['k', 'shy', 'Рано. Но мило.'], { fx: { sp: 3 } } ] } ] },
+    { t: 'Взять её за руку через стол', tag: 'Рука', fx: { tr: 5, sp: 3 }, then: [ ['k', 'shy', 'Тёплая рука. Не отпускай пока.'] ] },
+    { t: 'Не сейчас. Пусть ещё побудет интрига', tag: 'Интрига', fx: { sp: 2 }, then: [ ['k', 'flirt', 'Интрига. Ну-ну.'] ] },
+  ] } },
+  { ret: true },
+],
+/* поцелуй №4 (последний шанс): у двери, если раньше не случилось. Инициатива — твоя */
+door_kiss: [
+  ['k', 'shy', 'Ну… почти пришли.'],
+  ['n', 'Она замедляет шаг у своей двери и не торопится доставать ключи.'],
+  { choice: { id: 'c5_dkiss', title: 'У двери', opts: [
+    { t: 'Поцеловать её. Сейчас или никогда', tag: 'Поцеловать', then: [
+      { if: S => S.sp >= T.doorKissSp, then: [ { kissfx: 'soft' }, ['n', 'Ключи падают на асфальт. Никто их не поднимает.'],
+          { flag: 'kissed' }, { fx: { sp: 5 } }, ['k', 'shy', '…Наконец-то. Я думала, ты так и не решишься.'] ],
+        else: [ ['k', 'smile', 'Эй. Не так быстро.'], ['n', 'Она целует тебя в щёку. Это тоже ответ.'], { fx: { sp: -2 } } ] } ] },
+    { t: 'Ждать. Посмотреть, что сделает она', tag: 'Ждать', then: [
+      { if: S => S.sp >= T.doorKissSp + T.waitKiss && S.tr >= T.taxiTr, then: [ ['n', 'Она встаёт на цыпочки сама.'], { kissfx: 'soft' },
+          { flag: 'kissed' }, { fx: { sp: 5 } }, ['k', 'shy', 'Ты слишком долго думал. Пришлось самой.'] ],
+        else: [ ['k', 'smile', 'Ну… спокойной ночи?'], ['n', 'Пауза затягивается. Ничего не случается.'] ] } ] },
+    { t: 'Поцеловать ей руку. Как джентльмен', tag: 'Джентльмен', fx: { tr: 6, sp: 2 }, then: [ ['k', 'surprised', 'Руку? Вот это да.'], ['k', 'shy', 'Ладно. Это было красиво.'] ] },
+  ] } },
+  { ret: true },
+],
+
 /* Токсичная манера (идея Кристины): первый раз — предупреждение, второй — конец вечера.
    Если она тебе ещё не доверяет — посылает прямо; если доверие уже есть — вежливо сливается. */
 toxic: [
@@ -1959,7 +2058,9 @@ const IMAGES = ['cg_title', 'bg_cafe', 'bg_street', 'bg_graffiti', 'bg_plaza', '
   'm_smile', 'm_laugh', 'm_whisper', 'mag', 'mag_fan6', 'mag_back', 'mag_pocket', 'mag_fan5', 'cg_kiss2', 'k_day_pose1', 'k_day_pose2', 'k_day_pose3',
   ...Object.entries(OUTFIT).flatMap(([o, l]) => l.map(e => `k_${o}_${e}`)),
   /* вторые и третьи версии эмоций (по фото Кристины 29.11): игра показывает их по очереди, когда эмоция повторяется */
-  'k_wet_cold_2', 'k_wet_cold_3', 'k_wet_shy_2', 'k_wet_shy_3', 'k_wet_jacket_2', 'k_wet_jacket_3', 'k_day_coffee_2', 'k_eve_dreamy_2', 'k_home_flirt_2'];
+  'k_wet_cold_2', 'k_wet_cold_3', 'k_wet_shy_2', 'k_wet_shy_3', 'k_wet_jacket_2', 'k_wet_jacket_3', 'k_day_coffee_2', 'k_eve_dreamy_2', 'k_home_flirt_2',
+  /* кат-сцена «Ночное море» (аниме, синий ночной цвет) */
+  'cs_call', 'cs_splash', 'cs_under', 'cs_stars', 'cs_exit', 'cs_close', 'cs_kiss', 'cs_after', 'cs_refuse'];
 const HAVE = new Set(IMAGES);
 const VARS = {};   // k_wet_cold → ['k_wet_cold', 'k_wet_cold_2', 'k_wet_cold_3']
 for (const n of IMAGES) { const m = n.match(/^(.*)_(\d)$/); if (m && HAVE.has(m[1])) (VARS[m[1]] = VARS[m[1]] || [m[1]]).push(n); }
@@ -2001,7 +2102,9 @@ const Snd = (() => {
     eve:   { bpm: 76, ch: [[50, 53, 57, 60, 64], [55, 59, 64, 65], [48, 52, 55, 59, 62], [57, 61, 64, 67]], arp: .85 },
     night: { bpm: 60, ch: [[57, 60, 64, 71], [53, 57, 60, 64], [48, 52, 55, 59], [52, 55, 59, 62]], arp: .5 },
     love:  { bpm: 64, ch: [[52, 56, 59, 63, 66], [49, 52, 56, 59, 64], [45, 49, 52, 56, 59], [47, 51, 54, 57, 61]], arp: .7, pulse: 1 },
+    sea:   { bpm: 52, ch: [[50, 57, 62, 64, 69], [46, 53, 58, 62, 65], [43, 50, 55, 58, 62], [45, 52, 57, 61, 64]], arp: .42 },
   };
+  let lpF = null;
   /* Настроение музыки по ходу вечера (правка Кристины): bad — минор и пустее, good — лёгкий бит, great — бит плотнее.
      Через несколько секунд само возвращается к ok. */
   let vibe = 'ok', vibeT = 0, drums = null;
@@ -2014,7 +2117,7 @@ const Snd = (() => {
       master = ctx.createGain(); master.gain.value = meta.mute ? 0 : 1; master.connect(ctx.destination);
       mus = ctx.createGain(); mus.gain.value = .55;
       sfxG = ctx.createGain(); sfxG.gain.value = .7; sfxG.connect(master);
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2300; lpF = lp;
       const dl = ctx.createDelay(1); dl.delayTime.value = .36;
       const fb = ctx.createGain(); fb.gain.value = .27; const wet = ctx.createGain(); wet.gain.value = .32;
       mus.connect(lp); lp.connect(master); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
@@ -2082,6 +2185,7 @@ const Snd = (() => {
     sfx(n) { if (!ctx || meta.mute || !SFX[n]) return; try { SFX[n](ctx.currentTime + .005); } catch (e) {} },
     music(m) { if (m === mood) return; mood = m; if (ctx) { step = 0; nextT = ctx.currentTime + .15; } },
     vibe(v, ms) { vibe = v; vibeT = performance.now() + (ms || 10000); },
+    muffle(on) { if (lpF && ctx) lpF.frequency.setTargetAtTime(on ? 420 : 2300, ctx.currentTime, .4); },
     mute(v) { meta.mute = v; saveMeta(); if (master) master.gain.value = v ? 0 : 1; },
     pause(p) { if (!ctx) return; try { p ? ctx.suspend() : ctx.resume(); } catch (e) {} },
   };
@@ -2250,11 +2354,42 @@ function applyVis() {
   $('#sprites').innerHTML = ''; $('#sprites').style.transform = '';
   $('#bgA').classList.remove('on'); $('#bgB').classList.remove('on');
   const sp = v.sprites; v.sprites = {};
-  setBg(v.bg); setCg(v.cg);
+  setBg(v.bg); setCg(v.cg); CSV.set(v.cs); if (v.cs && v.csimg) CSV.img(v.csimg, v.csnear);
   for (const id in sp) { v.sprites[id] = sp[id]; showSprite(id, sp[id].e, sp[id].at, true); }   // сохраняем ту же версию эмоции
   Snd.music(v.music); setHud(v.hud); setChip(); drawMeters(); drawBadges();
   Phone.render();
 }
+
+/* ---------- кат-сцена: кино-рамка, смена кадров, плывущие искры ---------- */
+const CSV = (() => {
+  const v = $('#csv'), L = v.querySelectorAll('.csi'), cv = v.querySelector('canvas'), g = cv.getContext('2d');
+  let on = false, raf = 0, top = 0, ps = [], W = 0, H = 0;
+  function size() { const r = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  function frame(t) {
+    if (!on) { raf = 0; g.clearRect(0, 0, W, H); return; }
+    g.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.y -= p.v; p.x += Math.sin(t / 1300 + p.ph) * .25; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      const a = .25 + .55 * (.5 + .5 * Math.sin(t / 420 + p.ph));
+      g.fillStyle = `rgba(${p.w ? '255,236,190' : '170,225,255'},${a})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    set(onNow) {
+      on = !!onNow; stage.classList.toggle('cs', on);
+      if (on) { size(); ps = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .4, r: .6 + Math.random() * 1.9, ph: Math.random() * 7, w: Math.random() < .25 })); if (!raf) raf = requestAnimationFrame(frame); }
+      else { L.forEach(l => l.classList.remove('on')); }
+    },
+    img(name, near) {
+      if (!name) { L.forEach(l => l.classList.remove('on')); return; }
+      const nx = L[top ^= 1], old = L[top ^ 1];
+      nx.style.backgroundImage = `url(${A('cs_' + name)})`; nx.classList.toggle('near', !!near);
+      nx.classList.remove('on'); void nx.offsetWidth; nx.classList.add('on'); old.classList.remove('on');
+    },
+    flash() { const f = v.querySelector('.flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); },
+  };
+})();
 
 /* ---------- реплики ---------- */
 let tapWaiter = null, typing = null, tapLock = 0;
@@ -2511,6 +2646,11 @@ async function exec(st, tok) {
     return sayN(tx(st[1]));
   }
   if (st.choice) return doChoice(st.choice, tok);
+  /* кат-сцена: обрабатывается раньше общего wait — у смены кадра свой параметр wait */
+  if ('cs' in st) { S.vis.cs = !!st.cs; if (!st.cs) S.vis.csimg = null; CSV.set(st.cs); Snd.muffle(false); $('#dialog').hidden = true; await sleep(st.cs ? 900 : 700); return; }
+  if ('csimg' in st) { S.vis.csimg = st.csimg; S.vis.csnear = !!st.near; CSV.img(st.csimg, st.near); Snd.sfx('whoosh'); await sleep(st.wait || 1100); return; }
+  if ('muffle' in st) { Snd.muffle(st.muffle); return; }
+  if (st.csfx === 'kiss') { CSV.flash(); Snd.sfx('kiss'); buzz([30, 60, 30]); [0, 700, 1300].forEach(t => setTimeout(() => { if (tok === runTok) Snd.sfx('heart'); }, t)); setTimeout(() => FX.rain('#9fd4ff', 34, ['😘', '💋', '✨']), 300); await sleep(1600); return; }
   if ('bg' in st) { setBg(st.bg); Snd.sfx('whoosh'); await sleep(450); return; }
   if ('cg' in st) { setCg(st.cg); await sleep(st.cg ? 900 : 500); return; }
   if (st.show) { showSprite(st.show, st.e, st.at); await sleep(260); return; }
@@ -2533,7 +2673,7 @@ async function exec(st, tok) {
   if (st.summary != null) return summary(st.summary, tok);
   if (st.mini) { $('#dialog').hidden = true; const r = await MINI[st.mini](tok); if (tok !== runTok) return 'dead'; S.m[st.mini] = r; return; }
   if (st.distract) return distract(st.distract, tok);
-  if (st.kissfx) return kissScene(tok);
+  if (st.kissfx) return st.kissfx === 'soft' ? kissSoft(tok) : kissScene(tok);
   if (st.ending) { endGame(st.ending); return 'dead'; }
 }
 async function loop(tok) {
@@ -2751,6 +2891,20 @@ async function kissScene(tok) {
   await sleep(2100);
 }
 
+/* поцелуй без отдельной картинки (ресторан, дверь): наезд на неё, сердце, вспышка, поцелуйчики */
+async function kissSoft(tok) {
+  const sp = $('#sprites');
+  sp.style.transition = 'transform 2.2s cubic-bezier(.35,.05,.35,1)'; sp.style.transformOrigin = '50% 30%'; sp.style.transform = 'scale(1.55) translateY(10%)';
+  [0, 650, 1200, 1650].forEach(t => setTimeout(() => { if (tok === runTok) { Snd.sfx('heart'); buzz(18); } }, t));
+  await sleep(2100); if (tok !== runTok) return;
+  Snd.sfx('kiss'); buzz([30, 60, 30]); FX.rain('#ff8fa6', 40, ['😘', '😘', '💋']);
+  const f = el('div', 'kflash'); stage.append(f); setTimeout(() => f.remove(), 1300);
+  await sleep(1300);
+  sp.style.transition = 'transform .9s ease'; sp.style.transform = '';
+  setTimeout(() => { sp.style.transition = ''; sp.style.transformOrigin = ''; }, 950);
+  await sleep(500);
+}
+
 /* ---------- мини-игры ---------- */
 const MINI = {
   photo(tok) {
@@ -2894,7 +3048,7 @@ const MINI = {
       const m = $('#mini'); m.hidden = false; setHud(false);
       m.innerHTML = `<div class="kiss"><div class="zoomhint">Держи кнопку. Отпусти в золотой зоне — не раньше и не позже</div>
         <div class="kbar"><div class="zone"></div><div class="hd"></div></div><button class="kbtn" aria-label="Наклониться">${ic('heart')}</button></div>`;
-      const btn = m.querySelector('.kbtn'), hd = m.querySelector('.hd'), sp = $('#sprites'), DUR = 3300;
+      const btn = m.querySelector('.kbtn'), hd = m.querySelector('.hd'), sp = stage.classList.contains('cs') ? $('#csv') : $('#sprites'), DUR = 3300;
       let t0 = 0, p = 0, held = false, over = false, hb = 0;
       const idle = setTimeout(() => end('late'), 14000);
       function end(r) {
@@ -3101,7 +3255,7 @@ function endGame(id) {
   const E0 = ENDINGS[id], E = (E0.dyn && S.vis.bg) ? { ...E0, art: 'bg_' + S.vis.bg, sprite: kFile(S.vis.outfit, E0.dyn), dim: false } : E0, isNew = !meta.ends[id];
   meta.ends[id] = 1; meta.runs++; saveMeta(); store.del('run');
   const final = { sp: S.sp, tr: S.tr, fu: S.fu };
-  setHud(false); $('#dialog').hidden = true; $('#choices').hidden = true; $('#sprites').style.transform = '';
+  setHud(false); $('#dialog').hidden = true; $('#choices').hidden = true; $('#sprites').style.transform = ''; CSV.set(false); Snd.muffle(false);
   Snd.sfx('ending'); if (['night', 'second', 'gent', 'trio', 'shoulder', 'friend'].includes(id)) FX.rain('#ff8fa6', 70);
   if (id === 'night' && S.f.poltos) grantEgg('poltos');
   const total = Object.keys(ENDINGS).length, got = Object.keys(meta.ends).length;
@@ -3187,7 +3341,7 @@ $('#b-rew').onclick = () => { Snd.sfx('tap'); if (!$('#mini').hidden) return; re
 function title() {
   runTok++; tapWaiter = null; if (typing) typing.finish();
   ['#choices', '#mini', '#overlay', '#card', '#dialog', '#phone'].forEach(s => { $(s).hidden = true; });
-  $('#hud').classList.add('off'); $('#sprites').innerHTML = ''; $('#cg').classList.remove('on');
+  $('#hud').classList.add('off'); $('#sprites').innerHTML = ''; $('#cg').classList.remove('on'); CSV.set(false); Snd.muffle(false);
   Snd.music('title');
   const t = $('#title'), saved = store.get('run', null);
   const nE = Object.keys(meta.ends).length, nN = Object.keys(meta.notes).length;
