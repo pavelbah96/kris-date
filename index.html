@@ -188,7 +188,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #phone .prog{position:absolute;left:10px;right:10px;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 #phone .prog i{display:block;height:100%;background:#fff;width:0;animation:pg 9s linear forwards} @keyframes pg{to{width:100%}}
 #phone .who{position:absolute;left:12px;top:20px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
-#phone .ava{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:38% 22%;border:2px solid #ff5c7c;flex:none}
+#phone .ava{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:center 30%;border:2px solid #ff5c7c;flex:none}
 #phone .who svg{width:15px;height:15px}
 #phone .stx{position:absolute;left:8%;right:8%;top:36%;text-align:center;font-weight:900;font-size:clamp(20px,6.4cqw,28px);line-height:1.2;text-shadow:0 2px 10px #000;rotate:-2deg}
 #phone .rep{position:absolute;left:12px;right:12px;bottom:calc(23% + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(255,255,255,.8);border-radius:99px;padding:11px 16px;font-weight:700;font-size:14px;color:rgba(255,255,255,.85);animation:blink 1.6s infinite}
@@ -329,7 +329,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bdg.t{color:var(--gold)} .bdg.t.used{opacity:.45;text-decoration:line-through}
 .bdg.md{color:var(--sea)}
 #vibe{top:150px}
-.flowers{position:absolute;left:var(--gl);right:var(--gr);width:auto;top:184px;z-index:22;animation:optin .4s}
+.flowers{width:auto;animation:optin .4s}
+.wrow{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:clamp(14px,4cqw,16px);line-height:1.35;padding:6px 0}
+.wrow b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.wrow.ok b{background:#2f8f6a} .wrow.no b{background:#b22a48}
+.wli{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13.5px;color:#f3e3d3;padding:3px 0}
+.wli b.m{color:#ff8fa6} .wli b.p{color:#7fd9d4}
+.fixbox{position:absolute;left:var(--gl);right:var(--gr);top:178px;z-index:22;display:flex;flex-direction:column;gap:8px;animation:optin .4s}
+.fixt{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 8px #000}
 .mtabs{display:flex;gap:4px;background:rgba(255,244,230,.1);padding:4px;border-radius:14px}
 .mtabs button{flex:1;padding:8px 0;border-radius:10px;font-weight:900;font-size:clamp(10px,2.95cqw,13px);letter-spacing:-.01em;color:var(--mut);position:relative;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mtabs button.on{background:var(--cream);color:#2a1826}
@@ -537,7 +544,7 @@ const T = {
   kissSp: 61, handKissBonus: 4,
   roofKiss: 81, roofLips: 90,   // ранний поцелуй в ресторане: ход появляется / в губы, а не в щёку
   doorKissSp: 88, waitKiss: 8,   // поцелуй у двери; «ждать, пока она сама» — нужно на столько искры больше
-  nightSp: 91, nightTr: 85,   // позовёт подняться
+  nightSp: 91, nightTr: 82,   // позовёт подняться
   taxiTr: 55, secondTr: 72, secondSp: 90,
   trioFu: 55, trioSp: 55,     // когда шутки «втроём» ей заходят
 };
@@ -767,6 +774,53 @@ const CHATS = {
     } },
 };
 
+/* ───────── 10 версий чата «Братики» (правка Павла: «чтобы при разных прохождениях переписки от пацанов были разными»).
+   Каждый вечер показывается следующая версия. Смысл одинаковый: Санёк советует ужасное, Лёха — дельное (это подсказка), Тоха спорит на полтос. */
+CHATS.bros1.vars = [CHATS.bros1.msgs,
+  [['Тоха', 'Это та самая? С закатами?'], ['Санёк', 'Брат, главное — не молчи. Говори про крипту, они это любят'], ['Лёха', 'Не про крипту. Про неё. И телефон в карман'], ['Санёк', 'Лёха, ты на свиданиях последний раз при Ельцине был'], ['Тоха', 'Полтос, что она уйдёт до десерта']],
+  [['Санёк', 'Сразу скажи, что у тебя есть машина. Даже если нет'], ['Тоха', 'У него самокат'], ['Санёк', 'Электро! Это почти машина'], ['Лёха', 'Ни слова про машину. Слушай её и не трогай телефон'], ['Тоха', 'Ставлю полтос, что про самокат он всё-таки расскажет']],
+  [['Тоха', 'Брат, ты побрился?'], ['Санёк', 'Не брейся! Щетина — это мужественность'], ['Лёха', 'Побрейся. И убирай телефон, когда она говорит'], ['Санёк', 'Лёха, ты как моя мама'], ['Тоха', 'Полтос, что он сольётся до десерта. Принимаю ставки']],
+  [['Санёк', 'Брат, приди на сорок минут позже. Пусть понервничает'], ['Лёха', 'Приди раньше. Нормальные люди приходят раньше'], ['Тоха', 'Он уже там полчаса сидит. Я по геолокации вижу'], ['Санёк', 'Позорище'], ['Тоха', 'Полтос, что до десерта не дотянет']],
+  [['Тоха', 'Ну всё, пацаны, мы его теряем'], ['Санёк', 'Главное — сразу комплимент фигуре. Прямо с порога'], ['Лёха', 'Не фигуре. Глазам. А потом молчи и слушай. Телефон — в карман'], ['Санёк', 'Глазам — это для пенсионеров'], ['Тоха', 'Полтос, что до десерта не досидит']],
+  [['Санёк', 'Возьми с собой гитару. На всякий'], ['Лёха', 'Это кафе, Саня, а не вписка'], ['Тоха', 'Пусть берёт. Посмотрим, как его выгонят'], ['Лёха', 'Брат, телефон убери и просто слушай её. Это редкость'], ['Тоха', 'Полтос, что сольётся до десерта']],
+  [['Тоха', 'Я её загуглил. Брат… ты уверен?'], ['Санёк', 'Уверен он. Главное — не показывай, что подписан'], ['Лёха', 'Наоборот. Не ври. И телефон в карман'], ['Санёк', 'Лёха, честность — для слабаков'], ['Тоха', 'Полтос, что до десерта не досидит']],
+  [['Санёк', 'Скажи, что ты продюсер. Девушки любят продюсеров'], ['Тоха', 'Продюсер чего?'], ['Санёк', 'Неважно. Главное — уверенно'], ['Лёха', 'Будь собой. И слушай её, а не телефон'], ['Тоха', 'Полтос, что его разоблачат до десерта']],
+  [['Тоха', 'Ну что, Ромео, трясёшься?'], ['Санёк', 'Сделай вид, что тебе всё равно. Зевни разок'], ['Лёха', 'Не зевай. Смотри на неё и слушай. Телефон — экраном вниз'], ['Санёк', 'Лёха, ты душнила'], ['Тоха', 'Полтос, что до десерта не дотянет']],
+];
+CHATS.bros2.vars = [CHATS.bros2.msgs,
+  [['Тоха', 'Пульс есть? Моргни смайликом'], ['Санёк', 'Если появится подруга — бери номер. Запасной аэродром'], ['Лёха', 'Не бери. Подруга — это экзамен, дурень'], ['Санёк', 'Лёха, у тебя запасного аэродрома не было никогда'], ['Лёха', 'Поэтому я и женат']],
+  [['Санёк', 'Пацаны, он молчит уже два часа. Это хорошо или плохо?'], ['Тоха', 'Либо очень хорошо, либо его продали на органы'], ['Лёха', 'Брат, если появится её подруга — будь вежлив и не флиртуй. Это проверка'], ['Санёк', 'А я бы пофлиртовал'], ['Тоха', 'Поэтому ты и один, Саня']],
+  [['Тоха', 'Фото, или не было'], ['Санёк', 'Говорят, у неё подруга огонь. Познакомишь?'], ['Лёха', 'Саня, не лезь. Брат, подруга — это таможня. Будь человеком'], ['Санёк', 'Таможню можно подкупить'], ['Тоха', 'Мороженым. Проверено']],
+  [['Санёк', 'Брат, совет: похвали её подругу. Пусть ревнует'], ['Лёха', 'Худший совет за год. Подругу — уважай, флиртуй — с ней'], ['Тоха', 'Саня, твой последний совет закончился блоком'], ['Санёк', 'Тремя блоками. Я рекордсмен'], ['Тоха', 'Фотку кинь, брат']],
+  [['Тоха', 'По карте вижу: Готический квартал. Романтик'], ['Санёк', 'Если позовёт подругу — это намёк. Соглашайся на всё'], ['Лёха', 'Это не намёк. Это проверка. Держи линию'], ['Санёк', 'Лёха, ты скучный, как налоговая'], ['Тоха', 'Зато женатый']],
+  [['Санёк', 'Брат, двоих потянешь?'], ['Тоха', 'Он одну-то еле тянет'], ['Лёха', 'Не тяни никого. Появится подруга — она смотрит, не бабник ли ты'], ['Санёк', 'Все бабники, Лёха. Просто не все признаются'], ['Тоха', 'Фотку. Кинь. Фотку']],
+  [['Тоха', 'Пацаны, у него «был недавно». Значит, жив'], ['Санёк', 'Значит, скучно ему. Пусть позовёт её подругу'], ['Лёха', 'Саня, у тебя все советы из одного ролика на ютубе'], ['Лёха', 'Брат, появится подруга — улыбайся и не флиртуй'], ['Тоха', 'Полтос пока мой, кстати']],
+  [['Санёк', 'Брат, если она с подругой — это двойная удача'], ['Лёха', 'Это двойной экзамен'], ['Тоха', 'Это двойной счёт в ресторане'], ['Санёк', 'Тоха, ты всё сводишь к деньгам'], ['Тоха', 'Потому что я на него поставил']],
+  [['Тоха', 'Живой? Скинь хоть кадр с Готики'], ['Санёк', 'Если там подруга — шути про «втроём». Девушки ценят юмор'], ['Лёха', 'Не смей. Подруга — это проверка. Спокойно и вежливо'], ['Санёк', 'Лёха, ты как ГОСТ'], ['Тоха', 'ГОСТ хотя бы женат']],
+];
+CHATS.bros3.vars = [CHATS.bros3.msgs,
+  [['Тоха', 'Третий час тишины. Мой полтос плачет'], ['Санёк', 'На пляже скажи, что тебе холодно. Пусть она тебя греет'], ['Лёха', 'Наоборот. Куртку — ей. И телефон на беззвучный, дятел'], ['Санёк', 'Лёха, ты вечно всё портишь своей заботой'], ['Лёха', 'Я женат одиннадцать лет, Саня']],
+  [['Санёк', 'Брат, у моря обязательно спроси про её бывшего. Сближает'], ['Лёха', 'Не спрашивай. Отдай куртку, когда замёрзнет, и выключи звук на телефоне'], ['Тоха', 'А то мы тебе ещё напишем. Мы же не умеем молчать'], ['Санёк', 'Особенно я']],
+  [['Тоха', 'Море? Ночью? Купаться будете?'], ['Санёк', 'Скажи, что не умеешь плавать. Пусть спасает. Это романтично'], ['Лёха', 'Это тупо. Плавай нормально, а потом отдай ей куртку'], ['Лёха', 'И выключи звук на телефоне. Мы же сейчас начнём писать'], ['Тоха', 'Уже начали']],
+  [['Санёк', 'Брат, после ресторана главное — не тормози. Сразу к ней'], ['Лёха', 'Тормози. Море, куртка, разговор. И телефон на беззвучный'], ['Тоха', 'Лёха прав, Саня. Как обычно'], ['Санёк', 'Вы все против меня']],
+  [['Тоха', 'Если ты сейчас на пляже — новости: полтос под угрозой'], ['Санёк', 'На пляже попроси у неё кофту. Проверенный ход'], ['Лёха', 'Проверенный — это отдать свою куртку. Саня, не позорь его'], ['Лёха', 'Брат, и звук выключи. Не дай Тохе всё испортить'], ['Тоха', 'Я бы никогда. Ну разве что разок']],
+  [['Санёк', 'Ну что, она уже твоя? Покажи, кто тут альфа'], ['Лёха', 'Не надо альфу. Надо куртку, когда замёрзнет, и тишину в телефоне'], ['Тоха', 'И нас — в беззвучный. Мы же гиены'], ['Санёк', 'Говори за себя']],
+  [['Тоха', 'Брат, ты в ресторане был или в библиотеке? Три часа тишины'], ['Санёк', 'У моря начинай про бывших. Она расскажет, ты пожалеешь, она пожалеет тебя'], ['Лёха', 'Схема уровня «Санёк». Не надо. Куртку ей — и телефон на беззвучный'], ['Санёк', 'Схема рабочая. Почти']],
+  [['Санёк', 'Брат, если пойдёт купаться — снимай. Для пацанов'], ['Лёха', 'Не снимай. Купайся с ней. Потом отдай куртку'], ['Тоха', 'И звук выключи. Я пьяный и общительный'], ['Лёха', 'Особенно поэтому']],
+  [['Тоха', 'Пацаны, у меня ощущение, что он нас забыл'], ['Санёк', 'Брат, у моря проверь, мёрзнет ли она. Если мёрзнет — попроси её кофту, будет повод прижаться'], ['Лёха', 'Саня, это не повод, это диагноз. Брат: куртку — ей, телефон — на беззвучный'], ['Тоха', 'Записывай, Саня']],
+];
+CHATS.bros4.vars = [CHATS.bros4.msgs,
+  [['Тоха', 'Доброе утро, страна. Ну что там?'], ['Санёк', 'Я не спал. Я переживал'], ['Лёха', 'Он не спал, потому что играл в танки']],
+  [['Санёк', 'БРАТ'], ['Тоха', 'БРАААТ'], ['Лёха', 'Дайте человеку проснуться']],
+  [['Тоха', 'Полтос сам себя не заберёт. Рассказывай'], ['Санёк', 'Без подробностей не принимаем'], ['Лёха', 'С подробностями тоже не надо']],
+  [['Санёк', 'Пацаны, он был в сети в 4:12. Это о чём-то говорит'], ['Тоха', 'Либо очень хорошо, либо очень одиноко'], ['Лёха', 'Ждём']],
+  [['Тоха', 'Отчёт по свиданию. Срок — до обеда'], ['Санёк', 'Шаблон: «было» или «не было»'], ['Лёха', 'Саня, ты ужасен']],
+  [['Лёха', 'Ну, как всё прошло?'], ['Санёк', 'Лёха спросил первым. Мир сошёл с ума'], ['Тоха', 'Мне тоже интересно. Финансово']],
+  [['Санёк', 'Утро добрым не бывает. Если только…'], ['Тоха', 'Если только ты не выиграл мне полтос'], ['Лёха', 'Не мешайте ему']],
+  [['Тоха', 'Мы всё ещё ждём. Чат в напряжении'], ['Санёк', 'Я поставил будильник на семь, чтобы узнать первым'], ['Лёха', 'А я просто выспался']],
+  [['Санёк', 'Брат, моргни двумя смайликами, если всё хорошо'], ['Тоха', 'Одним — если всё плохо'], ['Лёха', 'Ноль — если всё очень хорошо и ему не до нас']],
+];
+
 /* ───────── «СИГНАЛЫ»: механика уровня у неё дома ─────────
    Перед каждым ходом рассказчик даёт сигнал (green / yellow / red) одной строкой, без цвета — читать надо текст и её позу.
    Ход — действие из текущей ступени. Удачный массаж ставит флаг massaged; второй массаж подряд («Продолжить») — «Усыпил». kind: up — сблизиться, hold — держать, laugh — разрядить.
@@ -821,6 +875,28 @@ const SIGNALS = {
   ART_OFF: 'Она откладывает скетчбук: «Ладно. Дорисую потом. По памяти».',
   PHONE: ['Телефон орёт на всю квартиру: «Тоха: НУ ЧТО ТАМ???»', 'Ответь. Скажи, что ты занят. Очень.'],
   STRIKE: 'Она чуть отстраняется и поправляет свитер.',
+};
+
+/* ───────── ЗАГЛАДИТЬ ВИНУ (за Крис-коины) ─────────
+   После сильного минуса (−5 и больше) игра раз за главу предлагает два жеста по месту действия. c — цена в коинах. */
+const FIXES = {
+  0: [ { t: 'Отправить ей букет', c: 1, fx: { sp: 8, tr: 2 }, say: 'Цветы? Ладно. Почти прощён.' },
+       { t: 'Написать честное «прости»', c: 1, fx: { tr: 8 }, say: 'Принято. Не повторяй.' } ],
+  1: [ { t: 'Заказать ей вторую матчу', c: 1, fx: { sp: 5, tr: 4 }, say: 'Вторая матча. Ты знаешь, как меня купить.', em: ['🍵'] },
+       { t: 'Нарисовать извинение на салфетке', c: 1, fx: { tr: 8, fu: 2 }, say: 'Котик с грустными глазами? Ладно, прощён.' },
+       { t: 'Купить ей букет у цветочницы на углу', c: 1, fx: { sp: 9 }, say: 'Цветы? Ладно. Почти прощён.', em: ['💐', '🌷'] } ],
+  2: [ { t: 'Купить ей книгу в букинистической лавке', c: 2, fx: { tr: 10, sp: 5 }, say: 'Ты где её нашёл? Я эту книгу два года ищу.', em: ['📖'] },
+       { t: 'Попросить гитариста сыграть для неё', c: 1, fx: { sp: 8, fu: 2 }, say: 'Это нечестно. На музыку я не умею злиться.', em: ['🎸', '🎶'] },
+       { t: 'Купить ей розу у продавца', c: 1, fx: { sp: 8 }, say: 'Одна роза. Банально. Но работает.', em: ['🌹'] } ],
+  3: [ { t: 'Попросить фокусника показать фокус для неё', c: 1, fx: { fu: 8, sp: 4 }, say: 'Ладно. Волшебство засчитано. Ты — тоже.', em: ['🃏', '✨'] },
+       { t: 'Купить розу у продавщицы на площади', c: 1, fx: { sp: 8 }, say: 'Одна роза. Банально. Но работает.', em: ['🌹'] } ],
+  4: [ { t: 'Отправить к столику букет через официанта', c: 2, fx: { sp: 12, tr: 4 }, say: 'Весь ресторан смотрит. Ты псих. Мне нравится.', em: ['💐', '🌹'] },
+       { t: 'Заказать скрипача к вашему столику', c: 2, fx: { sp: 10, fu: 4 }, say: 'Скрипач?! Я сейчас умру от неловкости. И от счастья.', em: ['🎻', '🎶'] },
+       { t: 'Заказать её любимый десерт', c: 1, fx: { sp: 5, fu: 3 }, say: 'Взятка десертом. Принимается.', em: ['🍰'] } ],
+  5: [ { t: 'Купить плед у ночного продавца', c: 1, fx: { tr: 8 }, say: 'Тёплый. Ладно, ты прощён наполовину.' },
+       { t: 'Запустить для неё небесный фонарик', c: 2, fx: { sp: 12, tr: 4 }, say: 'Загадала желание. Не скажу какое. Но про тебя.', em: ['🏮', '✨'] } ],
+  6: [ { t: 'Заказать доставку её любимой матчи', c: 1, fx: { sp: 4, tr: 5 }, say: 'Матча в час ночи. Ты меня знаешь.', em: ['🍵'] },
+       { t: 'Включить её любимую песню и позвать танцевать', c: 2, fx: { sp: 10, fu: 3 }, say: 'Ну ты и… Ладно. Один танец.', em: ['🎶', '💃'] } ],
 };
 
 /* Темы для двух вопросов в кафе (из пяти игрок успевает спросить две) */
@@ -1513,7 +1589,8 @@ ch4: [
   { choice: { id: 'c4_food', title: 'Заказ на двоих', opts: [
     { t: 'Хамон, стейк и бутылку красного. По-взрослому', tag: 'Стейк', fx: { sp: -5, tr: -4 }, then: [ ['k', 'annoyed', 'Я не ем мясо. Совсем.'], ['k', 'smile', 'Ладно. Вино оставь. Стейк — тебе.'] ] },
     { t: 'Паэлью с морепродуктами. Мы же в Барселоне', tag: 'Паэлья', fx: { sp: -2 }, then: [ ['k', 'think', 'Креветки — тоже мясо. Для меня.'], ['k', 'smile', 'Мне овощную. Тебе — с чем хочешь.'] ] },
-    { t: 'Тебе — ничего мясного. Ризотто с грибами и салат с бураттой', tag: 'Без мяса', key: 'veg', fan: true, fx: { sp: 10, tr: 10 }, then: [ ['k', 'surprised', 'Подожди. Ты знаешь, что я не ем мясо?'], ['k', 'dreamy', 'Мне ни один мужчина на первом свидании такого не заказывал. Ни один.'] ] },
+    { t: 'Ризотто с грибами и салат с бураттой', tag: 'Ризотто', key: 'veg', fan: true, fx: { sp: 10, tr: 10 }, then: [ ['k', 'surprised', 'Подожди. Ни грамма мяса. Ты знаешь, что я его не ем?'], ['k', 'dreamy', 'Мне ни один мужчина на первом свидании такого не заказывал. Ни один.'] ] },
+    { t: 'Тартар из тунца. Говорят, тут лучший в городе', tag: 'Тартар', fx: { sp: -3 }, then: [ ['k', 'think', 'Тунец — тоже мясо. Для меня.'], ['k', 'smile', 'Мне ризотто. Тебе тартар, раз он лучший.'] ] },
     { t: 'Выбери сама. Я буду то же', tag: 'Сама', fx: { tr: 2, sp: -2 }, then: [ ['k', 'smile', 'Ризотто с грибами. Мясо я не ем, если что.'], ['n', 'Ты запоминаешь. Это пригодится.'] ] },
   ] } },
   { note: 'veg' },
@@ -1971,7 +2048,7 @@ roof_kiss: [
   ['n', 'Она смотрит на тебя через стол. Свечка между вами вдруг кажется лишней.'],
   { choice: { id: 'c4_kiss', title: 'Через стол', opts: [
     { t: 'Наклониться через стол и поцеловать её', tag: 'Поцеловать', then: [
-      { if: S => S.sp >= T.roofLips, then: [ { kissfx: 'soft' }, ['n', 'Официант разворачивается на полпути и уходит обратно на кухню.'],
+      { if: S => S.sp >= T.roofLips, then: [ { kissfx: 'roof' }, ['n', 'Официант разворачивается на полпути и уходит обратно на кухню.'], { cg: null },
           { flag: 'kissed' }, { flag: 'kissRoof' }, { fx: { sp: 5 } }, ['k', 'wow', '…Прямо тут? При всём ресторане?'], ['k', 'flirt', 'Повтори — и я забуду, где мы.'] ],
         else: [ ['n', 'В последний момент она чуть поворачивает голову. Твои губы попадают в щёку.'], ['k', 'shy', 'Рано. Но мило.'], { fx: { sp: 3 } } ] } ] },
     { t: 'Взять её за руку через стол', tag: 'Рука', fx: { tr: 5, sp: 3 }, then: [ ['k', 'shy', 'Тёплая рука. Не отпускай пока.'] ] },
@@ -1985,11 +2062,11 @@ door_kiss: [
   ['n', 'Она замедляет шаг у своей двери и не торопится доставать ключи.'],
   { choice: { id: 'c5_dkiss', title: 'У двери', opts: [
     { t: 'Поцеловать её. Сейчас или никогда', tag: 'Поцеловать', then: [
-      { if: S => S.sp >= T.doorKissSp, then: [ { kissfx: 'soft' }, ['n', 'Ключи падают на асфальт. Никто их не поднимает.'],
+      { if: S => S.sp >= T.doorKissSp, then: [ { kissfx: 'door' }, ['n', 'Ключи падают на асфальт. Никто их не поднимает.'], { cg: null },
           { flag: 'kissed' }, { fx: { sp: 5 } }, ['k', 'shy', '…Наконец-то. Я думала, ты так и не решишься.'] ],
         else: [ ['k', 'smile', 'Эй. Не так быстро.'], ['n', 'Она целует тебя в щёку. Это тоже ответ.'], { fx: { sp: -2 } } ] } ] },
     { t: 'Ждать. Посмотреть, что сделает она', tag: 'Ждать', then: [
-      { if: S => S.sp >= T.doorKissSp + T.waitKiss && S.tr >= T.taxiTr, then: [ ['n', 'Она встаёт на цыпочки сама.'], { kissfx: 'soft' },
+      { if: S => S.sp >= T.doorKissSp + T.waitKiss && S.tr >= T.taxiTr, then: [ ['n', 'Она встаёт на цыпочки сама.'], { kissfx: 'door' }, { cg: null },
           { flag: 'kissed' }, { fx: { sp: 5 } }, ['k', 'shy', 'Ты слишком долго думал. Пришлось самой.'] ],
         else: [ ['k', 'smile', 'Ну… спокойной ночи?'], ['n', 'Пауза затягивается. Ничего не случается.'] ] } ] },
     { t: 'Поцеловать ей руку. Как джентльмен', tag: 'Джентльмен', fx: { tr: 6, sp: 2 }, then: [ ['k', 'surprised', 'Руку? Вот это да.'], ['k', 'shy', 'Ладно. Это было красиво.'] ] },
@@ -2060,7 +2137,9 @@ const IMAGES = ['cg_title', 'bg_cafe', 'bg_street', 'bg_graffiti', 'bg_plaza', '
   /* вторые и третьи версии эмоций (по фото Кристины 29.11): игра показывает их по очереди, когда эмоция повторяется */
   'k_wet_cold_2', 'k_wet_cold_3', 'k_wet_shy_2', 'k_wet_shy_3', 'k_wet_jacket_2', 'k_wet_jacket_3', 'k_day_coffee_2', 'k_eve_dreamy_2', 'k_home_flirt_2',
   /* кат-сцена «Ночное море» (аниме, синий ночной цвет) */
-  'cs_call', 'cs_splash', 'cs_under', 'cs_stars', 'cs_exit', 'cs_close', 'cs_kiss', 'cs_after', 'cs_refuse'];
+  'cs_call', 'cs_splash', 'cs_under', 'cs_stars', 'cs_exit', 'cs_close', 'cs_kiss', 'cs_after', 'cs_refuse',
+  /* поцелуи в ресторане и у двери, удивление по её фото (29.11) */
+  'cg_kiss_roof', 'cg_kiss_roof2', 'cg_kiss_door', 'k_day_surprised_2', 'k_eve_surprised_2'];
 const HAVE = new Set(IMAGES);
 const VARS = {};   // k_wet_cold → ['k_wet_cold', 'k_wet_cold_2', 'k_wet_cold_3']
 for (const n of IMAGES) { const m = n.match(/^(.*)_(\d)$/); if (m && HAVE.has(m[1])) (VARS[m[1]] = VARS[m[1]] || [m[1]]).push(n); }
@@ -2335,12 +2414,14 @@ function showSprite(id, e, at, instant) {
   let s = $(`.sp[data-id="${id}"]`);
   if (!s) { s = el('div', 'sp breath'); s.dataset.id = id; $('#sprites').append(s); }
   s.dataset.at = at;
-  const old = s.querySelector('img:not(.old)');
+  const old = [...s.querySelectorAll('img:not(.old)')].pop();
   if (!old || old.dataset.f !== pic(file)) {
     const src = pic(file);
-    const im = el('img'); im.src = src; im.dataset.f = src; im.alt = ''; im.draggable = false;
-    if (old) { old.classList.add('old'); setTimeout(() => old.remove(), 260); }
-    s.append(im);
+    const im = el('img'); im.dataset.f = src; im.alt = ''; im.draggable = false;
+    /* старая картинка уходит только когда новая уже загрузилась — иначе на медленном телефоне кадр пустел (фокусник «пропадал») */
+    const swapIn = () => { im.style.opacity = ''; s.querySelectorAll('img').forEach(x => { if (x !== im && !x.classList.contains('old')) { x.classList.add('old'); setTimeout(() => x.remove(), 260); } }); };
+    im.src = src; s.append(im);
+    if (old) { if (im.complete && im.naturalWidth) swapIn(); else { im.style.opacity = 0; im.onload = swapIn; im.onerror = () => im.remove(); } }   // не загрузилась — остаётся старая, а не пустота
     if (!instant && old) s.animate([{ scale: .975 }, { scale: 1.018, offset: .6 }, { scale: 1 }], { duration: 380, easing: 'cubic-bezier(.2,1.6,.4,1)' });
   }
   requestAnimationFrame(() => s.classList.add('on'));
@@ -2352,6 +2433,7 @@ function setChip() { const c = CHAPTERS[S.ch]; $('#chip').innerHTML = c ? `<b>${
 function applyVis() {
   const v = S.vis;
   $('#sprites').innerHTML = ''; $('#sprites').style.transform = '';
+  document.querySelectorAll('.cgk,.kflash').forEach(x => x.remove());   // второй кадр поцелуя не должен пережить перемотку
   $('#bgA').classList.remove('on'); $('#bgB').classList.remove('on');
   const sp = v.sprites; v.sprites = {};
   setBg(v.bg); setCg(v.cg); CSV.set(v.cs); if (v.cs && v.csimg) CSV.img(v.csimg, v.csnear);
@@ -2383,9 +2465,11 @@ const CSV = (() => {
     },
     img(name, near) {
       if (!name) { L.forEach(l => l.classList.remove('on')); return; }
-      const nx = L[top ^= 1], old = L[top ^ 1];
-      nx.style.backgroundImage = `url(${A('cs_' + name)})`; nx.classList.toggle('near', !!near);
-      nx.classList.remove('on'); void nx.offsetWidth; nx.classList.add('on'); old.classList.remove('on');
+      const nx = L[top ^= 1], old = L[top ^ 1], url = A('cs_' + name);
+      let done = false;
+      const apply = () => { if (done) return; done = true; nx.style.backgroundImage = `url(${url})`; nx.classList.toggle('near', !!near);
+        nx.classList.remove('on'); void nx.offsetWidth; nx.classList.add('on'); old.classList.remove('on'); };
+      const i = new Image(); i.onload = i.onerror = apply; i.src = url; if (i.complete) apply(); setTimeout(apply, 8000);   // ждём загрузку, иначе — чёрный кадр
     },
     flash() { const f = v.querySelector('.flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); },
   };
@@ -2440,10 +2524,10 @@ const Phone = {
     if (ui === 'lock') p.innerHTML = `<div class="lock" style="background-image:url(${A('cg_title')})"><div class="date">суббота, 27 июня</div><div class="clock">23:40</div>
       <div class="ntf"><div class="ig"></div><div><b>kris_is__peace</b><span>добавила историю · только что</span></div></div><div class="hint">коснись, чтобы открыть</div></div>`;
     else if (ui === 'story') p.innerHTML = `<div class="story" style="background-image:url(${A('cg_title')})"><div class="prog"><i></i></div>
-      <div class="who"><div class="ava" style="background-image:url(${A('cg_title')})"></div>kris_is__peace ${ic('ok')}<span style="opacity:.7;font-weight:600">2 мин</span></div>
+      <div class="who"><div class="ava" style="background-image:url(assets/ig_avatar.jpg)"></div>kris_is__peace ${ic('ok')}<span style="opacity:.7;font-weight:600">2 мин</span></div>
       <div class="stx">Барса, я дома 🧡<br>Кто знает, где тут лучший закат?</div><div class="tapr">Коснись, чтобы ответить</div><div class="rep">Ответить kris_is__peace…</div></div>`;
     else {
-      p.innerHTML = `<div class="dm"><div class="dmh"><div class="ava" style="background-image:url(${A('cg_title')})"></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div><div class="tapr">Коснись, чтобы ответить</div><div class="dmbar">Сообщение…</div></div>`;
+      p.innerHTML = `<div class="dm"><div class="dmh"><div class="ava" style="background-image:url(assets/ig_avatar.jpg)"></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div><div class="tapr">Коснись, чтобы ответить</div><div class="dmbar">Сообщение…</div></div>`;
       p.querySelector('.dmh svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
       for (const m of S.vis.dm) this.bubble(m[0], m[1], true);
       if (ui === 'seen') this.seen();
@@ -2597,6 +2681,7 @@ async function doChoice(c, tok) {
   /* бонус за цельный образ — только если ответ в итоге пошёл в плюс */
   if (o._m && !timeout && COMBO[S.combo] > 0 && tot() - before > 0) { const c = COMBO[S.combo]; applyFx({ sp: c }, true); floatChip('Цельный образ', 'var(--rose)'); }
   judge(tot() - before);
+  (S.log = S.log || []).push({ t: c.title, tag: o.tag, d: tot() - before });   // для разбора «Почему так вышло?»
   if (r === 'jump') return 'jump';
   if (o.go) { S.stack = [{ label: o.go, i: 0 }]; return 'jump'; }
   if (o.call) { S.stack.push({ label: o.call, i: 0 }); return 'jump'; }
@@ -2619,16 +2704,24 @@ function judge(d) {
     if (d <= -5 && S.offered !== S.ch && S.vis.hud) offerFlowers();
   }
 }
+/* Накосячил — можно загладить за Крис-коины (правка Павла: «цветы, книжку… романтический выхлоп, чтобы оправдаться — только за бабки»).
+   Два варианта по месту действия, кнопки висят 8 секунд, раз за главу. Сами жесты — FIXES в story2.js. */
 function offerFlowers() {
   S.offered = S.ch;
-  const b = el('button', 'btn gold flowers', `Подарить цветы <small>+10 к искре · ${ic('gem')}1</small>`);
-  b.querySelector('svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
-  stage.append(b);
-  const kill = setTimeout(() => b.remove(), 6500);
-  b.addEventListener('click', () => {
-    clearTimeout(kill); b.remove();
-    spend(1, () => { applyFx({ sp: 10 }); FX.rain('#ff5c7c', 40); toast(`${ic('heart')}<div><small>Крис</small>«Цветы? Ладно. Почти прощён».</div>`); });
-  });
+  const pool = (FIXES[S.ch] || FIXES[0]).slice(), pick = [];
+  while (pick.length < 2 && pool.length) pick.push(pool.splice(Math.random() * pool.length | 0, 1)[0]);
+  const box = el('div', 'fixbox'); box.append(el('div', 'fixt', 'Загладить вину?'));
+  const kill = setTimeout(() => box.remove(), 8000);
+  for (const f of pick) {
+    const b = el('button', 'btn gold flowers', `${esc(f.t)} <small>${ic('gem')}${f.c}</small>`);
+    b.querySelector('svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
+    b.addEventListener('click', e => {
+      e.stopPropagation(); clearTimeout(kill); box.remove();
+      spend(f.c, () => { applyFx(f.fx); FX.rain(f.col || '#ff5c7c', 40, f.em); toast(`${ic('heart')}<div><small>Крис</small>«${esc(f.say)}»</div>`); });
+    });
+    box.append(b);
+  }
+  stage.append(box);
 }
 
 /* ---------- интерпретатор ---------- */
@@ -2673,7 +2766,7 @@ async function exec(st, tok) {
   if (st.summary != null) return summary(st.summary, tok);
   if (st.mini) { $('#dialog').hidden = true; const r = await MINI[st.mini](tok); if (tok !== runTok) return 'dead'; S.m[st.mini] = r; return; }
   if (st.distract) return distract(st.distract, tok);
-  if (st.kissfx) return st.kissfx === 'soft' ? kissSoft(tok) : kissScene(tok);
+  if (st.kissfx) return st.kissfx === 'soft' ? kissSoft(tok) : st.kissfx === 'roof' ? kissScene(tok, 'kiss_roof', 'kiss_roof2') : st.kissfx === 'door' ? kissScene(tok, 'kiss_door', null) : kissScene(tok);
   if (st.ending) { endGame(st.ending); return 'dead'; }
 }
 async function loop(tok) {
@@ -2699,7 +2792,7 @@ function start(fromSnap) {
   runTok++; tapWaiter = null; if (typing) typing.finish();
   ['#choices', '#mini', '#overlay', '#card', '#title', '#dialog'].forEach(s => { $(s).hidden = true; });
   $('#mini').innerHTML = ''; $('#banner') && $('#banner').remove(); $('#vibe').hidden = true;
-  document.querySelectorAll('.flowers').forEach(b => b.remove());
+  document.querySelectorAll('.flowers,.fixbox').forEach(b => b.remove());
   if (fromSnap) { S = clone(fromSnap.S); R = clone(fromSnap.R); }
   else { S = newState({ manner: meta.manner, trump: meta.trump }); R = { free: 1 }; hist = []; }
   applyVis(); drawRew();
@@ -2849,6 +2942,12 @@ function distract(d, tok) {
   b.addEventListener('click', () => { if (tok !== runTok) return; S.f[flag] = true; clearTimeout(t); Snd.sfx('tap'); out(); });
 }
 const bubbleHtml = (who, t, i) => `<div class="msg ${who === 'Ты' ? 'me' : 'k'}" style="animation-delay:${(i || 0) * .35}s">${who === 'Ты' ? '' : `<b style="color:${BRO_COL[who] || '#fff'}">${esc(who)}</b>`}${esc(t)}</div>`;
+/* какая версия переписки сегодня: по кругу, каждый вечер — следующая */
+function chatMsgs(id) {
+  const C = CHATS[id]; if (!C.vars) return C.msgs;
+  meta.chatN = meta.chatN || {}; const i = meta.chatN[id] = ((meta.chatN[id] ?? -1) + 1) % C.vars.length; saveMeta();
+  return C.vars[i];
+}
 async function chat(id, tok) {
   const C = CHATS[id], m = $('#mini');
   $('#dialog').hidden = true; m.hidden = false;
@@ -2856,7 +2955,7 @@ async function chat(id, tok) {
   const box = m.querySelector('.gmsgs'), gin = m.querySelector('.gin');
   let fast = false; m.onclick = () => { fast = true; };
   Snd.sfx('buzz'); buzz([60, 40, 60]);
-  for (const [who, t] of C.msgs) {
+  for (const [who, t] of chatMsgs(id)) {
     if (tok !== runTok) return;
     const ty = el('div', 'msg k typing', '<i></i><i></i><i></i>'); box.append(ty); box.scrollTop = box.scrollHeight;
     await sleep(fast ? 120 : 520 + Math.min(700, t.length * 12)); ty.remove();
@@ -2875,17 +2974,17 @@ async function chat(id, tok) {
 }
 
 /* ---------- поцелуй: наезд на её лицо, потом второй кадр — губы совсем близко ---------- */
-async function kissScene(tok) {
+async function kissScene(tok, first = 'kiss', second = 'kiss2') {
   const c = $('#cg');
   S.vis.music = 'love'; Snd.music('love');
-  setCg('kiss');
+  setCg(first);
   c.style.transformOrigin = '50% 40%'; c.style.transition = 'opacity .9s ease, transform 2.8s cubic-bezier(.35,.05,.35,1)';
   const beats = [0, 820, 1500, 2050, 2480, 2800];
   beats.forEach(t => setTimeout(() => { if (tok === runTok) { Snd.sfx('heart'); buzz(18); } }, t));
   await sleep(120); c.style.transform = 'scale(1.3) rotate(-1.2deg)';
   await sleep(2700); if (tok !== runTok) return;
-  const k2 = el('div', 'cgk'); k2.style.backgroundImage = `url(${A('cg_kiss2')})`; stage.append(k2);
-  requestAnimationFrame(() => k2.classList.add('on'));
+  if (second) { const k2 = el('div', 'cgk'); k2.style.backgroundImage = `url(${A('cg_' + second)})`; stage.append(k2); requestAnimationFrame(() => k2.classList.add('on')); }
+  else { const f = el('div', 'kflash'); stage.append(f); setTimeout(() => f.remove(), 1300); }
   Snd.sfx('kiss'); buzz([30, 60, 30]);
   setTimeout(() => FX.rain('#ff8fa6', 46, ['😘', '😘', '💋']), 350);
   await sleep(2100);
@@ -2950,6 +3049,9 @@ const MINI = {
   /* Фокус прямо на сцене: фокусник выходит в центр и сам показывает. Было 6 карт, стало 5 похожих —
      «твоей» нет, потому что нет ни одной прежней. Карты нарисованы в его спрайтах (mag_fan6, mag_back, mag_pocket, mag_fan5). */
   async cards(tok) {
+    /* все кадры фокуса — заранее в память, чтобы при смене ничего не мигало */
+    await Promise.race([Promise.all(['mag_fan6', 'mag_back', 'mag_pocket', 'mag_fan5'].map(n => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = A(n); }))), sleep(12000)]);
+    if (tok !== runTok) return;
     const kris = S.vis.sprites.kris ? { ...S.vis.sprites.kris } : null;
     if (kris) hideSprite('kris');
     showSprite('mag', 'fan6', 'c');
@@ -2957,17 +3059,20 @@ const MINI = {
     mg().classList.add('trick'); focusSprite('mag');
     /* переворот: сплющить, сменить кадр, вернуть. Сплющиваем вокруг середины самой картинки —
        у контейнера ширина 0 у правого края, и раньше фокусник «уезжал» за край экрана (на айфоне Кристины «что-то сломалось») */
+    /* переворот: сплющить саму картинку (transform на img — самый совместимый способ), сменить кадр, вернуть.
+       Новый кадр ждём до загрузки, иначе на медленном телефоне фокусник пропадал */
+    const curImg = () => { const b = mg(); return b ? [...b.querySelectorAll('img:not(.old)')].pop() : null; };
+    const loaded = (im, ms) => im && im.complete && im.naturalWidth ? Promise.resolve() : Promise.race([new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }), sleep(ms)]);
     const swap = async e => {
-      const box = mg(); if (!box) return;
-      const im = box.querySelector('img:not(.old)'), br = box.getBoundingClientRect(), ir = im ? im.getBoundingClientRect() : br;
-      box.style.transformOrigin = `${ir.left + ir.width / 2 - br.left}px 60%`;
-      const a1 = box.animate([{ scale: '1 1' }, { scale: '0.06 1' }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
+      const i1 = curImg(); if (!i1) return;
+      const a1 = i1.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.06)' }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
       await Promise.race([a1.finished.catch(() => {}), sleep(290)]);
       showSprite('mag', e, null, true); Snd.sfx('card');
-      const a2 = box.animate([{ scale: '0.06 1' }, { scale: '1 1' }], { duration: 190, easing: 'ease-out', fill: 'forwards' });
+      const i2 = curImg(); if (!i2 || i2 === i1) { a1.cancel(); return; }
+      await loaded(i2, 6000);
       a1.cancel();
+      const a2 = i2.animate([{ transform: 'scaleX(0.06)' }, { transform: 'scaleX(1)' }], { duration: 190, easing: 'ease-out' });
       await Promise.race([a2.finished.catch(() => {}), sleep(310)]);
-      a2.cancel();
     };
     const cap = t => { const d = $('#dialog'); d.hidden = false; d.dataset.w = 'k'; $('#name').textContent = NAMES.g; $('#name').dataset.w = 'o'; $('#text').textContent = t; $('#next').classList.remove('on'); };
     Snd.sfx('card');
@@ -2976,8 +3081,8 @@ const MINI = {
     cap('Смотри внимательно…');
     await swap('back'); await sleep(500);
     // тасует: простое покачивание с шорохом карт
-    const el = mg();
-    const sh = el.animate([{ rotate: '0deg', translate: '0 0' }, { rotate: '-3deg', translate: '-2% 0' }, { rotate: '3deg', translate: '2% -1%' }, { rotate: '0deg', translate: '0 0' }], { duration: 260, iterations: 6 });
+    const el = curImg();
+    const sh = el ? el.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-3deg) translateX(-2%)' }, { transform: 'rotate(3deg) translateX(2%)' }, { transform: 'rotate(0deg)' }], { duration: 260, iterations: 6 }) : { finished: Promise.resolve() };
     for (let k = 0; k < 9; k++) { Snd.sfx('card'); await sleep(170); }
     await Promise.race([sh.finished.catch(() => {}), sleep(400)]);
     if (tok !== runTok) return;
@@ -2991,7 +3096,7 @@ const MINI = {
     await say('o', NAMES.g, 'Одну карту я убрал в карман. Твою. Проверь — её здесь нет.');
     if (tok !== runTok) return;
     // обратно на свои места: он справа, Крис слева
-    const m2 = mg(); if (m2) { m2.classList.remove('trick'); m2.style.transformOrigin = ''; m2.getAnimations().forEach(a => a.cancel()); }
+    const m2 = mg(); if (m2) { m2.classList.remove('trick'); m2.querySelectorAll('img').forEach(i => i.getAnimations().forEach(a => a.cancel())); }
     showSprite('mag', 'smile', 'r');
     showSprite('kris', 'surprised', 'l');
     await sleep(300);
@@ -3254,14 +3359,15 @@ function endGame(id) {
   /* dyn: картинка концовки — там, где всё случилось (фон и наряд сцены), а не одна на все случаи */
   const E0 = ENDINGS[id], E = (E0.dyn && S.vis.bg) ? { ...E0, art: 'bg_' + S.vis.bg, sprite: kFile(S.vis.outfit, E0.dyn), dim: false } : E0, isNew = !meta.ends[id];
   meta.ends[id] = 1; meta.runs++; saveMeta(); store.del('run');
-  const final = { sp: S.sp, tr: S.tr, fu: S.fu };
+  const final = { sp: S.sp, tr: S.tr, fu: S.fu, f: { ...S.f }, n: { ...S.n }, m: { ...S.m } }, log = (S.log || []).slice();
+  let paidWhy = false;
   setHud(false); $('#dialog').hidden = true; $('#choices').hidden = true; $('#sprites').style.transform = ''; CSV.set(false); Snd.muffle(false);
   Snd.sfx('ending'); if (['night', 'second', 'gent', 'trio', 'shoulder', 'friend'].includes(id)) FX.rain('#ff8fa6', 70);
   if (id === 'night' && S.f.poltos) grantEgg('poltos');
   const total = Object.keys(ENDINGS).length, got = Object.keys(meta.ends).length;
   const next = Object.entries(ENDINGS).find(([k, e]) => !meta.ends[k] && !e.locked);
   const ch = CHATS.bros4, tail = ch.after[id] || ch.after.default;
-  const morning = id === 'seen' ? '' : `<div class="morn"><div class="eyebrow">Утро. Чат «Братики»</div>${[...ch.msgs, ...tail].map(([w, t], i) => bubbleHtml(w, t, i)).join('')}</div>`;
+  const morning = id === 'seen' ? '' : `<div class="morn"><div class="eyebrow">Утро. Чат «Братики»</div>${[...chatMsgs('bros4'), ...tail].map(([w, t], i) => bubbleHtml(w, t, i)).join('')}</div>`;
   const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
   const render = () => {
     ov.innerHTML = `<div class="scr">
@@ -3270,16 +3376,62 @@ function endGame(id) {
       <p>${E.text}</p>
       <div class="quote"><small>Что Крис написала Марте</small>${E.verdict}</div>
       <div class="res"><div style="--c:var(--rose)"><b data-v="${final.sp}">0</b>Искра</div><div style="--c:var(--sea)"><b data-v="${final.tr}">0</b>Доверие</div><div style="--c:var(--gold)"><b data-v="${final.fu}">0</b>Веселье</div></div>
+      <button class="btn alt" id="e-why">🔍 Почему так вышло? <small>${ic('gem')}1</small></button>
       ${hist.length ? `<button class="btn gold" id="e-rew">${ic('rew')} Перемотать к развилке <small>${R.free > 0 ? 'бесплатно' : '1 Крис-коин'}</small></button>` : ''}
       <div class="row"><button class="btn" id="e-new">Сыграть заново</button><button class="btn alt" id="e-gal">Концовки</button></div>
       ${next ? `<p style="color:var(--mut);font-size:13.5px">Открыто концовок: ${got} из ${total}. Подсказка к следующей: ${next[1].hint}</p>` : `<p style="color:var(--mut);font-size:13.5px">Ты открыл все концовки этого эпизода.</p>`}
       ${morning}</div>`;
     ov.querySelectorAll('.res b').forEach(b => { const v = +b.dataset.v, t0 = performance.now(); (function f(n) { const p = clamp((n - t0) / 900, 0, 1); b.textContent = Math.round(v * p); if (p < 1) requestAnimationFrame(f); })(t0); });
     const rw = $('#e-rew'); if (rw) rw.onclick = () => rewindList(() => { ov.className = 'solid'; ov.hidden = false; render(); });
+    $('#e-why').onclick = () => { Snd.sfx('tap'); const show = () => whyScreen(id, final, log, () => { ov.className = 'solid'; ov.hidden = false; render(); }); if (paidWhy) show(); else spend(1, () => { paidWhy = true; show(); }); };
     $('#e-new').onclick = () => { Snd.sfx('tap'); start(); };
     $('#e-gal').onclick = () => gallery('ends', () => { ov.className = 'solid'; ov.hidden = false; render(); });
   };
   render();
+}
+
+/* ---------- «Почему так вышло?» — разбор концовки за Крис-коин (идея Павла) ---------- */
+function whyScreen(id, fin, log, back) {
+  const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
+  const k = !!fin.f.kissed, sp = fin.sp, tr = fin.tr;
+  const row = (ok, t) => `<div class="wrow ${ok ? 'ok' : 'no'}"><b>${ok ? '✓' : '✗'}</b><span>${t}</span></div>`;
+  const nightRows = () => row(k, 'Поцелуй был' + (k ? '' : ' — а без него она не позовёт подняться')) + row(sp >= T.nightSp, `Искра ${sp} (нужно ${T.nightSp}+)`) + row(tr >= T.nightTr, `Доверие ${tr} (нужно ${T.nightTr}+)`);
+  const R = {
+    seen: 'Ты отправил три огонька. Ей шлют их все — ответа не будет.',
+    block: `Два токсичных ответа, а доверия было мало (${tr} из ${25} нужных, чтобы она хотя бы вежливо ушла).`,
+    ghost: 'Два токсичных ответа. Доверие было, поэтому она ушла вежливо, а не послала.',
+    coffee: `После кафе искра ${sp}, а нужно хотя бы ${T.coffeeSp}. Первые ответы были слишком вялые.`,
+    fight: `Ты устроил сцену в ресторане, а доверия было ${tr} (меньше ${T.fightTr}). Крика на людях она не прощает.`,
+    marta: 'Ты взял номер Марты и ушёл к ней посреди ужина.',
+    split: 'На предложение «пополам?» ты согласился. Это была проверка: на первом свидании платит мужчина.',
+    kiss_taxi: `Поцелуй был, но доверия ${tr} — меньше ${T.taxiTr}. Она почти ничего о тебе не знает.`,
+    gent: 'Она позвала подняться, а ты красиво ушёл. Это не ошибка — это секретная концовка.',
+    trio: 'Ты взял номер Марты и довёл шутку «втроём» до конца с достаточным весельем и искрой.',
+    friend: 'Поцелуя не было, доверие высокое, и у тебя был номер Марты.',
+    taxi240: 'У неё дома ты давил, когда она отодвигалась: два промаха — и такси.',
+    shoulder: `У неё дома ты слишком долго ничего не делал: за ${SIG.max} ходов не дошло до близости.`,
+    sleepy: 'Ты сделал массаж дважды подряд — она уснула.',
+    portrait: 'Ты не рассмотрел её рисунки, она взялась рисовать тебя, а ты не разрядил момент шуткой.',
+    night: 'Всё сошлось: поцелуй, искра, доверие — и ты прочитал её сигналы на диване.',
+  };
+  let main = '';
+  if (id === 'second' || id === 'night') main = `<p>${id === 'night' ? R.night : 'Чтобы она позвала подняться, должно сойтись три условия:'}</p>${nightRows()}`;
+  else if (id === 'bestfriend' || id === 'friendzone') main = `<p>Поцелуя не случилось.</p>${row(k, 'Поцелуй')}${row(sp >= T.kissSp, `Искра ${sp} (для поцелуя нужно ${T.kissSp}+ и поймать момент)`)}${row(tr >= T.secondTr, `Доверие ${tr} (для второго свидания нужно ${T.secondTr}+)`)}`;
+  else main = `<p>${R[id] || ''}</p>`;
+  const bad = log.filter(x => x.d < 0).sort((a, b) => a.d - b.d).slice(0, 3), good = log.filter(x => x.d > 0).sort((a, b) => b.d - a.d).slice(0, 3);
+  const li = l => l.map(x => `<div class="wli"><span>${esc(x.t)}: «${esc(x.tag)}»</span><b class="${x.d < 0 ? 'm' : 'p'}">${x.d > 0 ? '+' : '−'}${Math.abs(x.d)}</b></div>`).join('');
+  const tips = [];
+  if (tr < T.nightTr) tips.push('Доверие растёт от честности, внимания и ответов «для своих» — там, где ты знаешь её факты.');
+  if (sp < T.nightSp) tips.push('Искра — смелость к месту, комплименты, козырь в нужный момент.');
+  if (!k && !['seen', 'block', 'ghost', 'coffee', 'split', 'fight', 'marta'].includes(id)) tips.push('Поцеловать можно в четырёх местах: ресторан, море, куртка, дверь. Веди сам — или жди её сигнала.');
+  ov.innerHTML = `<button class="ib x" aria-label="Назад">${ic('x')}</button><div class="scr"><div class="eyebrow">Разбор вечера</div><h3>Почему так вышло</h3>
+    ${main}
+    ${bad.length ? `<div class="eyebrow" style="margin-top:6px">Сильнее всего навредило</div>${li(bad)}` : ''}
+    ${good.length ? `<div class="eyebrow" style="margin-top:6px">Лучше всего сработало</div>${li(good)}` : ''}
+    ${tips.length ? `<div class="eyebrow" style="margin-top:6px">В следующий раз</div>${tips.map(t => `<p class="small" style="color:#f3e3d3">${t}</p>`).join('')}` : ''}
+    <span style="flex:1"></span><button class="btn alt" id="w-back">Назад</button></div>`;
+  ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
+  $('#w-back').onclick = () => { Snd.sfx('tap'); back(); };
 }
 
 /* ---------- галерея, меню, заставка ---------- */
@@ -3383,9 +3535,16 @@ function wheel(onClose) {
 }
 
 /* ---------- загрузка ---------- */
+/* Картинки грузятся по порядку глав, по четыре за раз: сначала то, что понадобится раньше.
+   Раньше грузилось всё разом (больше сотни файлов), и на медленном телефоне нужные кадры (фокусник) не успевали. */
+const LOAD_ORDER = ['cg_title', 'bg_cafe', 'k_day', 'bg_street', 'bg_graffiti', 'm_', 'cg_hands', 'bg_plaza', 'mag', 'bg_roof', 'k_eve', 'cg_kiss_roof', 'bg_beach', 'cs_', 'k_wet', 'cg_kiss', 'bg_door', 'bg_home', 'k_home', 'cg_'];
+const loadRank = f => { const i = LOAD_ORDER.findIndex(p => f.startsWith(p)); return i < 0 ? 99 : i; };
 function preload() {
   const first = new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'assets/cg_title.webp'; });
-  IMAGES.forEach(f => { const i = new Image(); i.src = 'assets/' + f + '.webp'; });
+  const q = IMAGES.filter(f => f !== 'cg_title').sort((a, b) => loadRank(a) - loadRank(b));
+  const next = () => { const f = q.shift(); if (!f) return; const i = new Image(); i.onload = i.onerror = next; i.src = 'assets/' + f + '.webp'; };
+  for (let k = 0; k < 4; k++) next();
+  { const i = new Image(); i.src = 'assets/ig_avatar.jpg'; }   // настоящая аватарка Кристины из Инстаграма
   for (const a in ALT) ALT_LIST.forEach(f => { const i = new Image(); i.src = `assets/${a}/${f}.webp`; });
   return first;
 }
