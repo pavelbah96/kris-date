@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Крис">
 <meta name="theme-color" content="#120c14">
-<meta name="description" content="Один вечер в Барселоне. 20 концовок. Какая будет твоей?">
+<meta name="description" content="Один вечер в Барселоне. 19 концовок. Какая будет твоей?">
 <meta property="og:title" content="Свидание с Крис">
-<meta property="og:description" content="Один вечер в Барселоне. 20 концовок. Какая будет твоей?">
+<meta property="og:description" content="Один вечер в Барселоне. 19 концовок. Какая будет твоей?">
 <meta property="og:image" content="https://pavelbah96.github.io/kris-date/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -481,6 +481,60 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #stage.cs .opt.key{border-color:rgba(255,216,132,.7);color:#fff3d6}
 #stage.cs .mtabs{background:rgba(6,18,40,.6)}
 @media (prefers-reduced-motion:reduce){.sp.breath,.kbtn,#next.on{animation:none}}
+
+/* v0.4: алмазы, вечера, «Карта вечера», подарки, Зал славы (решения Павла 29.11) */
+.ib.on{background:var(--sea);color:#10222a}
+.bdg.gf{font-family:inherit;color:var(--gold);border:1px solid rgba(255,216,132,.4)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn small svg,.scr p svg,.scr .eyebrow svg,.prl svg,.bal svg{width:14px;height:14px;vertical-align:-2px;display:inline-block}
+.btn.pk{justify-content:space-between} .btn.pk span{display:flex;align-items:center;gap:6px;font-size:1.15em}
+.prl{display:flex;flex-direction:column;background:rgba(255,244,230,.06);border-radius:14px;padding:6px 12px;flex:none}
+.prl div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:#f3e3d3;padding:4px 0}
+.prl span{flex:1} .prl b{color:var(--gold);white-space:nowrap} .prl i{font-style:normal;color:var(--mut);font-size:12px;width:56px;text-align:right}
+.proto{border:1px dashed rgba(255,244,230,.25);border-radius:10px;padding:6px 10px}
+.bal{display:flex;gap:6px;flex:none} .bal span{flex:1;background:rgba(255,244,230,.07);border-radius:12px;padding:7px 6px;font-weight:700;font-size:12px;color:var(--mut);text-align:center;white-space:nowrap} .bal b{color:var(--cream)}
+.mapch{display:flex;flex-direction:column;gap:2px;padding-left:4px;flex:none}
+.mapch>b{font-weight:900;font-size:12px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin-bottom:2px}
+.mapf{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-weight:700;font-size:14px;color:rgba(255,244,230,.32);padding:5px 0 5px 4px}
+.mapf i{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,244,230,.22)}
+.mapf.on{color:var(--cream)} .mapf.on i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,216,132,.18)}
+.scr p.near{font-style:italic;color:var(--gold)}
+.rec{background:#fff7e8;color:#2a1826;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.25);flex:none;text-align:left}
+.rec .rk{font-weight:900;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#b22a48}
+.rec .rt{font-family:var(--f-hand);font-size:clamp(20px,6cqw,25px);line-height:1.15;font-weight:700}
+.rec .rn{font-size:11.5px;font-weight:700;color:#8a7482}
+.rec img,.rec video{width:100%;border-radius:10px} .rec audio{width:100%}
+.inp{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid rgba(255,244,230,.25);background:rgba(255,244,230,.08);color:var(--cream);font:inherit;font-weight:800;font-size:17px;outline:none;flex:none}
+.inp:focus{border-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px} .chk input{width:22px;height:22px;accent-color:#ff5c7c;flex:none}
+.gift{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--cream);background:rgba(255,244,230,.08);border-radius:14px;padding:10px 12px;flex:none}
+.gift i{font-style:normal;font-size:26px;flex:none;width:34px;text-align:center}
+.gift span{flex:1;font-weight:800;font-size:14.5px;line-height:1.2} .gift span small{display:block;font-weight:700;font-size:11.5px;color:var(--mut)}
+.gift b{flex:none;font-weight:900;color:var(--gold)}
+.gift.lux{background:linear-gradient(135deg,rgba(255,216,132,.22),rgba(255,92,124,.16));border:1px solid rgba(255,216,132,.4)}
+.scr.gsc{align-items:center;text-align:center}
+.gstage{position:relative;width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2540,#120c14);flex:none}
+.gstage img{position:absolute;left:50%;bottom:-22%;height:120%;max-width:none;translate:-50% 0}
+.gbig{position:absolute;right:6%;bottom:8%;font-size:clamp(64px,24cqw,110px);animation:gpop .7s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 8px 14px #000a)}
+.gsc.lux .gbig{right:3%;bottom:3%;font-size:clamp(96px,34cqw,160px);animation:gfly 2.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gpop{from{scale:0;rotate:-30deg}to{scale:1;rotate:0deg}}
+@keyframes gfly{0%{translate:-260% -120%;scale:.3;rotate:-20deg}55%{translate:-40% -60%;scale:1.3;rotate:8deg}100%{translate:0 0;scale:1;rotate:0deg}}
+.scr .row .btn{font-size:clamp(13px,3.7cqw,16px);padding:13px 8px}
+.shf{aspect-ratio:1;border-radius:14px;background:rgba(255,244,230,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+.shf i{font-style:normal;font-size:34px} .shf span{font-weight:800;font-size:11px;line-height:1.15;color:var(--mut)}
+.hrw{display:flex;align-items:center;gap:10px;background:rgba(255,244,230,.07);border-radius:12px;padding:9px 12px;font-weight:800;font-size:14.5px}
+.hrw em{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,244,230,.14);display:grid;place-items:center;font-size:12px}
+.hrw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .hrw i{font-style:normal;flex:none}
+.hrw.me{background:linear-gradient(135deg,#fff0c2,#ffd884);color:#3a2a10} .hrw.me em{background:#3a2a10;color:#ffd884}
+.hweek{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,216,132,.35);border-radius:16px;padding:12px;flex:none}
+.fund{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:13px;color:var(--mut);flex:none}
+.fund div{height:10px;border-radius:6px;background:rgba(255,244,230,.12);overflow:hidden} .fund i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffd884,#ff5c7c)}
+.feed{display:flex;flex-direction:column;gap:3px;flex:none} .fd{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:12.5px;color:var(--mut)} .fd i{font-style:normal;flex:none;opacity:.8} .fd.me{color:var(--gold)}
+.scr.crd{text-align:center;align-items:center} .crd p small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)} .scr .crd .pat,.scr.crd p.pat{font-family:var(--f-hand);font-size:26px;color:var(--gold)}
+.shr{width:62%;align-self:center;border-radius:16px;box-shadow:0 14px 40px #000a;flex:none}
+a.btn{text-decoration:none;box-sizing:border-box}
+.tabs.t4 button{font-size:10.5px;padding:8px 2px}
+.sp.bear::after{content:"🧸";position:absolute;left:0;bottom:7%;translate:-185% 0;font-size:clamp(70px,26cqw,120px);filter:drop-shadow(0 8px 10px #0008);pointer-events:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -489,6 +543,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <symbol id="i-fun" viewBox="0 0 24 24"><path fill="currentColor" d="m12 1 2.600 6.900L21.500 9l-5.200 4.600L18 21l-6-3.800L6 21l1.700-7.400L2.500 9l6.900-1.100L12 1z"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M14.500 2a7.500 7.500 0 0 0-7.200 9.600L2 16.900V22h5.100v-2.600h2.600v-2.600h2.500l.9-.9A7.500 7.500 0 1 0 14.500 2zm2.300 7.400a2.200 2.200 0 1 1 0-4.400 2.200 2.200 0 0 1 0 4.400z"/></symbol>
 <symbol id="i-rew" viewBox="0 0 24 24"><path fill="currentColor" d="M11.500 5v14L2 12l9.500-7zm10.500 0v14l-9.500-7L22 5z"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5v14l9.500-7L2 5zm10.500 0v14L22 12l-9.500-7z"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h12a3 3 0 0 1 3 3v17H6.500A2.500 2.500 0 0 1 4 19.500V3a1 1 0 0 1 1-1zm1.500 16a.5.5 0 0 0 0 1H18v-1H6.500zM8 6v2h8V6H8zm0 4v2h6v-2H8z"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v2.600H3V5zm0 5.700h18v2.600H3v-2.600zm0 5.700h18V19H3v-2.600z"/></symbol>
 <symbol id="i-snd" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4.500v-15L7 9H3zm12.500-1.500v9a5 5 0 0 0 0-9zM14 2.500v2.200a7.500 7.500 0 0 1 0 14.600v2.200a9.700 9.700 0 0 0 0-19z"/></symbol>
@@ -510,7 +565,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   <header id="hud" class="off">
     <div class="hrow">
       <div id="chip"></div><span class="sp8"></span>
-      <button class="ib" id="b-rew" aria-label="Перемотать назад"><svg><use href="#i-rew"/></svg><span class="dot" id="rew-n"></span></button>
+      <button class="ib" id="b-skip" aria-label="Скип прочитанного"><svg><use href="#i-skip"/></svg></button>
+      <button class="ib" id="b-rew" aria-label="Карта вечера"><svg><use href="#i-rew"/></svg><span class="dot" id="rew-n"></span></button>
       <button class="ib" id="b-book" aria-label="Блокнот"><svg><use href="#i-book"/></svg></button>
       <button class="ib" id="b-menu" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
     </div>
@@ -534,6 +590,52 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </div></div>
 <script>
 const ART_FILES = { anime: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], pixel: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], orig: ["cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under"] };
+const CATALOG = {
+  "_": "Единый список цен и товаров: его читает и игра (build.sh вшивает в index.html как CATALOG), и сервер оплаты. Решения Павла 29.11.2026, см. design/МОНЕТИЗАЦИЯ-ИТОГ.md. Цены в евроцентах, НДС включён.",
+  "currency": "EUR",
+  "site": "https://pavelbah96.github.io/kris-date/",
+  "tiers": {
+    "date":   { "name": "Свидание", "price": 599,  "evenings": 3, "gems": 3, "desc": "3 вечера, 3 алмаза в подарок, первое использование инструментов бесплатно, коллекция концовок, колесо раз в день" },
+    "vip":    { "name": "VIP",      "price": 1999, "desc": "Весь первый эпизод без лимитов: вечера, отмены, прыжки, подсказки, «Чего не хватило», все допсцены" },
+    "patron": { "name": "Меценат",  "price": 4999, "desc": "Всё из VIP, имя в Зале славы навсегда и в титрах, бэкстейдж-пак, второй эпизод в подарок" }
+  },
+  "upgrades": { "date>vip": 1400, "date>patron": 4400, "vip>patron": 3000 },
+  "packs": [
+    { "id": "pack6",  "gems": 6,  "price": 299 },
+    { "id": "pack13", "gems": 13, "price": 599 },
+    { "id": "pack24", "gems": 24, "price": 999 }
+  ],
+  "costs": { "evening": 4, "jump": 2, "undo": 1, "hint": 1, "why": 1, "gesture": 1, "scene": 2 },
+  "freeTrials": ["undo", "jump", "why", "hint"],
+  "wheel": [
+    { "kind": "content" }, { "kind": "gems", "n": 1 }, { "kind": "content" }, { "kind": "gems", "n": 2 },
+    { "kind": "content" }, { "kind": "gems", "n": 1 }, { "kind": "content" }, { "kind": "gems", "n": 3 }
+  ],
+  "wheelContent": ["w1", "p1", "w2", "w3", "p2", "w4", "w5", "p3", "w6", "w7", "p4", "w8"],
+  "gifts": [
+    { "id": "coffee",    "name": "Кофе",                         "price": 299,   "group": "date",   "em": "☕", "where": ["cafe"] },
+    { "id": "dessert",   "name": "Десерт",                       "price": 499,   "group": "date",   "em": "🍰", "where": ["cafe", "roof"] },
+    { "id": "song",      "name": "Песня уличного гитариста",     "price": 499,   "group": "date",   "em": "🎸", "where": ["street", "graffiti", "plaza"] },
+    { "id": "bear",      "name": "Огромный плюшевый медведь из тира", "price": 799, "group": "date", "em": "🧸", "where": ["street", "plaza"] },
+    { "id": "champagne", "name": "Шампанское",                   "price": 999,   "group": "date",   "em": "🍾", "where": ["roof", "home"] },
+    { "id": "bouquet",   "name": "Букет",                        "price": 1999,  "group": "date",   "em": "💐" },
+    { "id": "limo",      "name": "Лимузин до дома",              "price": 2999,  "group": "luxury", "em": "🚘" },
+    { "id": "star",      "name": "Звезда её имени",              "price": 4999,  "group": "luxury", "em": "🌟" },
+    { "id": "yacht",     "name": "Яхта на вечер",                "price": 9900,  "group": "luxury", "em": "🛥️" },
+    { "id": "heli",      "name": "Вертолёт над городом",         "price": 19900, "group": "luxury", "em": "🚁" }
+  ],
+  "named": [
+    { "id": "bench",    "name": "Именная скамейка в парке",              "price": 2999, "stock": 10, "em": "🪑" },
+    { "id": "cocktail", "name": "Коктейль с твоим именем в меню кафе",  "price": 4999, "stock": 5,  "em": "🍸" },
+    { "id": "cameo",    "name": "Камео во втором эпизоде",               "price": 9900, "stock": 3,  "em": "🎬" }
+  ],
+  "giftcode": { "name": "Подарить игру другу", "price": 599 },
+  "legal": {
+    "age": "Мне есть 18 лет",
+    "waiver": "Хочу получить доступ сразу и понимаю, что теряю право отказаться от покупки в течение 14 дней"
+  }
+}
+;
 /* ====== СЦЕНАРИЙ v0.2 «Свидание с Крис» ======
    Это содержание для новой версии. Движок (engine.js) под него ещё НЕ переписан — см. design/ПЛАН-v2.md.
 
@@ -890,7 +992,7 @@ const SIGNALS = {
   STRIKE: 'Она чуть отстраняется и поправляет свитер.',
 };
 
-/* ───────── ЗАГЛАДИТЬ ВИНУ (за Крис-коины) ─────────
+/* ───────── ЗАГЛАДИТЬ ВИНУ (жест за 1 алмаз, решение Павла 29.11: все жесты по одной цене) ─────────
    После сильного минуса (−5 и больше) игра раз за главу предлагает два жеста по месту действия. c — цена в коинах. */
 const FIXES = {
   0: [ { t: 'Отправить ей букет', c: 1, fx: { sp: 8, tr: 2 }, say: 'Цветы? Ладно. Почти прощён.' },
@@ -898,18 +1000,18 @@ const FIXES = {
   1: [ { t: 'Заказать ей вторую матчу', c: 1, fx: { sp: 5, tr: 4 }, say: 'Вторая матча. Ты знаешь, как меня купить.', em: ['🍵'] },
        { t: 'Нарисовать извинение на салфетке', c: 1, fx: { tr: 8, fu: 2 }, say: 'Котик с грустными глазами? Ладно, прощён.' },
        { t: 'Купить ей букет у цветочницы на углу', c: 1, fx: { sp: 9 }, say: 'Цветы? Ладно. Почти прощён.', em: ['💐', '🌷'] } ],
-  2: [ { t: 'Купить ей книгу в букинистической лавке', c: 2, fx: { tr: 10, sp: 5 }, say: 'Ты где её нашёл? Я эту книгу два года ищу.', em: ['📖'] },
+  2: [ { t: 'Купить ей книгу в букинистической лавке', c: 1, fx: { tr: 10, sp: 5 }, say: 'Ты где её нашёл? Я эту книгу два года ищу.', em: ['📖'] },
        { t: 'Попросить гитариста сыграть для неё', c: 1, fx: { sp: 8, fu: 2 }, say: 'Это нечестно. На музыку я не умею злиться.', em: ['🎸', '🎶'] },
        { t: 'Купить ей розу у продавца', c: 1, fx: { sp: 8 }, say: 'Одна роза. Банально. Но работает.', em: ['🌹'] } ],
   3: [ { t: 'Попросить фокусника показать фокус для неё', c: 1, fx: { fu: 8, sp: 4 }, say: 'Ладно. Волшебство засчитано. Ты — тоже.', em: ['🃏', '✨'] },
        { t: 'Купить розу у продавщицы на площади', c: 1, fx: { sp: 8 }, say: 'Одна роза. Банально. Но работает.', em: ['🌹'] } ],
-  4: [ { t: 'Отправить к столику букет через официанта', c: 2, fx: { sp: 12, tr: 4 }, say: 'Весь ресторан смотрит. Ты псих. Мне нравится.', em: ['💐', '🌹'] },
-       { t: 'Заказать скрипача к вашему столику', c: 2, fx: { sp: 10, fu: 4 }, say: 'Скрипач?! Я сейчас умру от неловкости. И от счастья.', em: ['🎻', '🎶'] },
+  4: [ { t: 'Отправить к столику букет через официанта', c: 1, fx: { sp: 12, tr: 4 }, say: 'Весь ресторан смотрит. Ты псих. Мне нравится.', em: ['💐', '🌹'] },
+       { t: 'Заказать скрипача к вашему столику', c: 1, fx: { sp: 10, fu: 4 }, say: 'Скрипач?! Я сейчас умру от неловкости. И от счастья.', em: ['🎻', '🎶'] },
        { t: 'Заказать её любимый десерт', c: 1, fx: { sp: 5, fu: 3 }, say: 'Взятка десертом. Принимается.', em: ['🍰'] } ],
   5: [ { t: 'Купить плед у ночного продавца', c: 1, fx: { tr: 8 }, say: 'Тёплый. Ладно, ты прощён наполовину.' },
-       { t: 'Запустить для неё небесный фонарик', c: 2, fx: { sp: 12, tr: 4 }, say: 'Загадала желание. Не скажу какое. Но про тебя.', em: ['🏮', '✨'] } ],
+       { t: 'Запустить для неё небесный фонарик', c: 1, fx: { sp: 12, tr: 4 }, say: 'Загадала желание. Не скажу какое. Но про тебя.', em: ['🏮', '✨'] } ],
   6: [ { t: 'Заказать доставку её любимой матчи', c: 1, fx: { sp: 4, tr: 5 }, say: 'Матча в час ночи. Ты меня знаешь.', em: ['🍵'] },
-       { t: 'Включить её любимую песню и позвать танцевать', c: 2, fx: { sp: 10, fu: 3 }, say: 'Ну ты и… Ладно. Один танец.', em: ['🎶', '💃'] } ],
+       { t: 'Включить её любимую песню и позвать танцевать', c: 1, fx: { sp: 10, fu: 3 }, say: 'Ну ты и… Ладно. Один танец.', em: ['🎶', '💃'] } ],
 };
 
 /* Темы для двух вопросов в кафе (из пяти игрок успевает спросить две) */
@@ -984,6 +1086,12 @@ const C5_COLD = { choice: { id: 'c5_cold', title: 'Она замёрзла', opt
       ['me', 'Санёк.'],
       ['k', 'laugh', 'Передай Саньку, что он идиот.'] ] },
   ] } };
+
+/* допсцены: название, подводка на карточке предложения и сцена в STORY */
+const EXTRAS = {
+  dance: { title: 'Танец на площади', tease: 'Гитарист у фонтана заиграл что-то медленное. Крис замерла на полуслове.', scene: 'x_dance' },
+  stars: { title: 'Звёзды над крышей', tease: 'На соседних столиках гасят свечи. Над крышей проступает небо.', scene: 'x_stars' },
+};
 
 const STORY = {
 
@@ -1061,6 +1169,7 @@ ch1: [
   { chapter: 1 },
   { outfit: 'day' }, { bg: 'cafe' }, { music: 'day' },
   ['n', '17:04. Ты пришёл на двадцать минут раньше и уже дважды пересел.'],
+  { named: 'cocktail', t: n => `Ты успел выучить меню. Коктейль дня называется «${n}».` },   // имя покупателя именного коктейля, видят все
   { show: 'kris', e: 'smile' },
   ['k', 'smile', 'Ты настоящий. Уже неплохо.'],
   ['k', 'laugh', 'В прошлый раз вместо «Алекса, 29» пришёл Олег, 48. С гитарой и мамой.'],
@@ -1469,6 +1578,7 @@ ch2_end: [
 ch3: [
   { chapter: 3 },
   { bg: 'plaza' }, { music: 'eve' },
+  { named: 'bench', t: n => `У входа на площадь скамейка с латунной табличкой: «${n}».` },   // именная скамейка, видят все
   { show: 'kris', e: 'hand' },
   ['n', 'Толпа на площади плотная, как в метро в шесть вечера. Крис относит в сторону.'],
   ['k', 'hand', 'Не потеряйся!'],
@@ -1543,6 +1653,7 @@ ch3: [
       ['k', 'annoyed', 'Двадцать центов. Широкая душа.'] ] },
   ] } },
   { hide: 'mag' }, { show: 'kris', e: 'flirt', at: 'c' },
+  { extra: 'dance' },
   ['k', 'flirt', 'Так. Я домой — переодеться. В девять тридцать на крыше «Террат».'],
   ['k', 'wink', 'Не опаздывай. Одна я там выгляжу как реклама одиночества.'],
   { hide: 'kris' },
@@ -1670,8 +1781,37 @@ ch4: [
         ['k', 'sad', 'Я тебе душу, а ты мне монетку из уха.'], ['k', 'smile', 'Ладно. Монетка красивая.'] ] },
     ] } },
   { note: 'real' },
+  { extra: 'stars' },
   { if: S => S.f.martaNum, then: [ { go: 'ch4_marta' } ] },
   { go: 'ch4_bill' },
+],
+
+/* ───────── ДОПСЦЕНЫ (решение Павла 29.11) ─────────
+   Маленькие сцены за 2 алмаза. Купил один раз — открыта навсегда и в следующих вечерах идёт бесплатно.
+   На шкалы, флаги и концовки не влияют: это только контент («деньги не покупают её расположение»).
+   Ставятся шагом { extra: 'id' } только на верхнем уровне сцены. Тексты выдуманы — Кристине проверить. */
+x_dance: [
+  ['n', 'У фонтана садится гитарист и начинает что-то медленное. Крис останавливается на полуслове.'],
+  ['k', 'excited', 'О нет. Это же моя песня. Пойдём.'],
+  ['me', 'Куда?'],
+  ['k', 'hand', 'Танцевать. Прямо тут. Не смотри так, нас тут никто не знает.'],
+  ['n', 'Ты не умеешь. Она, как выясняется, тоже. Вы топчетесь по кругу и наступаете друг другу на ноги.'],
+  ['k', 'laugh', 'Ты ведёшь или я? Кто-то из нас должен вести!'],
+  ['n', 'Туристы снимают вас на телефоны. Старушка на скамейке показывает большой палец.'],
+  ['k', 'shy', 'Всё, хватит. А то я привыкну.'],
+  ['n', 'Гитарист кивает вам, как старым знакомым.'],
+  { ret: true },
+],
+x_stars: [
+  ['n', 'На соседних столиках гасят свечи. Над крышей проступает небо.'],
+  ['k', 'dreamy', 'Смотри. Вон та, яркая. В детстве я думала, что это моя личная звезда.'],
+  ['me', 'А теперь?'],
+  ['k', 'smile', 'А теперь знаю, что это самолёт на Майорку. Но привычка осталась.'],
+  ['n', 'Она запрокидывает голову. Ты смотришь не на небо.'],
+  ['k', 'shy', 'Ты не туда смотришь.'],
+  ['me', 'Туда.'],
+  ['k', 'flirt', 'Ладно. Засчитано.'],
+  { ret: true },
 ],
 ch4_marta: [
   ['n', 'Телефон вздрагивает. Сообщение от Марты: «Ну что, Крис тебя ещё не утомила? Мы с ней поспорили, что ты не решишься позвать нас обеих 😏»'],
@@ -2106,6 +2246,229 @@ toxic: [
 ],
 
 };
+/* ====== ЗАПИСИ КРИСТИНЫ: черновики текстов ======
+   Всё, что Кристина должна записать сама (голосовые, фото, видео). Пока записей нет, игра показывает текст черновика
+   с пометкой «запись скоро». Когда запись готова — вписать путь в file, и игра начнёт её проигрывать.
+   Из этого файла собирается список для Кристины: node tools/records.mjs → design/ЗАПИСИ-КРИСТИНЫ.md.
+   kind: voice — голосовое, photo — фото, video — видео. t — черновик текста или описание кадра. Без откровенного. */
+const KRIS_REC = {
+  /* экран благодарности сразу после оплаты (п. 1) */
+  thanks_date:   { kind: 'voice', file: null, t: 'Привет! Это настоящая Крис. Спасибо, что купил игру, мне правда приятно. Внутри три вечера со мной. Не торопись и слушай, что я говорю: я там ничего не говорю просто так.' },
+  thanks_vip:    { kind: 'voice', file: null, t: 'Ого, VIP. Спасибо! Теперь у тебя всё без лимитов. Можешь ошибаться сколько хочешь, я никому не расскажу.' },
+  thanks_patron: { kind: 'video', file: null, t: 'Меценат. Серьёзно? Спасибо тебе огромное. Твоё имя будет в Зале славы и в титрах, а второй эпизод придёт тебе первым.' },
+
+  /* награда за каждую новую концовку (п. 5): 19 штук */
+  end_seen:       { kind: 'voice', file: null, t: 'Три огонька? Серьёзно? Мне их шлют по сто штук в день. Напиши словами, я читаю. Честно.' },
+  end_block:      { kind: 'voice', file: null, t: 'Ну ты и хам. В жизни я бы заблокировала ещё быстрее. Давай заново, только по-человечески.' },
+  end_coffee:     { kind: 'voice', file: null, t: 'Один кофе, и разошлись. Бывает. Но я видела: ты можешь интереснее.' },
+  end_ghost:      { kind: 'voice', file: null, t: 'Я слилась вежливо, заметил? Это потому, что ты не безнадёжен. Попробуй ещё.' },
+  end_fight:      { kind: 'voice', file: null, t: 'Сцена в ресторане? Мой личный кошмар. Никогда так не делай. Ни в игре, ни в жизни.' },
+  end_marta:      { kind: 'voice', file: null, t: 'Ушёл к Марте. Посреди ужина. Я всё видела. Передавай ей привет.' },
+  end_split:      { kind: 'voice', file: null, t: 'Пополам? На первом свидании? Ладно, шучу. Нет, не шучу.' },
+  end_friendzone: { kind: 'voice', file: null, t: 'Теперь ты получаешь от меня мемы по утрам. Поздравляю, это пожизненно.' },
+  end_bestfriend: { kind: 'voice', file: null, t: 'Ты мне как брат. Да, я знаю, как это звучит. Прости.' },
+  end_friend:     { kind: 'voice', file: null, t: 'Мы с Мартой решили, что ты хороший. Это комплимент. Наверное.' },
+  end_kiss_taxi:  { kind: 'voice', file: null, t: 'Поцелуй был. Такси тоже. Я не жалею. А ты?' },
+  end_second:     { kind: 'voice', file: null, t: 'Я сама позвала тебя второй раз. Запомни этот день, со мной такое редко.' },
+  end_gent:       { kind: 'voice', file: null, t: 'Ты отказался подняться. Я до сих пор стою у двери и не понимаю, что это было. Красиво.' },
+  end_trio:       { kind: 'voice', file: null, t: 'До шести утра. Втроём. Только никому не рассказывай, кто в итоге выиграл.' },
+  end_taxi240:    { kind: 'voice', file: null, t: 'Куда ты так летел? Я же никуда не убегала. В следующий раз медленнее.' },
+  end_shoulder:   { kind: 'voice', file: null, t: 'Три часа не шевелился, чтобы меня не разбудить. Вот это, между прочим, и есть романтика.' },
+  end_sleepy:     { kind: 'voice', file: null, t: 'Я уснула на шестой минуте массажа. Это лучший комплимент, который я умею делать.' },
+  end_portrait:   { kind: 'voice', file: null, t: 'Нос я переделывала четыре раза. Он у тебя сложный. Портрет оставлю себе.' },
+  end_night:      { kind: 'photo', file: null, t: 'Фото: утро, балкон, чашка кофе. Подпись голосом: «Доброе утро. Рубашку не отдам. И да, так было не с каждым».' },
+
+  /* призы колеса (п. 7): пул из голосовых и фото с бэкстейджа */
+  w1: { kind: 'voice', file: null, t: 'Доброе утро. Или вечер. Я не знаю, когда ты это слушаешь, но привет.' },
+  w2: { kind: 'voice', file: null, t: 'Сегодня я пила матчу и подумала, что надо записать тебе голосовое. Вот, записала.' },
+  w3: { kind: 'voice', file: null, t: 'Совет дня: не пиши девушке «привет, как дела». Пиши что угодно, только не это.' },
+  w4: { kind: 'voice', file: null, t: 'Если я смеюсь на свидании, всё хорошо. Если молчу и улыбаюсь, беги. Шучу. Наполовину.' },
+  w5: { kind: 'voice', file: null, t: 'Я сейчас рисую. Получается ужасно. Никому не покажу. Тебе тоже.' },
+  w6: { kind: 'voice', file: null, t: 'Барселона сегодня красивая. Жалко, что ты не видишь. Хотя ты же видишь, в игре.' },
+  w7: { kind: 'voice', file: null, t: 'Любимое аниме я спрошу на свидании. Готовь ответ, от него многое зависит.' },
+  w8: { kind: 'voice', file: null, t: 'Спасибо, что заходишь каждый день. Я заметила.' },
+  p1: { kind: 'photo', file: null, t: 'Фото с бэкстейджа: Крис выбирает платье для сцены на крыше.' },
+  p2: { kind: 'photo', file: null, t: 'Фото с бэкстейджа: Крис и её настоящий скетчбук.' },
+  p3: { kind: 'photo', file: null, t: 'Фото с бэкстейджа: Крис позирует для эмоции «удивилась», кадр из-за камеры.' },
+  p4: { kind: 'photo', file: null, t: 'Фото с бэкстейджа: Крис смеётся, глядя на себя нарисованную.' },
+
+  /* реакция на каждый подарок (п. 8) */
+  g_coffee:    { kind: 'voice', file: null, t: 'О, кофе. На овсяном? Ты запомнил. Спасибо.' },
+  g_dessert:   { kind: 'voice', file: null, t: 'Десерт? Ты опасный человек. Половину отдам тебе. Нет, не отдам.' },
+  g_song:      { kind: 'voice', file: null, t: 'Он играет для меня? Это ты устроил? Ну всё, я краснею.' },
+  g_bear:      { kind: 'voice', file: null, t: 'Он больше меня! Как я его понесу? Ладно, понесу. Назову в честь тебя.' },
+  g_champagne: { kind: 'voice', file: null, t: 'Шампанское? Мы что-то празднуем? Давай праздновать.' },
+  g_bouquet:   { kind: 'voice', file: null, t: 'Это мне? Такой огромный? Его же не обхватить. Спасибо. Правда.' },
+  g_limo:      { kind: 'voice', file: null, t: 'Лимузин. До дома. Тут идти десять минут. Ты ненормальный. Поехали.' },
+  g_star:      { kind: 'voice', file: null, t: 'Ты назвал звезду моим именем? Ты ненормальный. Покажи, где она.' },
+  g_yacht:     { kind: 'voice', file: null, t: 'Яхта. На вечер. Ты ненормальный, я уже говорила? Где моя капитанская фуражка?' },
+  g_heli:      { kind: 'video', file: null, t: 'ВЕРТОЛЁТ?! Ты совсем ненормальный. Я боюсь высоты. Летим.' },
+  g_bench:     { kind: 'voice', file: null, t: 'Теперь в парке есть скамейка с твоим именем. Я буду на ней сидеть. Иногда.' },
+  g_cocktail:  { kind: 'voice', file: null, t: 'В кафе появился коктейль с твоим именем. Я попробовала. Он крепкий.' },
+  g_cameo:     { kind: 'voice', file: null, t: 'Ты будешь во втором эпизоде. Бармен или таксист, решим. Готовься к славе.' },
+
+  /* бэкстейдж-пак для «Мецената» (п. 1) */
+  b1: { kind: 'video', file: null, t: 'Видео 30–60 секунд: Крис рассказывает, как придумывали игру и что в ней правда про неё.' },
+  b2: { kind: 'photo', file: null, t: 'Пять фото со съёмки эмоций: те самые кадры, по которым рисовали Крис в игре.' },
+  b3: { kind: 'voice', file: null, t: 'Крис читает три своих любимых реплики из игры и смеётся над ними.' },
+  b4: { kind: 'photo', file: null, t: 'Фото настоящего скетчбука Крис: разворот с рисунком.' },
+};
+/* подписи групп для списка и галереи */
+const KRIS_REC_GROUPS = [
+  ['thanks_', 'Спасибо после оплаты'], ['end_', 'Награды за концовки'], ['w', 'Колесо: голосовые'], ['p', 'Колесо: фото с бэкстейджа'],
+  ['g_', 'Реакции на подарки'], ['b', 'Бэкстейдж для «Мецената»'],
+];
+</script>
+<script>
+/* ====== ПРОТОТИП «СЕРВЕРА» В БРАУЗЕРЕ ======
+   Настоящих денег тут нет: покупки «понарошку», всё хранится в localStorage.
+   Это образец правил для настоящего сервера. Тот же набор методов сессия «оплата» пишет в pay/client/backend_server.js,
+   и ./build.sh server подставляет его вместо этого файла. Договор: design/РАЗДЕЛ-РАБОТ-ОПЛАТА.md. Цены: catalog.json. */
+(() => {
+if (window.KD_BACKEND) return;
+const C = CATALOG, K = 'kd2_';
+const get = (k, d) => { try { const v = localStorage.getItem(K + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
+const del = k => { try { localStorage.removeItem(K + k); } catch (e) {} };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const isVip = t => t === 'vip' || t === 'patron';
+const RANK = { date: 1, vip: 2, patron: 3 };
+let a = null;
+function fresh(tier) {
+  const T = C.tiers[tier] || {};
+  return { tier, gems: T.gems || 0, evenings: T.evenings || 0, free: Object.fromEntries(C.freeTrials.map(k => [k, true])),
+    scenes: {}, ends: {}, content: {}, gifts: [], spinDay: '', packs: 0, name: null, spent: 0, lastEv: null, evN: 0 };
+}
+const save = () => set('acct', a);
+const pub = () => JSON.parse(JSON.stringify(a));
+function load() {
+  a = get('acct', null);
+  if (!a) {
+    a = fresh('date');                      // прототип: будто куплен тариф «Свидание»
+    const m = get('meta', null);            // концовки из прошлых версий прототипа сохраняем
+    if (m && m.ends) a.ends = { ...m.ends };
+    save();
+  }
+  return a;
+}
+const GIFTS = Object.fromEntries([...C.gifts, ...C.named].map(g => [g.id, g]));
+/* выдуманные имена для Зала славы: только в прототипе, на сервере их нет */
+const FAKE = [['Дима', 21900, ['heli', 'bouquet']], ['alex_bcn', 12900, ['yacht', 'limo']], ['Артём', 6990, ['star', 'bouquet']], ['Кто-то', 2990, ['limo']], ['Марк', 1490, ['champagne', 'dessert']], ['sanya', 799, ['bear']]];
+
+window.KD_BACKEND = {
+  mode: 'local',
+  async init() { load(); return pub(); },
+
+  /* платное действие за алмазы или вечер */
+  async act(action, ctx = {}) {
+    const cost = C.costs[action];
+    if (cost == null || !a.tier) return { ok: false, reason: a.tier ? 'action' : 'tier', acct: pub() };
+    const vip = isVip(a.tier);
+    if (action === 'evening') {
+      let how;
+      if (vip) how = 'vip';
+      else if (a.evenings > 0) { a.evenings--; how = 'evening'; }
+      else if (a.gems >= cost) { a.gems -= cost; how = 'gems'; }
+      else return { ok: false, reason: 'gems', need: cost - a.gems, acct: pub() };
+      a.evN++; a.lastEv = { id: 'e' + a.evN, ts: Date.now(), how, refunded: false };
+      save(); return { ok: true, acct: pub(), free: how !== 'gems', paid: how === 'gems' ? cost : 0, evening: a.lastEv.id };
+    }
+    if (action === 'scene' && a.scenes[ctx.id]) return { ok: true, acct: pub(), free: true, paid: 0 };   // уже открыта навсегда
+    let free = false, paid = 0;
+    if (vip) free = true;
+    else if (a.free[action]) { a.free[action] = false; free = true; }
+    else if (a.gems >= cost) { a.gems -= cost; paid = cost; }
+    else return { ok: false, reason: 'gems', need: cost - a.gems, acct: pub() };
+    if (action === 'scene') a.scenes[ctx.id] = 1;
+    save(); return { ok: true, acct: pub(), free, paid };
+  },
+
+  /* провал в первую минуту вечера возвращает попытку: один раз на вечер, время считает «сервер» */
+  async refundEvening(ctx = {}) {
+    const e = a.lastEv;
+    if (!e || e.id !== ctx.id || e.refunded || Date.now() - e.ts > 75000) return { acct: pub(), refunded: false };
+    e.refunded = true;
+    if (e.how === 'evening') a.evenings++; else if (e.how === 'gems') a.gems += C.costs.evening;
+    save(); return { acct: pub(), refunded: true };
+  },
+
+  /* покупка за деньги — в прототипе понарошку, товар выдаётся сразу */
+  async buy(sku, opts = {}) {
+    if (opts.name !== undefined) a.name = { text: String(opts.name || '').slice(0, 24), public: !!opts.public };
+    if (sku.startsWith('tier:')) {
+      const t = sku.slice(5); if (!C.tiers[t]) return { ok: false };
+      if (!a.tier) { const n = a.name, ends = a.ends; a = fresh(t); a.name = n; a.ends = ends; }
+      else if (RANK[t] > RANK[a.tier]) a.tier = t; else return { ok: false };
+      if (t !== 'date' && !a.evenings) a.evenings = 0;
+      save(); return { ok: true, acct: pub(), mock: true };
+    }
+    const pack = C.packs.find(p => p.id === sku);
+    if (pack) { a.gems += pack.gems; a.packs++; save(); return { ok: true, acct: pub(), mock: true }; }
+    if (sku === 'giftcode') return { ok: true, acct: pub(), mock: true, code: 'KRIS-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase() };
+    const m = sku.match(/^(gift|named):(.+)$/), g = m && GIFTS[m[2]];
+    if (!g) return { ok: false };
+    if (m[1] === 'named' && this._left(g.id) <= 0) return { ok: false, reason: 'stock', acct: pub() };
+    a.gifts.push({ id: g.id, ts: Date.now() }); a.spent += g.price;
+    save(); return { ok: true, acct: pub(), mock: true };
+  },
+  _left(id) { const g = GIFTS[id]; return g.stock - Math.min(g.stock - 1, { bench: 4, cocktail: 2, cameo: 1 }[id] || 0) - a.gifts.filter(x => x.id === id).length; },
+
+  /* крутка дня: 8 равных секторов, сектор выбирает «сервер» */
+  async spin() {
+    if (!a.tier) return { ok: false, reason: 'tier', acct: pub() };
+    if (a.spinDay === today()) return { ok: false, reason: 'done', acct: pub() };
+    const sector = Math.random() * C.wheel.length | 0, w = C.wheel[sector];
+    let prize;
+    if (w.kind === 'gems') prize = { kind: 'gems', n: w.n };
+    else {
+      const pool = C.wheelContent.filter(id => !a.content[id]);
+      if (pool.length) { const id = pool[Math.random() * pool.length | 0]; a.content[id] = 1; prize = { kind: 'content', id }; }
+      else prize = { kind: 'gems', n: 1, dupe: true };   // весь контент уже собран — вместо него алмаз
+    }
+    if (prize.kind === 'gems') a.gems += prize.n;
+    a.spinDay = today(); save();
+    return { ok: true, sector, prize, acct: pub() };
+  },
+
+  /* концовка: новая открывает запись Крис */
+  async ending(id) {
+    const isNew = !a.ends[id]; a.ends[id] = 1;
+    let reward = null;
+    if (isNew && !a.content['end_' + id]) { a.content['end_' + id] = 1; reward = 'end_' + id; }
+    save(); return { acct: pub(), isNew, reward };
+  },
+
+  /* сохранение вечера и снимки развилок (на каждую развилку — последний снимок) */
+  async saveRun(snap) { set('run', snap); },
+  async loadRun() { return get('run', null); },
+  async clearRun() { del('run'); },
+  async saveFork(id, meta, snap) { const ix = get('forks', {}); ix[id] = { title: meta.title, ch: meta.ch, ts: Date.now() }; set('forks', ix); set('fork_' + id, snap); },
+  async forks() { return get('forks', {}); },
+  async loadFork(id) { return get('fork_' + id, null); },
+
+  /* Зал славы, лента, сбор, тиражи — в прототипе выдуманные */
+  async hall() {
+    const me = a.spent > 0 || a.tier === 'patron' ? [[(a.name && a.name.text) || 'Ты', a.spent + (a.tier === 'patron' ? C.tiers.patron.price : 0), [...new Set(a.gifts.map(g => g.id))], true]] : [];
+    const rows = [...FAKE, ...me].map(([name, sum, gifts, mine]) => ({ name, sum, gifts, mine: !!mine })).sort((x, y) => y.sum - x.sum);
+    const month = rows.map(r => ({ ...r, sum: r.mine ? r.sum : Math.round(r.sum * .4) })).sort((x, y) => y.sum - x.sum);
+    const feed = [...a.gifts.slice(-2).reverse().map(g => ({ name: (a.name && a.name.text) || 'Ты', gift: g.id, ts: g.ts, mine: true })),
+      { name: 'Дима', gift: 'heli', ts: Date.now() - 3 * 60000 }, { name: null, gift: 'bouquet', ts: Date.now() - 41 * 60000 }, { name: 'Марк', gift: 'champagne', ts: Date.now() - 5 * 3600000 }];
+    return { mock: true, all: rows, month, week: month.slice(0, 3), feed, fund: { pct: Math.min(100, 12 + Math.round(a.spent / 500)) },
+      stock: Object.fromEntries(C.named.map(g => [g.id, this._left(g.id)])), named: { bench: ['Дима', 'alex_bcn'], cocktail: ['Артём'], cameo: [] },
+      patrons: ['Дима', 'alex_bcn', ...(a.tier === 'patron' ? [(a.name && a.name.text) || 'Ты'] : [])] };
+  },
+  async setName(n) { a.name = { text: String((n && n.text) || '').slice(0, 24), public: !!(n && n.public) }; save(); return { acct: pub() }; },
+
+  track(ev, data) { try { const l = get('events', []); l.push([Date.now(), ev, data || null]); set('events', l.slice(-300)); } catch (e) {} },
+
+  /* только в прототипе: переключатели для проверки */
+  dev: {
+    setTier(t) { if (t) { if (!a.tier) a = fresh(t); a.tier = t; if (t === 'date' && a.evenings < 1) a.evenings = C.tiers.date.evenings; } save(); return pub(); },
+    give(gems, evenings) { a.gems = gems; a.evenings = evenings; save(); return pub(); },
+    reset() { ['acct', 'run', 'forks', 'events'].forEach(del); Object.keys(localStorage).filter(k => k.startsWith(K + 'fork_')).forEach(k => localStorage.removeItem(k)); a = null; load(); return pub(); },
+  },
+};
+})();
 </script>
 <script>
 /* ====== ДВИЖОК v0.2 «Свидание с Крис» ======
@@ -2118,6 +2481,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const clone = o => JSON.parse(JSON.stringify(o));
 const rnd = a => a[Math.random() * a.length | 0];
+/* Случайность, которая влияет на игру (камень-ножницы, сигналы на диване), идёт из состояния вечера S.rs.
+   Оно лежит в снимке развилки, поэтому отмена ответа и прыжок не «перебрасывают кубик» (решение Павла 29.11). */
+const R01 = () => { let t = S.rs = (S.rs + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pickR = a => a[R01() * a.length | 0];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ic = id => `<svg><use href="#i-${id}"/></svg>`;
 const stage = $('#stage');
@@ -2129,9 +2496,41 @@ const store = {
   del(k) { try { localStorage.removeItem('kd2_' + k); } catch (e) {} },
 };
 let meta = Object.assign({ ends: {}, notes: {}, eggs: {}, seen: {}, gems: 0, runs: 0, mute: false, tut: 0, coach: 0, coachTabs: 0, gift: 0, spinDay: '', manner: 'bold', trump: 'magic' }, store.get('meta', {}));
-/* подарок новому игроку: 3 Крис-коина (в платной версии — «три алмаза за покупку», идея Кристины) */
-if (!meta.gift) { meta.gift = 1; meta.gems += 3; }
 const saveMeta = () => store.set('meta', meta);
+
+/* ---------- экономика: алмазы, вечера, тарифы (решения Павла 29.11, design/МОНЕТИЗАЦИЯ-ИТОГ.md) ----------
+   Баланс игра сама не меняет: всё идёт через window.KD_BACKEND (прототип — src/backend_local.js, потом сервер).
+   Цены — catalog.json. Eco.a — состояние игрока, сервер присылает его целиком после каждого действия. */
+const BK = window.KD_BACKEND, COST = CATALOG.costs;
+const eur = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(',00', '');
+const gemW = n => n % 10 === 1 && n % 100 !== 11 ? 'алмаз' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'алмаза' : 'алмазов';
+const eveW = n => n % 10 === 1 && n % 100 !== 11 ? 'вечер' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'вечера' : 'вечеров';
+const Eco = {
+  a: { tier: null, gems: 0, evenings: 0, free: {}, scenes: {}, ends: {}, content: {}, gifts: [], spinDay: '', packs: 0, name: null, spent: 0 },
+  set(acct) { if (acct) { this.a = acct; Object.assign(meta.ends, acct.ends || {}); } if (typeof drawRew === 'function') drawRew(); return this.a; },
+  vip() { return this.a.tier === 'vip' || this.a.tier === 'patron'; },
+  /* подпись цены на кнопке: «VIP», «Первый раз бесплатно» или число алмазов */
+  tag(action) { return this.vip() ? 'VIP' : this.a.free[action] ? 'Первый раз бесплатно' : `${ic('gem')}${COST[action]}`; },
+  eveTag() { return this.vip() ? 'VIP' : this.a.evenings > 0 ? `осталось ${this.a.evenings}` : `${ic('gem')}${COST.evening}`; },
+  async init() { this.set(await BK.init()); },
+  /* платное действие. Не хватает алмазов — открывается магазин, после покупки действие повторяется. */
+  async act(action, ctx) {
+    let r = await BK.act(action, ctx); this.set(r.acct);
+    if (!r.ok && r.reason === 'gems') { if (!(await shop({ need: r.need }))) return false; r = await BK.act(action, ctx); this.set(r.acct); }
+    if (!r.ok) return false;
+    BK.track('spend', { action, free: !!r.free, paid: r.paid || 0, id: ctx && ctx.id });
+    return r;
+  },
+};
+
+/* ---------- скип: что игрок уже читал (хранится между вечерами) ---------- */
+const READ = store.get('read', {});
+let skipOn = false, readT = 0;
+const hsh = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const wasRead = t => !!READ[hsh(t)];
+const markRead = t => { const k = hsh(t); if (READ[k]) return; READ[k] = 1; clearTimeout(readT); readT = setTimeout(() => store.set('read', READ), 1500); };
+const nap = ms => sleep(skipOn ? Math.min(ms, 70) : ms);   // паузы в режиме скипа
+function setSkip(v) { skipOn = !!v; const b = $('#b-skip'); if (b) b.classList.toggle('on', skipOn); }
 
 /* ---------- картинки ---------- */
 const OUTFIT = {
@@ -2334,7 +2733,7 @@ function newState(cfg = {}) {
   const moods = Object.keys(MOODS);
   return { stack: [{ label: 'start', i: 0 }], sp: START.sp, tr: START.tr, fu: START.fu, f: {}, m: {}, n: {}, picks: {}, streak: 0, funs: 0, ch: 0, offered: -1,
     manner: cfg.manner || 'bold', trump: cfg.trump || 'magic', trumpUsed: false, mood: cfg.mood || rnd(moods),
-    combo: 0, lastM: null, flip: 1, since: 0, lastCh: -1,
+    combo: 0, lastM: null, flip: 1, since: 0, lastCh: -1, rs: (Math.random() * 4294967296) >>> 0, ev: cfg.ev || null, born: Date.now(),
     vis: { bg: null, cg: null, outfit: 'day', sprites: {}, music: 'title', ui: null, dm: [], hud: false, art: ALT_OK(cfg.art) ? cfg.art : 'orig' } };
 }
 const tot = () => S.sp + S.tr + S.fu;
@@ -2365,7 +2764,9 @@ function drawBadges() {
   let h = `<span class="bdg m">${MANNERS[S.manner].name} <i>${dots}</i></span>`;
   if (S.trump) h += `<span class="bdg t${S.trumpUsed ? ' used' : ''}">${ic('fun')}${TRUMPS[S.trump].name}</span>`;
   if (S.f.moodKnown) h += `<span class="bdg md">Она ${MOOD_SHORT[S.mood]}</span>`;
+  h += `<button class="bdg gf" id="b-gift" aria-label="Угостить Крис">🎁 Угостить</button>`;
   badges.innerHTML = h;
+  $('#b-gift').onclick = e => { e.stopPropagation(); Snd.sfx('tap'); if (!$('#mini').hidden) return; giftShop(); };
 }
 let chipN = 0;
 function floatChip(text, color, neg, xr) {
@@ -2433,6 +2834,7 @@ function showSprite(id, e, at, instant) {
   S.vis.sprites[id] = { e, at, f: file };
   let s = $(`.sp[data-id="${id}"]`);
   if (!s) { s = el('div', 'sp breath'); s.dataset.id = id; $('#sprites').append(s); }
+  if (id === 'kris') s.classList.toggle('bear', !!S.f.bear);   // подаренный медведь: Крис носит его до конца вечера
   s.dataset.at = at;
   const old = [...s.querySelectorAll('img:not(.old)')].pop();
   if (!old || old.dataset.f !== pic(file)) {
@@ -2509,7 +2911,7 @@ stage.addEventListener('click', e => {
   if (e.target.closest('.sp[data-id="kris"]')) pokeKris();
   onTap();
 });
-document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button')) { e.preventDefault(); onTap(); } });
+document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button,input,textarea,a')) { e.preventDefault(); onTap(); } });
 let pokes = 0;
 function pokeKris() { if (++pokes === 12) grantEgg('lift'); }
 
@@ -2519,6 +2921,9 @@ async function say(w, name, text) {
   nm.textContent = name || ''; nm.dataset.w = w === 'me' ? 'me' : w === 'n' ? 'n' : w === 'k' ? 'k' : 'o';
   nx.classList.remove('on'); t.textContent = '';
   tapLock = performance.now() + 140;
+  /* скип: уже виденная реплика показывается сразу и сама уходит; новая — как обычно, ждёт касания */
+  if (skipOn && wasRead(text)) { t.textContent = text; await sleep(110); return; }
+  markRead(text);
   await new Promise(res => {
     let i = 0; const chars = [...text];
     const iv = setInterval(() => {
@@ -2557,19 +2962,25 @@ const Phone = {
   seen() { $('#phone .msgs').append(el('div', 'seen', 'Просмотрено')); },
   async dm(w, t, tok) {
     t = tx(t);
-    if (w !== 'me') { const m = $('#phone .msgs'), ty = el('div', 'msg k typing', '<i></i><i></i><i></i>'); m.append(ty); m.scrollTop = m.scrollHeight; await sleep(700 + Math.min(1100, t.length * 26)); ty.remove(); if (tok !== runTok) return; Snd.sfx('msg'); }
-    else Snd.sfx('whoosh');
+    const fast = skipOn && wasRead('dm:' + t); markRead('dm:' + t);
+    if (w !== 'me' && !fast) { const m = $('#phone .msgs'), ty = el('div', 'msg k typing', '<i></i><i></i><i></i>'); m.append(ty); m.scrollTop = m.scrollHeight; await sleep(700 + Math.min(1100, t.length * 26)); ty.remove(); if (tok !== runTok) return; Snd.sfx('msg'); }
+    else if (w === 'me') Snd.sfx('whoosh');
     S.vis.dm.push([w, t]); this.bubble(w, t);
-    await sleep(w === 'me' ? 520 : 900);
+    await sleep(fast ? 120 : w === 'me' ? 520 : 900);
   },
 };
 
 /* ---------- выбор ---------- */
+/* Снимок на каждой развилке: точка сюжета, шкалы, флаги, её настроение, состояние случайности (всё это лежит в S).
+   hist — развилки этого вечера (для «Отменить последний ответ»); у сервера хранится последний снимок каждой развилки
+   (для прыжка из «Карты вечера», в том числе из прошлых вечеров). */
+let RUN = null;
 function snapshot(c) {
-  const snap = clone({ S, R });
-  hist.push({ snap, title: c.title, ch: S.ch, id: c.id });
+  const snap = clone({ S });
+  hist.push({ snap, title: c.title, ch: S.ch, id: c.id, done: false });
   if (hist.length > 40) hist.shift();
-  store.set('run', snap);
+  RUN = snap; BK.saveRun(snap);
+  if (c.id && c.id !== 'sig') BK.saveFork(c.id, { title: c.title, ch: S.ch }, snap);
 }
 const visible = list => (list || []).filter(o => (!o.if || o.if(S)) && (!o.trump || (o.trump === S.trump && !S.trumpUsed)));
 function choose(c, tok, title) {
@@ -2621,10 +3032,10 @@ function choose(c, tok, title) {
       box.append(tabs, note);
     }
     box.append(list);
-    /* подсказка за Крис-коин: подсвечивает самый сильный ответ (идея Кристины про «ключевой ответ» за алмаз) */
+    /* подсказка за алмаз: подсвечивает самый сильный ответ (идея Кристины про «ключевой ответ»). Первый раз бесплатно. */
     if (c.id !== 'sig' && !c.dm) {
-      const hb = el('button', 'hintb', `${ic('gem')} Подсказка · 1`);
-      hb.onclick = e => { e.stopPropagation(); Snd.init(); spend(1, () => {
+      const hb = el('button', 'hintb', Eco.vip() ? `${ic('gem')} Подсказка` : Eco.a.free.hint ? `${ic('gem')} Подсказка · первый раз бесплатно` : `${ic('gem')} Подсказка · ${COST.hint}`);
+      hb.onclick = e => { e.stopPropagation(); Snd.init(); spend('hint', () => {
         const pool = c.styled ? Object.entries(c.styled).flatMap(([m, l]) => visible(l).map(o => [m, o])) : [];
         visible(c.opts).concat(visible(c.extra)).forEach(o => pool.push([null, o]));
         const sc = o => { const f = o.fx || {}; return (f.sp || 0) + (f.tr || 0) + (f.fu || 0) + (o.key && (meta.notes[o.key] || o.fan) ? 6 : 0) + (o.trump ? 8 : 0) - (o.inc && o.inc.toxic ? 99 : 0) - (o.key && !meta.notes[o.key] && !o.fan ? 99 : 0); };
@@ -2659,6 +3070,7 @@ async function doChoice(c, tok) {
   snapshot(c);
   if (c.dm) { await replyGate(tok); if (tok !== runTok) return 'dead'; }
   const { o, timeout } = await choose(c, tok); if (tok !== runTok) return 'dead';
+  { const h = hist[hist.length - 1]; if (h && h.id === c.id) h.done = true; }   // на этот вопрос уже ответили — его можно отменить
   const key = optKey(o);
   (meta.seen[c.id] = meta.seen[c.id] || {})[key] = 1; saveMeta();
   S.picks[c.id] = key;
@@ -2672,7 +3084,7 @@ async function doChoice(c, tok) {
     if (o._m !== S.manner) {
       if (fresh || o._m === 'toxic') floatChip('Теперь ты: ' + MANNERS[o._m].name, o._m === 'toxic' ? '#ff8a8a' : 'var(--sea)');   // новая сцена — новый образ, без штрафа
       else if (S.flip > 0) { S.flip = 0; floatChip('Теперь ты: ' + MANNERS[o._m].name, 'var(--sea)'); }
-      else { fx = fx || {}; fx.tr = (fx.tr || 0) - 2; flipLine = rnd(FLIP); }
+      else { fx = fx || {}; fx.tr = (fx.tr || 0) - 2; flipLine = pickR(FLIP); }
       S.since = 0; S.manner = o._m; S.combo = 0;
     } else if (S.lastM === o._m) S.combo = Math.min(3, S.combo + 1);
     S.lastM = o._m; S.lastCh = S.ch;
@@ -2701,7 +3113,7 @@ async function doChoice(c, tok) {
   /* бонус за цельный образ — только если ответ в итоге пошёл в плюс */
   if (o._m && !timeout && COMBO[S.combo] > 0 && tot() - before > 0) { const c = COMBO[S.combo]; applyFx({ sp: c }, true); floatChip('Цельный образ', 'var(--rose)'); }
   judge(tot() - before);
-  (S.log = S.log || []).push({ t: c.title, tag: o.tag, d: tot() - before });   // для разбора «Почему так вышло?»
+  (S.log = S.log || []).push({ t: c.title, tag: o.tag, d: tot() - before, id: c.id });   // для разбора «Почему так вышло?»
   if (r === 'jump') return 'jump';
   if (o.go) { S.stack = [{ label: o.go, i: 0 }]; return 'jump'; }
   if (o.call) { S.stack.push({ label: o.call, i: 0 }); return 'jump'; }
@@ -2721,23 +3133,25 @@ function judge(d) {
     if (S.streak >= STREAK.every && S.streak % STREAK.every === 0) { v.textContent = 'Вайб ×' + S.streak; v.hidden = false; FX.rain('#ff8fa6', 30); setTimeout(() => applyFx(STREAK.fx, true), 350); setTimeout(() => { v.hidden = true; }, 2600); }
   } else if (d < 0) {
     S.streak = 0; v.hidden = true;
-    if (d <= -5 && S.offered !== S.ch && S.vis.hud) offerFlowers();
+    if (d <= -5 && S.offered !== S.ch && S.vis.hud && (S.offers || 0) < MAX_OFFERS) { S.offers = (S.offers || 0) + 1; offerFlowers(-d); }
   }
 }
-/* Накосячил — можно загладить за Крис-коины (правка Павла: «цветы, книжку… романтический выхлоп, чтобы оправдаться — только за бабки»).
-   Два варианта по месту действия, кнопки висят 8 секунд, раз за главу. Сами жесты — FIXES в story2.js. */
-function offerFlowers() {
+/* Накосячил — можно загладить за алмаз (правка Павла: «цветы, книжку… романтический выхлоп, чтобы оправдаться — только за бабки»).
+   Два варианта по месту действия, кнопки висят 8 секунд, раз за главу. Сами жесты — FIXES в story2.js.
+   Жест только возвращает потерянное: он не может дать больше, чем отнял промах (принцип «деньги не покупают её расположение»). */
+function offerFlowers(loss) {
   S.offered = S.ch;
   const pool = (FIXES[S.ch] || FIXES[0]).slice(), pick = [];
-  while (pick.length < 2 && pool.length) pick.push(pool.splice(Math.random() * pool.length | 0, 1)[0]);
+  while (pick.length < 2 && pool.length) pick.push(pool.splice(R01() * pool.length | 0, 1)[0]);
+  const capFx = fx => { const sum = (fx.sp || 0) + (fx.tr || 0) + (fx.fu || 0), k = sum > loss ? loss / sum : 1, o = {}; for (const s in fx) o[s] = Math.max(1, Math.round(fx[s] * k)); return o; };
   const box = el('div', 'fixbox'); box.append(el('div', 'fixt', 'Загладить вину?'));
   const kill = setTimeout(() => box.remove(), 8000);
   for (const f of pick) {
-    const b = el('button', 'btn gold flowers', `${esc(f.t)} <small>${ic('gem')}${f.c}</small>`);
+    const b = el('button', 'btn gold flowers', `${esc(f.t)} <small>${Eco.vip() ? 'VIP' : ic('gem') + COST.gesture}</small>`);
     b.querySelector('svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
     b.addEventListener('click', e => {
       e.stopPropagation(); clearTimeout(kill); box.remove();
-      spend(f.c, () => { applyFx(f.fx); FX.rain(f.col || '#ff5c7c', 40, f.em); toast(`${ic('heart')}<div><small>Крис</small>«${esc(f.say)}»</div>`); });
+      spend('gesture', () => { applyFx(capFx(f.fx)); FX.rain(f.col || '#ff5c7c', 40, f.em); toast(`${ic('heart')}<div><small>Крис</small>«${esc(f.say)}»</div>`); });
     });
     box.append(b);
   }
@@ -2761,15 +3175,15 @@ async function exec(st, tok) {
   if (st.choice) return doChoice(st.choice, tok);
   /* кат-сцена: обрабатывается раньше общего wait — у смены кадра свой параметр wait */
   if ('cs' in st) { S.vis.cs = !!st.cs; if (!st.cs) S.vis.csimg = null; CSV.set(st.cs); Snd.muffle(false); $('#dialog').hidden = true; await sleep(st.cs ? 900 : 700); return; }
-  if ('csimg' in st) { S.vis.csimg = st.csimg; S.vis.csnear = !!st.near; CSV.img(st.csimg, st.near); Snd.sfx('whoosh'); await sleep(st.wait || 1100); return; }
+  if ('csimg' in st) { S.vis.csimg = st.csimg; S.vis.csnear = !!st.near; CSV.img(st.csimg, st.near); Snd.sfx('whoosh'); await nap(st.wait || 1100); return; }
   if ('muffle' in st) { Snd.muffle(st.muffle); return; }
   if (st.csfx === 'kiss') { CSV.flash(); Snd.sfx('kiss'); buzz([30, 60, 30]); [0, 700, 1300].forEach(t => setTimeout(() => { if (tok === runTok) Snd.sfx('heart'); }, t)); setTimeout(() => FX.rain('#9fd4ff', 34, ['😘', '💋', '✨']), 300); await sleep(1600); return; }
-  if ('bg' in st) { setBg(st.bg); Snd.sfx('whoosh'); await sleep(450); return; }
-  if ('cg' in st) { setCg(st.cg); await sleep(st.cg ? 900 : 500); return; }
-  if (st.show) { showSprite(st.show, st.e, st.at); await sleep(260); return; }
-  if (st.hide) { hideSprite(st.hide); await sleep(200); return; }
+  if ('bg' in st) { setBg(st.bg); Snd.sfx('whoosh'); await nap(450); return; }
+  if ('cg' in st) { setCg(st.cg); await nap(st.cg ? 900 : 500); return; }
+  if (st.show) { showSprite(st.show, st.e, st.at); await nap(260); return; }
+  if (st.hide) { hideSprite(st.hide); await nap(200); return; }
   if (st.outfit) { S.vis.outfit = st.outfit; return; }
-  if (st.fx) { applyFx(st.fx); await sleep(250); return; }
+  if (st.fx) { applyFx(st.fx); await nap(250); return; }
   if (st.note) return grantNote(st.note);
   if (st.egg) return grantEgg(st.egg);
   if (st.flag) { S.f[st.flag] = st.v === undefined ? true : st.v; return; }
@@ -2778,7 +3192,7 @@ async function exec(st, tok) {
   if (st.call) { S.stack.push({ label: st.call, i: 0 }); return 'jump'; }
   if (st.ret) { S.stack.pop(); return 'jump'; }
   if (st.music) { S.vis.music = st.music; Snd.music(st.music); return; }
-  if (st.wait) return sleep(st.wait);
+  if (st.wait) return nap(st.wait);
   if (st.ui) return doUi(st.ui, tok);
   if (st.dm) return Phone.dm(st.dm[0], st.dm[1], tok);
   if (st.chat) return chat(st.chat, tok);
@@ -2787,7 +3201,37 @@ async function exec(st, tok) {
   if (st.mini) { $('#dialog').hidden = true; const r = await MINI[st.mini](tok); if (tok !== runTok) return 'dead'; S.m[st.mini] = r; return; }
   if (st.distract) return distract(st.distract, tok);
   if (st.kissfx) return st.kissfx === 'soft' ? kissSoft(tok) : st.kissfx === 'roof' ? kissScene(tok, 'kiss_roof', 'kiss_roof2') : st.kissfx === 'door' ? kissScene(tok, 'kiss_door', null) : kissScene(tok);
+  if (st.extra) return extraScene(st.extra, tok);
+  /* именной подарок (скамейка, коктейль): имя покупателя видят все игроки; имён нет — строки нет */
+  if (st.named) { const l = NAMED[st.named] || []; if (l.length) return sayN(st.t(l[(S.rs >>> 3) % l.length])); return; }
   if (st.ending) { endGame(st.ending); return 'dead'; }
+}
+/* Допсцена за 2 алмаза (п. 2): открывается навсегда; у VIP и уже купленная идёт сама. За вечер — не больше двух платных
+   предложений (вместе с «Загладить вину?»), лишние просто пропускаются. На шкалы и концовки сцена не влияет. */
+const MAX_OFFERS = 2;
+let NAMED = {};
+const loadNamed = () => BK.hall().then(h => { NAMED = h.named || {}; }).catch(() => {});
+async function extraScene(id, tok) {
+  const X = EXTRAS[id]; if (!X || !STORY[X.scene]) return;
+  const play = () => { S.stack.push({ label: X.scene, i: 0 }); return 'jump'; };
+  if (Eco.vip() || Eco.a.scenes[id]) { floatChip('Допсцена', 'var(--gold)'); return play(); }
+  if ((S.offers || 0) >= MAX_OFFERS) return;
+  S.offers = (S.offers || 0) + 1;
+  $('#dialog').hidden = true;
+  const yes = await new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+    function render() {
+      rebind = render;
+      ov.innerHTML = `<div class="scr" style="justify-content:center"><div class="eyebrow">Допсцена</div><h3>${X.title}</h3><p>${X.tease}</p>
+        <p class="small">Сцена открывается навсегда: в следующих вечерах она пойдёт сама и бесплатно. На шкалы и концовку не влияет.</p>
+        <button class="btn gold" id="x-y">Посмотреть <small>${ic('gem')}${COST.scene}</small></button><button class="btn alt" id="x-n">Пропустить</button></div>`;
+      $('#x-y').onclick = async () => { Snd.sfx('tap'); if (await Eco.act('scene', { id })) { back(); res(true); } };
+      $('#x-n').onclick = () => { Snd.sfx('tap'); back(); res(false); };
+    }
+    render();
+  });
+  if (tok !== runTok) return 'dead';
+  return yes ? play() : undefined;
 }
 async function loop(tok) {
   while (tok === runTok) {
@@ -2813,8 +3257,12 @@ function start(fromSnap) {
   ['#choices', '#mini', '#overlay', '#card', '#title', '#dialog'].forEach(s => { $(s).hidden = true; });
   $('#mini').innerHTML = ''; $('#banner') && $('#banner').remove(); $('#vibe').hidden = true;
   document.querySelectorAll('.flowers,.fixbox').forEach(b => b.remove());
-  if (fromSnap) { S = clone(fromSnap.S); R = clone(fromSnap.R); }
-  else { S = newState({ manner: meta.manner, trump: meta.trump }); R = { free: 1 }; hist = []; }
+  if (fromSnap) { S = clone(fromSnap.S); if (S.rs == null) S.rs = (Math.random() * 4294967296) >>> 0; S.vis.art = ALT_OK(meta.art) ? meta.art : 'orig'; }
+  else {
+    S = newState({ manner: meta.manner, trump: meta.trump, art: meta.art, ev: Eco.a.lastEv && Eco.a.lastEv.id }); hist = [];
+    RUN = clone({ S }); BK.saveRun(RUN);   // вечер сохранён с первой секунды: перезагрузка страницы его не съест
+  }
+  R = {};
   applyVis(); drawRew();
   loop(runTok);
 }
@@ -2866,7 +3314,7 @@ async function chapterCard(n, tok) {
   card.innerHTML = `<div class="in"><div class="no">Глава ${n} из ${CHAPTERS.length - 1}</div><h2>${c.title}</h2><div class="ln"></div><div class="tp">${c.time} · ${c.place}</div></div>`;
   Snd.sfx('chapter');
   let skip; const p = new Promise(r => { skip = r; }); card.onclick = skip;
-  await Promise.race([sleep(2100), p]);
+  await Promise.race([nap(2100), p]);
   if (tok !== runTok) return;
   setHud(true); drawBadges();
   card.classList.add('out'); await sleep(480); card.hidden = true;
@@ -2881,7 +3329,7 @@ const COACH_START = () => {
   const tab = m => () => { const b = document.querySelector(`#choices .mtabs [data-m="${m}"]`); if (b && !b.classList.contains('on')) b.click(); };
   const ms = Object.keys(MANNERS).filter(m => document.querySelector(`#choices .mtabs [data-m="${m}"]`));
   return [
-    { t: 'Крис ответила на твоё сообщение. Дальше — один вечер с ней в Барселоне. Каждый твой ответ меняет, как она к тебе относится. От ответов зависит, чем кончится вечер: концовок двадцать.' },
+    { t: 'Крис ответила на твоё сообщение. Дальше — один вечер с ней в Барселоне. Каждый твой ответ меняет, как она к тебе относится. От ответов зависит, чем кончится вечер: концовок девятнадцать.' },
     { sel: '#choices .mtabs', t: 'Сверху — манеры, то есть стиль общения. В каждой вкладке свои ответы. Сейчас пролистаю их по очереди.' },
     ...ms.map(m => ({ sel: '#choices', do: tab(m), t: `${MANNERS[m].name}: ${COACH_TAB[m]}` })),
     { sel: '#choices .mtabs', do: tab(S.manner), t: 'Подстраиваться под ситуацию можно: на улице дерзкий, в ресторане умный. В новой сцене манера меняется бесплатно. Но если прыгать туда-сюда в одной сцене, она решит, что ты лицемеришь: минус доверие.' },
@@ -2894,7 +3342,8 @@ const COACH_INTRO = [
   { sel: '#m-fu', t: 'Веселье — смешно ли с тобой. Три удачные шутки подряд стоят хорошего комплимента.' },
   { sel: '#badges .bdg.m', t: 'Твоя манера и бонус «Цельный образ». Держишь манеру — растёт искра. Сменить можно, но не прыгай туда-сюда.' },
   { sel: '#b-book', t: 'Блокнот. Ключики — то, что ты узнал о Крис. Они остаются между забегами и открывают золотые ответы.' },
-  { sel: '#b-rew', t: 'Перемотка к любой развилке. Первая за вечер — бесплатно, дальше — Крис-коин.' },
+  { sel: '#b-rew', t: 'Карта вечера. Здесь можно отменить последний ответ или прыгнуть к любой пройденной развилке. В первый раз бесплатно, дальше за алмазы.' },
+  { sel: '#b-skip', t: 'Скип. Уже прочитанное пролетает само, на новом тексте и на выборе игра останавливается. Бесплатно.' },
   { t: 'Крис каждый вечер разная. Пойми, какая она сегодня, — и выбирай ответы под её настроение. Поехали.' },
 ];
 function coach(steps) {
@@ -3160,7 +3609,7 @@ const MINI = {
       const m = $('#mini'); m.hidden = false; const E = ['✊', '✌️', '✋'];
       m.innerHTML = `<div class="tbl"><div class="say">Камень, ножницы, бумага. Проигравший платит</div><div class="duel" hidden></div><div class="rps">${E.map((e, i) => `<button data-i="${i}">${e}</button>`).join('')}</div></div>`;
       m.querySelectorAll('.rps button').forEach(b => b.onclick = async () => {
-        const me = +b.dataset.i, she = Math.random() * 3 | 0, r = me === she ? 'draw' : (she - me + 3) % 3 === 1 ? 'win' : 'lose';
+        const me = +b.dataset.i, she = R01() * 3 | 0, r = me === she ? 'draw' : (she - me + 3) % 3 === 1 ? 'win' : 'lose';
         m.querySelector('.rps').hidden = true; const d = m.querySelector('.duel'); d.hidden = false;
         d.innerHTML = `<span>✊</span><b>раз, два…</b><span>✊</span>`; Snd.sfx('card'); await sleep(1500);
         d.innerHTML = `<span style="animation:none">${E[me]}</span><b>${r === 'win' ? 'победа!' : r === 'lose' ? 'ой' : 'ничья'}</b><span style="animation:none">${E[she]}</span>`;
@@ -3277,7 +3726,7 @@ const MINI = {
     let s = 0, turn = 0, strikes = 0, mom = clamp(Math.round((S.sp - 70) / 10), 0, 3), boost = 0, artOn = false, artTurns = 0, massages = 0, hinted = false, lastStrike = false, lastUp = false;
     const lastLine = {};
     const zoom = () => { sp.style.transition = 'transform .9s cubic-bezier(.2,.8,.2,1)'; sp.style.transform = `scale(${1 + s * .07}) translateY(${s * 2.2}%)`; };
-    const pickLine = col => { const l = SIGNALS[col].filter(x => x !== lastLine[col]); const v = rnd(l.length ? l : SIGNALS[col]); lastLine[col] = v; return v; };
+    const pickLine = col => { const l = SIGNALS[col].filter(x => x !== lastLine[col]); const v = pickR(l.length ? l : SIGNALS[col]); lastLine[col] = v; return v; };
     const done = r => { sp.style.transition = 'transform .6s'; sp.style.transform = ''; return r; };
     while (tok === runTok) {
       turn++;
@@ -3290,11 +3739,11 @@ const MINI = {
       if (artOn) col = 'red';
       else {
         const r = clamp(SIG.r0 - SIG.rM * mom + (lastStrike ? SIG.afterStrike : 0) + (lastUp ? SIG.afterUp : 0), .04, .6);
-        const g = clamp(SIG.g0 + SIG.gM * mom + boost - (lastUp ? SIG.afterUp / 2 : 0), .08, .92 - r), x = Math.random();
+        const g = clamp(SIG.g0 + SIG.gM * mom + boost - (lastUp ? SIG.afterUp / 2 : 0), .08, .92 - r), x = R01();
         col = x < g ? 'green' : x < g + r ? 'red' : 'yellow';
       }
       boost = 0; lastStrike = false; lastUp = false;
-      showSprite('kris', col === 'green' ? rnd(['flirt', 'shy']) : col === 'red' ? 'annoyed' : 'smile');
+      showSprite('kris', col === 'green' ? pickR(['flirt', 'shy']) : col === 'red' ? 'annoyed' : 'smile');
       await sayN(artOn ? SIGNALS.ART_ON : pickLine(col)); if (tok !== runTok) return;
       const tier = SIGNALS.tiers[Math.min(s, 3)];
       const opts = tier.filter(a => !a.if || a.if(S)).map(a => Object.assign({}, a, { tag: a.t }));
@@ -3305,7 +3754,7 @@ const MINI = {
         if (a.kind === 'laugh') { artOn = false; showSprite('kris', 'laugh'); await sayN(a.ok); if (tok !== runTok) return; await sayN(SIGNALS.ART_OFF); boost = SIG.boostHold; }
         else { artTurns++; react('nope'); await sayN(SIGNALS.ART_TRY[Math.min(artTurns - 1, 2)]); if (artTurns >= SIG.artMax) return done('portrait'); }
       } else if (a.kind === 'up') {
-        const win = a.sure || col === 'green' || (col === 'yellow' && Math.random() < SIG.yUp0 + SIG.yUpM * mom);
+        const win = a.sure || col === 'green' || (col === 'yellow' && R01() < SIG.yUp0 + SIG.yUpM * mom);
         if (col === 'red' && !a.sure) {
           strikes++; lastStrike = true; showSprite('kris', 'annoyed'); react('nope'); Snd.sfx('bad'); buzz([20, 40, 20]);
           await sayN(a.bad || SIGNALS.STRIKE); if (tok !== runTok) return;
@@ -3338,83 +3787,253 @@ const MINI = {
   },
 };
 
-/* ---------- кристаллы, перемотка ---------- */
-function drawRew() { $('#rew-n').textContent = R && R.free > 0 ? '1' : meta.gems; $('#rew-n').style.background = R && R.free > 0 ? 'var(--sea)' : 'var(--rose)'; }
-function spend(n, then) {
-  if (meta.gems >= n) { meta.gems -= n; saveMeta(); drawRew(); then(); return; }
-  shop(() => { if (meta.gems >= n) { meta.gems -= n; saveMeta(); drawRew(); then(); } });
-}
+/* ---------- алмазы, магазин, тарифы ---------- */
+function drawRew() { const n = $('#rew-n'); if (n) n.textContent = Eco.vip() ? '∞' : Eco.a.gems; }
+async function spend(action, then, ctx) { if (await Eco.act(action, ctx)) then(); }
 let rebind = () => {};
-function shop(after) {
-  const ov = $('#overlay'); const prev = { h: ov.hidden, cls: ov.className };
-  ov.className = ''; ov.hidden = false;
-  const back = () => { if (prev.h) ov.hidden = true; else { ov.className = prev.cls; rebind(); } after && after(); };
-  ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Магазин</div><h3>Крис-коины</h3>
-    <p>Крис-коин подсвечивает самый сильный ответ, отматывает вечер к развилке или дарит Крис цветы. У тебя сейчас: <b>${meta.gems}</b>.</p>
-    <button class="btn gold" data-g="3">3 Крис-коина <small>0,99 €</small></button>
-    <button class="btn gold" data-g="10">10 Крис-коинов <small>2,49 €</small></button>
-    <button class="btn gold" data-g="99">Безлимит на всю игру <small>4,99 €</small></button>
-    <p style="color:var(--mut);font-size:13px">Каждый день — бесплатная крутка на заставке. Это прототип: оплата не подключена, коины выдаются бесплатно. В готовой игре здесь будет настоящая оплата.</p></div>`;
-  ov.querySelector('.x').onclick = back;
-  ov.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { meta.gems += +b.dataset.g; saveMeta(); drawRew(); Snd.sfx('great'); toast(`${ic('gem')}<div><small>Понарошку оплачено</small>+${b.dataset.g} Крис-коинов</div>`); back(); });
+/* Экраны открываются поверх друг друга. ovPush запоминает, что было открыто, а back() возвращает прежний экран.
+   Каждый экран в начале своего render пишет rebind = render — так понятно, кто сейчас сверху. */
+function ovPush() {
+  const ov = $('#overlay'), prev = { h: ov.hidden, cls: ov.className, rb: rebind };
+  return () => { rebind = prev.rb; if (prev.h) ov.hidden = true; else { ov.className = prev.cls; ov.hidden = false; rebind(); } };
 }
-function rewindList(onClose) {
-  const ov = $('#overlay'); ov.className = ''; ov.hidden = false;
-  const items = hist.map((h, i) => ({ h, i })).reverse().slice(0, 12);
-  const render = () => {
-    const free = R.free > 0;
-    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Перемотка</div><h3>Вернуться к развилке</h3>
-      <p>${free ? 'Первая перемотка за вечер — бесплатно.' : `Каждая перемотка стоит 1 Крис-коин. У тебя: ${meta.gems}.`} Ключики, которые ты уже узнал, останутся с тобой.</p>
-      <div class="list">${items.length ? items.map(x => `<button class="btn alt" data-i="${x.i}" style="justify-content:space-between"><span>${esc(x.h.title)}</span><small>глава ${x.h.ch}</small></button>`).join('') : '<p>Пока не было ни одной развилки.</p>'}</div></div>`;
-    ov.querySelector('.x').onclick = () => { ov.hidden = true; onClose && onClose(); };
-    ov.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
-      const i = +b.dataset.i, go = () => { const h = hist[i]; hist = hist.slice(0, i); const snap = clone(h.snap); snap.R.free = free ? 0 : Math.min(snap.R.free, R.free); Snd.sfx('whoosh'); start(snap); };
-      if (free) go(); else spend(1, go);
-    });
-  };
-  rebind = render; render();
+const PROTO = () => BK.mode === 'local' ? '<p class="small proto">Прототип: оплата не подключена, покупки понарошку.</p>' : '';
+const TOTAL_E = Object.values(ENDINGS).filter(e => !e.locked).length;   // 19: «Париж» — второй эпизод
+const openedN = () => Object.keys(meta.ends).filter(k => ENDINGS[k] && !ENDINGS[k].locked).length;
+function confirmBox(title, text, yes) {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+    ov.innerHTML = `<div class="scr" style="justify-content:center"><h3>${title}</h3><p>${text}</p><button class="btn" id="cf-y">${yes}</button><button class="btn alt" id="cf-n">Отмена</button></div>`;
+    $('#cf-y').onclick = () => { Snd.sfx('tap'); back(); res(true); };
+    $('#cf-n').onclick = () => { Snd.sfx('tap'); back(); res(false); };
+  });
+}
+/* запись Кристины: настоящая, если уже записана (file), иначе текст черновика с пометкой */
+const REC_ICON = { voice: '🎙', photo: '📷', video: '🎬' }, REC_NAME = { voice: 'Голосовое от Крис', photo: 'Фото от Крис', video: 'Видео от Крис' };
+function recCard(id) {
+  const r = KRIS_REC[id]; if (!r) return '';
+  if (r.file) return `<div class="rec"><div class="rk">${REC_ICON[r.kind]} ${REC_NAME[r.kind]}</div>${r.kind === 'photo' ? `<img alt="" src="${r.file}">` : r.kind === 'video' ? `<video controls playsinline src="${r.file}"></video>` : `<audio controls src="${r.file}"></audio>`}</div>`;
+  return `<div class="rec"><div class="rk">${REC_ICON[r.kind]} ${REC_NAME[r.kind]}</div><div class="rt">${r.kind === 'voice' ? '«' + esc(r.t) + '»' : esc(r.t)}</div><div class="rn">Запись скоро. Пока это черновик текста.</div></div>`;
+}
+function askName() {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+    const cur = Eco.a.name || { text: '', public: true };
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Зал славы</div><h3>Как тебя подписать?</h3>
+      <p>Имя или ник. Тех, кто в «Топе недели», Крис называет на стриме.</p>
+      <input class="inp" id="nm-t" maxlength="24" autocomplete="off" placeholder="Например: Дима" value="${esc(cur.text)}">
+      <label class="chk"><input type="checkbox" id="nm-p" ${cur.public ? 'checked' : ''}><span>Показывать моё имя публично</span></label>
+      <p class="small">Другим игрокам имя видно после проверки. Без галочки в списке будет «Кто-то».</p>
+      <button class="btn" id="nm-ok">Готово</button></div>`;
+    const done = v => { Snd.sfx('tap'); back(); res(v); };
+    ov.querySelector('.x').onclick = () => done(null);
+    $('#nm-ok').onclick = () => done({ name: $('#nm-t').value.trim(), public: $('#nm-p').checked });
+  });
+}
+async function nameOpts() { if (Eco.a.name) return {}; const v = await askName(); return v || { name: '', public: false }; }
+/* экран благодарности после покупки тарифа (п. 1): покупка должна радовать, даже если человек не будет играть */
+function thanks(tier) {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
+    const T = CATALOG.tiers[tier];
+    ov.innerHTML = `<div class="scr"><div class="endart" style="background-image:url(${A('cg_title')})"><div class="cap"><div class="eyebrow">Тариф «${T.name}»</div><h3>Спасибо!</h3></div></div>
+      ${recCard('thanks_' + tier)}<p>${T.desc}.</p><button class="btn" id="th-ok">Дальше</button></div>`;
+    Snd.sfx('great'); FX.rain('#ffd884', 50);
+    $('#th-ok').onclick = () => { Snd.sfx('tap'); (meta.thx = meta.thx || {})[tier] = 1; saveMeta(); back(); res(); };
+  });
+}
+async function buyTier(t) {
+  const r = await BK.buy('tier:' + t, t === 'patron' ? await nameOpts() : {});
+  if (!r.ok) return false;
+  Eco.set(r.acct); BK.track('buy', { sku: 'tier:' + t });
+  await thanks(t); return true;
+}
+function vipAsk(price, onPack, onVip, onBack) {
+  const ov = $('#overlay');
+  ov.innerHTML = `<button class="ib x" aria-label="Назад">${ic('x')}</button><div class="scr"><div class="eyebrow">Второй набор</div><h3>VIP — всё без лимита за ${eur(price)}</h3>
+    <p>${CATALOG.tiers.vip.desc}. Считать алмазы больше не придётся.</p>
+    <button class="btn" id="va-vip">Взять VIP <small>${eur(price)}</small></button>
+    <button class="btn alt" id="va-pack">Нет, просто набор алмазов</button></div>`;
+  ov.querySelector('.x').onclick = onBack; $('#va-vip').onclick = onVip; $('#va-pack').onclick = onPack;
+}
+/* Магазин алмазов. Возвращает Promise: true, если что-то куплено. need — сколько не хватило на действие. */
+function shop(opts = {}) {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); let bought = false, asked = false;
+    ov.className = ''; ov.hidden = false; BK.track('shop_open', { need: opts.need || 0 });
+    const fin = () => { back(); res(bought); };
+    const buyPack = async p => {
+      const r = await BK.buy(p.id); if (!r.ok) return;
+      Eco.set(r.acct); bought = true; Snd.sfx('great'); BK.track('buy', { sku: p.id });
+      toast(`${ic('gem')}<div><small>${r.mock ? 'Понарошку оплачено' : 'Оплачено'}</small>+${p.gems} ${gemW(p.gems)}</div>`);
+      if (opts.need) fin(); else render();
+    };
+    const buyVip = async () => { if (await buyTier('vip')) { bought = true; if (opts.need) fin(); else render(); } else render(); };
+    const PRL = [['Новый вечер', 'evening'], ['Прыжок к развилке', 'jump'], ['Допсцена, открывается навсегда', 'scene'], ['Отмена последнего ответа', 'undo'], ['Подсказка сильного ответа', 'hint'], ['«Чего не хватило» после концовки', 'why'], ['Жест после промаха', 'gesture']];
+    function render() {
+      rebind = render;
+      const a = Eco.a, vip = Eco.vip(), up = a.tier === 'date' ? CATALOG.upgrades['date>vip'] : 0;
+      ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Магазин</div><h3>Алмазы</h3>
+        <p>${opts.need ? `Не хватает: ${opts.need} ${ic('gem')}. ` : ''}У тебя <b>${a.gems}</b> ${ic('gem')}${vip ? '. У тебя VIP: в первом эпизоде всё без лимита, алмазы копятся на второй.' : ` и ${a.evenings} ${eveW(a.evenings)}.`}</p>
+        ${up && a.packs >= 1 ? `<button class="btn" id="sh-vip">VIP — всё без лимита <small>${eur(up)}</small></button>` : ''}
+        ${CATALOG.packs.map(p => `<button class="btn gold pk" data-p="${p.id}"><span>${p.gems} ${ic('gem')}</span><small>${eur(p.price)} · ${eur(Math.round(p.price / p.gems))} за алмаз</small></button>`).join('')}
+        <div class="eyebrow">Что сколько стоит</div>
+        <div class="prl">${PRL.map(([t, k]) => `<div><span>${t}</span><b>${COST[k]} ${ic('gem')}</b><i>≈ ${eur(COST[k] * 50)}</i></div>`).join('')}</div>
+        ${up && a.packs < 1 ? `<button class="btn alt" id="sh-vip">VIP — всё без лимита <small>${eur(up)}</small></button>` : ''}
+        <p class="small">Алмазы не сгорают и перейдут во второй эпизод. Раз в день — бесплатное колесо на заставке. Отмена, прыжок, подсказка и разбор в первый раз бесплатны.</p>
+        ${PROTO()}</div>`;
+      ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); fin(); };
+      ov.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+        const p = CATALOG.packs.find(x => x.id === b.dataset.p);
+        /* второй набор на тарифе «Свидание»: один раз показываем, что VIP закрывает вопрос целиком */
+        if (up && a.packs >= 1 && !asked) { asked = true; return vipAsk(up, () => buyPack(p), buyVip, render); }
+        buyPack(p);
+      });
+      const v = $('#sh-vip'); if (v) v.onclick = buyVip;
+    }
+    render();
+  });
 }
 
-/* ---------- концовка ---------- */
+/* ---------- вечера ---------- */
+function beginEvening() {
+  RUN = null; BK.clearRun(); hist = []; setSkip(false);
+  $('#overlay').hidden = true; $('#title').hidden = true;
+  BK.track('evening_start', { n: meta.runs + 1 }); loadNamed();
+  start();
+}
+/* Новый вечер: есть вечера (или VIP) — тратится вечер; нет — экран выбора без таймеров и «приходи завтра». */
+async function newEvening() {
+  if (!Eco.vip() && Eco.a.evenings < 1) return outScreen();
+  if (RUN && !(await confirmBox('Начать новый вечер?', `Незаконченный вечер пропадёт.${Eco.vip() ? '' : ` Вечеров останется: ${Eco.a.evenings - 1}.`}`, 'Начать новый'))) return;
+  if (await Eco.act('evening')) beginEvening();
+}
+function outScreen() {
+  const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false; BK.track('evenings_out', {});
+  function render() {
+    rebind = render;
+    const up = Eco.a.tier === 'date' ? CATALOG.upgrades['date>vip'] : 0, spin = spinReady();
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Вечера закончились</div><h3>Что дальше?</h3>
+      <p>Каждый вечер мог закончиться иначе. У тебя ${Eco.a.gems} ${ic('gem')}.</p>
+      <button class="btn" id="o-new">Новый вечер <small>${Eco.eveTag()}</small></button>
+      <button class="btn gold" id="o-map">${ic('rew')} Прыжок к развилке <small>${Eco.tag('jump')}</small></button>
+      <button class="btn alt" id="o-spin"${spin ? '' : ' disabled'}>${spin ? 'Колесо дня — бесплатно' : 'Колесо сегодня уже крутил'}</button>
+      ${up ? `<button class="btn alt" id="o-vip">VIP — всё без лимита <small>${eur(up)}</small></button>` : ''}</div>`;
+    ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
+    $('#o-new').onclick = async () => { if (await Eco.act('evening')) beginEvening(); };
+    $('#o-map').onclick = () => mapScreen();
+    $('#o-spin').onclick = () => { if (spinReady()) wheel(); };
+    const v = $('#o-vip'); if (v) v.onclick = () => buyTier('vip');
+  }
+  render();
+}
+
+/* ---------- «Карта вечера»: отмена последнего ответа и прыжок к развилке (п. 4) ---------- */
+async function mapScreen(onClose) {
+  const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+  let forks = {}; try { forks = await BK.forks(); } catch (e) {}
+  const li = hist.map((h, i) => ({ h, i })).reverse().find(x => x.h.done);
+  const go = snap => { setSkip(false); ov.hidden = true; $('#title').hidden = true; start(snap); };
+  function render() {
+    rebind = render;
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Карта вечера</div><h3>Вернуться назад</h3>
+      <p>Снимок развилки хранит всё как было: шкалы, её настроение и случай. Заново отвечать на прошлые вопросы не придётся. Вечер при этом не тратится.</p>
+      ${li ? `<button class="btn gold" id="mp-undo">${ic('rew')} Отменить последний ответ <small>${Eco.tag('undo')}</small></button><p class="small">Вернёшься к вопросу «${esc(li.h.title)}».</p>` : ''}
+      <div class="eyebrow">Прыжок к развилке · <span class="tagi">${Eco.tag('jump')}</span></div>
+      ${Object.keys(forks).length ? '' : '<p class="small">Пока нет ни одной пройденной развилки.</p>'}
+      ${CHAPTERS.map(c => {
+        const ids = [...new Set([...(c.forks || []), ...Object.keys(forks).filter(id => forks[id].ch === c.n)])];
+        const seen = ids.filter(id => forks[id]), rest = ids.length - seen.length;
+        return `<div class="mapch"><b>${c.n ? 'Глава ' + c.n + ' · ' : ''}${c.title}</b>${seen.map(id => `<button class="mapf on" data-f="${id}"><i></i><span>${esc((CHOICES[id] || forks[id]).title)}</span></button>`).join('')}
+          ${rest ? `<div class="mapf"><i></i><span>${seen.length ? 'ещё' : 'здесь ты ещё не был:'} ${rest} ${rest % 10 === 1 && rest !== 11 ? 'развилка' : [2, 3, 4].includes(rest % 10) && ![12, 13, 14].includes(rest) ? 'развилки' : 'развилок'}</span></div>` : ''}</div>`;
+      }).join('')}
+      <p class="small">У тебя ${Eco.vip() ? 'VIP' : Eco.a.gems + ' ' + ic('gem')}.</p></div>`;
+    ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); onClose && onClose(); };
+    const u = $('#mp-undo');
+    if (u) u.onclick = async () => { if (!(await Eco.act('undo'))) return; Snd.sfx('whoosh'); const snap = clone(li.h.snap); hist = hist.slice(0, li.i); go(snap); };
+    ov.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
+      const id = b.dataset.f, snap = await BK.loadFork(id);
+      if (!snap) return toast(`${ic('rew')}<div><small>Карта вечера</small>Снимок этой развилки не нашёлся</div>`);
+      if (!(await Eco.act('jump', { id }))) return;
+      Snd.sfx('whoosh'); hist = []; go(snap);
+    });
+  }
+  render();
+}
+
+/* ---------- концовка (п. 5) ---------- */
+/* Бесплатная строка: честно говорит, близко ли было. «Чуть-чуть» — только когда до порога правда оставалось немного. */
+function nearLine(id, f) {
+  const k = !!f.f.kissed, gap = (need, have) => Math.max(0, need - have);
+  if (id === 'night') return 'Лучший финал этого вечера. Но у вечера есть и другие.';
+  if (['split', 'marta', 'gent', 'sleepy', 'portrait', 'seen', 'taxi240', 'shoulder', 'trio', 'friend'].includes(id)) return 'Этот вечер мог закончиться иначе: всё решила одна развилка.';
+  let g = 99;
+  if (id === 'second') g = Math.max(gap(T.nightSp, f.sp), gap(T.nightTr, f.tr)) + (k ? 0 : 6);
+  else if (id === 'kiss_taxi') g = gap(T.taxiTr, f.tr);
+  else if (id === 'coffee') g = gap(T.coffeeSp, f.sp);
+  else if (id === 'bestfriend' || id === 'friendzone') g = Math.max(gap(T.kissSp, f.sp), gap(T.secondTr, f.tr));
+  return g <= 8 ? 'До другой концовки не хватило чуть-чуть.' : 'Этот вечер мог закончиться иначе.';
+}
+let endTok = 0;
 function endGame(id) {
-  runTok++; tapWaiter = null;
+  runTok++; tapWaiter = null; setSkip(false);
   /* dyn: картинка концовки — там, где всё случилось (фон и наряд сцены), а не одна на все случаи */
-  const E0 = ENDINGS[id], E = (E0.dyn && S.vis.bg) ? { ...E0, art: 'bg_' + S.vis.bg, sprite: kFile(S.vis.outfit, E0.dyn), dim: false } : E0, isNew = !meta.ends[id];
-  meta.ends[id] = 1; meta.runs++; saveMeta(); store.del('run');
+  const E0 = ENDINGS[id], E = (E0.dyn && S.vis.bg) ? { ...E0, art: 'bg_' + S.vis.bg, sprite: kFile(S.vis.outfit, E0.dyn), dim: false } : E0;
+  let isNew = !meta.ends[id], reward = null, refunded = false;
+  const evId = S.ev, quick = !!(evId && S.born && Date.now() - S.born < 60000), tk = ++endTok;
+  meta.ends[id] = 1; meta.runs++; saveMeta(); RUN = null; BK.clearRun();
   const final = { sp: S.sp, tr: S.tr, fu: S.fu, f: { ...S.f }, n: { ...S.n }, m: { ...S.m } }, log = (S.log || []).slice();
   let paidWhy = false;
   setHud(false); $('#dialog').hidden = true; $('#choices').hidden = true; $('#sprites').style.transform = ''; CSV.set(false); Snd.muffle(false);
   Snd.sfx('ending'); if (['night', 'second', 'gent', 'trio', 'shoulder', 'friend'].includes(id)) FX.rain('#ff8fa6', 70);
   if (id === 'night' && S.f.poltos) grantEgg('poltos');
-  const total = Object.keys(ENDINGS).length, got = Object.keys(meta.ends).length;
-  const next = Object.entries(ENDINGS).find(([k, e]) => !meta.ends[k] && !e.locked);
   const ch = CHATS.bros4, tail = ch.after[id] || ch.after.default;
   const morning = id === 'seen' ? '' : `<div class="morn"><div class="eyebrow">Утро. Чат «Братики»</div>${[...chatMsgs('bros4'), ...tail].map(([w, t], i) => bubbleHtml(w, t, i)).join('')}</div>`;
   const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
-  const render = () => {
+  const again = () => { ov.className = 'solid'; ov.hidden = false; render(); };
+  function render() {
+    rebind = render;
+    const got = openedN(), free = Object.entries(ENDINGS).filter(([k, e]) => !meta.ends[k] && !e.locked && (!e.secret || meta.ends.night));
+    const next = free.find(([k, e]) => e.n > E0.n) || free[0];
     ov.innerHTML = `<div class="scr">
       <div class="endart${E.dim ? ' dim' : ''}" style="background-image:url(${A(E.art)})">${E.sprite ? `<img alt="" src="${A(E.sprite)}">` : ''}
-        <div class="cap"><div class="eyebrow">Концовка ${E.n} из ${total}${isNew ? ' · новая' : ''}</div><h3>${E.title}</h3></div></div>
+        <div class="cap"><div class="eyebrow">Концовка ${E.n} из ${TOTAL_E}${isNew ? ' · новая' : ''}</div><h3>${E.title}</h3></div></div>
       <p>${E.text}</p>
       <div class="quote"><small>Что Крис написала Марте</small>${E.verdict}</div>
       <div class="res"><div style="--c:var(--rose)"><b data-v="${final.sp}">0</b>Искра</div><div style="--c:var(--sea)"><b data-v="${final.tr}">0</b>Доверие</div><div style="--c:var(--gold)"><b data-v="${final.fu}">0</b>Веселье</div></div>
-      <button class="btn alt" id="e-why">🔍 Почему так вышло? <small>${ic('gem')}1</small></button>
-      ${hist.length ? `<button class="btn gold" id="e-rew">${ic('rew')} Перемотать к развилке <small>${R.free > 0 ? 'бесплатно' : '1 Крис-коин'}</small></button>` : ''}
-      <div class="row"><button class="btn" id="e-new">Сыграть заново</button><button class="btn alt" id="e-gal">Концовки</button></div>
-      ${next ? `<p style="color:var(--mut);font-size:13.5px">Открыто концовок: ${got} из ${total}. Подсказка к следующей: ${next[1].hint}</p>` : `<p style="color:var(--mut);font-size:13.5px">Ты открыл все концовки этого эпизода.</p>`}
+      ${refunded ? '<p class="small">Вечер закончился в первую минуту, поэтому попытка вернулась.</p>' : ''}
+      ${reward ? `<div class="eyebrow">Новая концовка открыла запись в галерее</div>${recCard(reward)}` : ''}
+      <p class="near">${nearLine(id, final)}${next ? ` Подсказка к той, где ты ещё не был: ${next[1].hint}` : ' Ты открыл все концовки этого эпизода.'}</p>
+      <button class="btn alt" id="e-why">🔍 Чего не хватило <small>${paidWhy ? 'открыто' : Eco.tag('why')}</small></button>
+      <button class="btn gold" id="e-map">${ic('rew')} Прыжок к развилке <small>${Eco.tag('jump')}</small></button>
+      <button class="btn" id="e-new">Новый вечер <small>${Eco.eveTag()}</small></button>
+      <div class="row"><button class="btn alt" id="e-gift">🎁 Угостить Крис</button><button class="btn alt" id="e-share">Поделиться в сторис</button></div>
+      <button class="btn alt" id="e-gal">Концовки: открыто ${got} из ${TOTAL_E}</button>
       ${morning}</div>`;
     ov.querySelectorAll('.res b').forEach(b => { const v = +b.dataset.v, t0 = performance.now(); (function f(n) { const p = clamp((n - t0) / 900, 0, 1); b.textContent = Math.round(v * p); if (p < 1) requestAnimationFrame(f); })(t0); });
-    const rw = $('#e-rew'); if (rw) rw.onclick = () => rewindList(() => { ov.className = 'solid'; ov.hidden = false; render(); });
-    $('#e-why').onclick = () => { Snd.sfx('tap'); const show = () => whyScreen(id, final, log, () => { ov.className = 'solid'; ov.hidden = false; render(); }); if (paidWhy) show(); else spend(1, () => { paidWhy = true; show(); }); };
-    $('#e-new').onclick = () => { Snd.sfx('tap'); start(); };
-    $('#e-gal').onclick = () => gallery('ends', () => { ov.className = 'solid'; ov.hidden = false; render(); });
-  };
+    $('#e-map').onclick = () => { Snd.sfx('tap'); mapScreen(); };
+    $('#e-why').onclick = () => { Snd.sfx('tap'); const show = () => whyScreen(id, final, log, again); if (paidWhy) show(); else spend('why', () => { paidWhy = true; show(); }); };
+    $('#e-new').onclick = () => { Snd.sfx('tap'); newEvening(); };
+    $('#e-gift').onclick = () => { Snd.sfx('tap'); giftShop(); };
+    $('#e-share').onclick = () => { Snd.sfx('tap'); shareCard(E); };
+    $('#e-gal').onclick = () => gallery('ends', again);
+  }
   render();
+  /* сервер отмечает концовку: новая открывает запись Крис; провал в первую минуту возвращает вечер */
+  (async () => {
+    try {
+      const r = await BK.ending(id, { ev: evId }); Eco.set(r.acct); isNew = r.isNew; reward = r.reward;
+      if (quick) { const q = await BK.refundEvening({ id: evId }); Eco.set(q.acct); refunded = !!q.refunded; }
+      BK.track('ending', { id, isNew: !!r.isNew, n: meta.runs });
+    } catch (e) {}
+    if (endTok === tk && rebind === render && !ov.hidden) render();
+  })();
 }
 
-/* ---------- «Почему так вышло?» — разбор концовки за Крис-коин (идея Павла) ---------- */
+/* ---------- «Чего не хватило» — разбор концовки за алмаз, первый раз бесплатно (идея Павла) ---------- */
 function whyScreen(id, fin, log, back) {
   const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
+  rebind = () => whyScreen(id, fin, log, back);
   const k = !!fin.f.kissed, sp = fin.sp, tr = fin.tr;
   const row = (ok, t) => `<div class="wrow ${ok ? 'ok' : 'no'}"><b>${ok ? '✓' : '✗'}</b><span>${t}</span></div>`;
   const nightRows = () => row(k, 'Поцелуй был' + (k ? '' : ' — а без него она не позовёт подняться')) + row(sp >= T.nightSp, `Искра ${sp} (нужно ${T.nightSp}+)`) + row(tr >= T.nightTr, `Доверие ${tr} (нужно ${T.nightTr}+)`);
@@ -3446,51 +4065,83 @@ function whyScreen(id, fin, log, back) {
   if (tr < T.nightTr) tips.push('Доверие растёт от честности, внимания и ответов «для своих» — там, где ты знаешь её факты.');
   if (sp < T.nightSp) tips.push('Искра — смелость к месту, комплименты, козырь в нужный момент.');
   if (!k && !['seen', 'block', 'ghost', 'coffee', 'split', 'fight', 'marta'].includes(id)) tips.push('Поцеловать можно в четырёх местах: ресторан, море, куртка, дверь. Веди сам — или жди её сигнала.');
-  ov.innerHTML = `<button class="ib x" aria-label="Назад">${ic('x')}</button><div class="scr"><div class="eyebrow">Разбор вечера</div><h3>Почему так вышло</h3>
+  ov.innerHTML = `<button class="ib x" aria-label="Назад">${ic('x')}</button><div class="scr"><div class="eyebrow">Разбор вечера</div><h3>Чего не хватило</h3>
     ${main}
     ${bad.length ? `<div class="eyebrow" style="margin-top:6px">Сильнее всего навредило</div>${li(bad)}` : ''}
     ${good.length ? `<div class="eyebrow" style="margin-top:6px">Лучше всего сработало</div>${li(good)}` : ''}
     ${tips.length ? `<div class="eyebrow" style="margin-top:6px">В следующий раз</div>${tips.map(t => `<p class="small" style="color:#f3e3d3">${t}</p>`).join('')}` : ''}
-    <span style="flex:1"></span><button class="btn alt" id="w-back">Назад</button></div>`;
+    <span style="flex:1"></span>
+    ${bad.length && bad[0].id ? `<button class="btn gold" id="w-jump">${ic('rew')} Прыгнуть к развилке «${esc(bad[0].t)}» <small>${Eco.tag('jump')}</small></button>` : ''}
+    <button class="btn" id="w-new">Новый вечер <small>${Eco.eveTag()}</small></button>
+    <button class="btn alt" id="w-back">Назад</button></div>`;
   ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
   $('#w-back').onclick = () => { Snd.sfx('tap'); back(); };
+  $('#w-new').onclick = () => { Snd.sfx('tap'); newEvening(); };
+  const wj = $('#w-jump');
+  if (wj) wj.onclick = async () => {
+    const snap = await BK.loadFork(bad[0].id);
+    if (!snap) return toast(`${ic('rew')}<div><small>Карта вечера</small>Снимок этой развилки не нашёлся</div>`);
+    if (!(await Eco.act('jump', { id: bad[0].id }))) return;
+    Snd.sfx('whoosh'); hist = []; setSkip(false); ov.hidden = true; start(snap);
+  };
 }
 
 /* ---------- галерея, меню, заставка ---------- */
 function gallery(tab, onClose) {
   const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
-  const nE = Object.keys(meta.ends).length, nN = Object.keys(meta.notes).length, nG = Object.keys(meta.eggs).length;
-  const tE = Object.keys(ENDINGS).length, tN = Object.keys(NOTES).length, tG = Object.keys(EGGS).length;
+  const tN = Object.keys(NOTES).length, tG = Object.keys(EGGS).length, REC_IDS = Object.keys(KRIS_REC).filter(k => !/^(g_|thanks_|b\d)/.test(k));
   const body = () => {
     if (tab === 'ends') return `<div class="grid3">${Object.entries(ENDINGS).map(([k, e]) => meta.ends[k]
       ? `<div class="ec" style="background-image:url(${A(e.art)})"><em>${e.n}</em><span>${e.title}</span></div>`
-      : `<div class="ec no"><i>${e.n}</i><span>${e.locked ? e.hint : e.secret && !meta.ends.night ? 'Секретная' : e.hint}</span></div>`).join('')}</div>`;
-    if (tab === 'notes') return `<p>Ключики — то, что ты узнал о Крис. Они остаются между забегами и открывают золотые варианты ответов.</p><div class="list">${Object.entries(NOTES).map(([k, n]) => meta.notes[k]
+      : `<div class="ec no"><i>${e.locked ? '✈' : e.n}</i><span>${e.locked ? e.hint : e.secret && !meta.ends.night ? 'Секретная' : e.hint}</span></div>`).join('')}</div>`;
+    if (tab === 'notes') return `<p>Ключики — то, что ты узнал о Крис. Они остаются между вечерами и открывают золотые варианты ответов.</p><div class="list">${Object.entries(NOTES).map(([k, n]) => meta.notes[k]
       ? `<div class="note"><b>${n.t}</b><span>${n.d}</span></div>` : `<div class="note no"><b>???</b><span>Ещё не узнал</span></div>`).join('')}</div>`;
+    if (tab === 'rec') return `<p>Голосовые и фото настоящей Крис. Каждая новая концовка открывает одну запись, ещё часть выпадает на колесе.</p>
+      ${Eco.a.tier === 'patron' ? `<div class="eyebrow">Бэкстейдж для меценатов</div><div class="list">${Object.keys(KRIS_REC).filter(k => /^b\d/.test(k)).map(recCard).join('')}</div><div class="eyebrow">Коллекция</div>` : ''}
+      <div class="list">${REC_IDS.map(id => Eco.a.content[id]
+      ? recCard(id) : `<div class="note no"><b>???</b><span>${id.startsWith('end_') ? 'За одну из концовок' : 'Выпадает на колесе'}</span></div>`).join('')}</div>`;
     return `<p>Мелочи, которые случаются не с каждым.</p><div class="list">${Object.entries(EGGS).map(([k, n]) => meta.eggs[k]
       ? `<div class="note" style="border-left-color:var(--sea)"><b>${n.t}</b><span>${n.d}</span></div>` : `<div class="note no"><b>???</b><span>Не найдено</span></div>`).join('')}</div>`;
   };
   const render = () => {
-    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Коллекция</div><h3>${tab === 'ends' ? 'Концовки' : tab === 'notes' ? 'Блокнот' : 'Пасхалки'}</h3>
-      <div class="tabs"><button data-t="ends" class="${tab === 'ends' ? 'on' : ''}">Концовки ${nE}/${tE}</button><button data-t="notes" class="${tab === 'notes' ? 'on' : ''}">Ключики ${nN}/${tN}</button><button data-t="eggs" class="${tab === 'eggs' ? 'on' : ''}">Пасхалки ${nG}/${tG}</button></div>${body()}</div>`;
+    const nN = Object.keys(meta.notes).length, nG = Object.keys(meta.eggs).length, nR = REC_IDS.filter(id => Eco.a.content[id]).length;
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Коллекция</div><h3>${{ ends: 'Концовки', notes: 'Блокнот', rec: 'От Крис', eggs: 'Пасхалки' }[tab]}</h3>
+      <div class="tabs t4"><button data-t="ends" class="${tab === 'ends' ? 'on' : ''}">Концовки ${openedN()}/${TOTAL_E}</button><button data-t="rec" class="${tab === 'rec' ? 'on' : ''}">От Крис ${nR}/${REC_IDS.length}</button><button data-t="notes" class="${tab === 'notes' ? 'on' : ''}">Ключики ${nN}/${tN}</button><button data-t="eggs" class="${tab === 'eggs' ? 'on' : ''}">Пасхалки ${nG}/${tG}</button></div>
+      ${tab === 'ends' ? `<p class="small">${TOTAL_E} концовок в первом эпизоде. Второй эпизод «Париж» скоро.</p>` : ''}${body()}</div>`;
     ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); ov.hidden = true; onClose && onClose(); };
     ov.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; Snd.sfx('tap'); render(); });
   };
   render();
 }
 
+const GIFT_ALL = Object.fromEntries([...CATALOG.gifts, ...CATALOG.named].map(g => [g.id, g]));
+const GIFT_ACC = { coffee: 'кофе', dessert: 'десерт', song: 'песню гитариста', bear: 'плюшевого медведя', champagne: 'шампанское', bouquet: 'букет', limo: 'лимузин', star: 'звезду', yacht: 'яхту', heli: 'вертолёт', bench: 'именную скамейку', cocktail: 'именной коктейль', cameo: 'камео' };
+const ago = ts => { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.round(m / 60) + ' ч назад' : Math.round(m / 1440) + ' дн назад'; };
+const feedLine = f => `<div class="fd${f.mine ? ' me' : ''}"><span>${f.name ? esc(f.name) + ' подарил' : 'Кто-то подарил'} Крис ${GIFT_ACC[f.gift] || 'подарок'}</span><i>${ago(f.ts)}</i></div>`;
+const fundBar = pct => `<div class="fund"><span>До второго эпизода: ${pct}%</span><div><i style="width:${pct}%"></i></div></div>`;
+
 function menu() {
   const ov = $('#overlay'); ov.className = ''; ov.hidden = false;
+  let H = null;
+  const inGame = () => S && S.ch >= 1 && S.vis.hud && $('#title').hidden;
   const render = () => {
+    rebind = render;
+    const a = Eco.a, T = a.tier ? CATALOG.tiers[a.tier].name : 'нет';
     ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Пауза</div><h3>Меню</h3>
       <button class="btn" id="mn-go">Продолжить</button>
-      <button class="btn alt" id="mn-snd">${ic(meta.mute ? 'mute' : 'snd')} Звук: ${meta.mute ? 'выключен' : 'включён'}</button>
-      <button class="btn alt" id="mn-gal">Концовки, ключики, пасхалки</button>
-      ${['anime', 'pixel'].some(ALT_OK) ? `<button class="btn alt" id="mn-art">Рисовка: ${ART_NAME[artNow()]}</button>` : ''}
-      <button class="btn alt" id="mn-shop">${ic('gem')} Крис-коины: ${meta.gems}</button>
+      <div class="bal"><span>${ic('gem')} <b>${Eco.vip() ? '∞' : a.gems}</b></span><span>Вечеров: <b>${Eco.vip() ? '∞' : a.evenings}</b></span><span>Тариф: <b>${T}</b></span></div>
+      <div class="row"><button class="btn alt" id="mn-map">${ic('rew')} Карта вечера</button><button class="btn alt" id="mn-shop">${ic('gem')} Алмазы</button></div>
+      <div class="row"><button class="btn alt" id="mn-gift">🎁 Угостить Крис</button><button class="btn alt" id="mn-shelf">Полка подарков${a.gifts.length ? ' · ' + a.gifts.length : ''}</button></div>
+      <button class="btn alt" id="mn-hall">🏆 Зал славы</button>
+      ${H ? fundBar(H.fund.pct) + `<div class="feed">${H.feed.slice(0, 3).map(feedLine).join('')}</div>` : ''}
+      <button class="btn alt" id="mn-gal">Концовки, записи Крис, ключики</button>
+      <div class="row"><button class="btn alt" id="mn-snd">${ic(meta.mute ? 'mute' : 'snd')} Звук: ${meta.mute ? 'выкл' : 'вкл'}</button>
+      ${['anime', 'pixel'].some(ALT_OK) ? `<button class="btn alt" id="mn-art">Рисовка: ${ART_NAME[artNow()]}</button>` : ''}</div>
+      <button class="btn alt" id="mn-code">Подарить игру другу <small>${eur(CATALOG.giftcode.price)}</small></button>
       <button class="btn alt" id="mn-coach">Показать подсказки заново</button>
       <button class="btn alt" id="mn-home">Выйти на заставку</button>
       <span style="flex:1"></span>
+      ${BK.dev ? `<button class="btn alt" id="mn-dev" style="font-size:13px;opacity:.75">Прототип · тариф: ${T} (нажми, чтобы сменить)</button>` : ''}
       <button class="btn alt" id="mn-reset" style="font-size:13px;opacity:.7">Стереть весь прогресс</button></div>`;
     const close = () => { ov.hidden = true; };
     ov.querySelector('.x').onclick = close; $('#mn-go').onclick = close;
@@ -3500,65 +4151,233 @@ function menu() {
       meta.art = a; saveMeta(); if (S) { S.vis.art = a; applyVis(); } preloadArt(); render();
     };
     $('#mn-gal').onclick = () => gallery('ends', () => { ov.className = ''; ov.hidden = false; render(); });
-    $('#mn-shop').onclick = () => shop(() => { ov.className = ''; ov.hidden = false; render(); });
+    $('#mn-shop').onclick = () => { Snd.sfx('tap'); shop(); };
+    $('#mn-map').onclick = () => { Snd.sfx('tap'); mapScreen(); };
+    $('#mn-gift').onclick = () => { Snd.sfx('tap'); giftShop(); };
+    $('#mn-shelf').onclick = () => { Snd.sfx('tap'); shelf(); };
+    $('#mn-hall').onclick = () => { Snd.sfx('tap'); hallScreen(); };
+    $('#mn-code').onclick = async () => {
+      Snd.sfx('tap');
+      if (!(await confirmBox('Подарить игру другу', `Подарочный код на тариф «Свидание» за ${eur(CATALOG.giftcode.price)}. Друг вводит код и играет со своего телефона.`, `Купить код за ${eur(CATALOG.giftcode.price)}`))) return;
+      const r = await BK.buy('giftcode'); if (!r.ok) return;
+      BK.track('buy', { sku: 'giftcode' });
+      await confirmBox('Код для друга', `<b style="font-size:26px;letter-spacing:.06em">${esc(r.code)}</b><br>${r.mock ? 'Прототип: код ненастоящий.' : 'Отправь его другу. Код одноразовый.'}`, 'Готово');
+    };
     $('#mn-home').onclick = () => { ov.hidden = true; title(); };
-    $('#mn-coach').onclick = () => { meta.coach = 0; meta.coachTabs = 0; meta.coach2 = 0; saveMeta(); ov.hidden = true; if (S && S.ch >= 1 && S.vis.hud) { meta.coach = 1; saveMeta(); coach(COACH_INTRO); } else toast(`${ic('heart')}<div><small>Подсказки</small>Покажутся снова в начале свидания</div>`); };
+    $('#mn-coach').onclick = () => { meta.coach = 0; meta.coachTabs = 0; meta.coach2 = 0; saveMeta(); ov.hidden = true; if (inGame()) { meta.coach = 1; saveMeta(); coach(COACH_INTRO); } else toast(`${ic('heart')}<div><small>Подсказки</small>Покажутся снова в начале свидания</div>`); };
+    if ($('#mn-dev')) $('#mn-dev').onclick = () => { const o = ['date', 'vip', 'patron'], t = o[(o.indexOf(a.tier) + 1) % 3]; Eco.set(BK.dev.setTier(t)); drawBadges(); render(); };
     let armed = false;
     $('#mn-reset').onclick = e => {
       if (!armed) { armed = true; e.currentTarget.textContent = 'Точно стереть? Нажми ещё раз'; return; }
-      store.del('meta'); store.del('run');
-      meta = { ends: {}, notes: {}, eggs: {}, seen: {}, gems: 3, runs: 0, mute: meta.mute, tut: 0, coach: 0, coachTabs: 0, gift: 1, spinDay: '', manner: 'bold', trump: 'magic' };
-      saveMeta(); ov.hidden = true; title();
+      store.del('meta'); store.del('read'); for (const k in READ) delete READ[k];
+      meta = { ends: {}, notes: {}, eggs: {}, seen: {}, runs: 0, mute: meta.mute, tut: 0, coach: 0, coachTabs: 0, manner: 'bold', trump: 'magic', art: meta.art };
+      saveMeta(); RUN = null; hist = [];
+      if (BK.dev) Eco.set(BK.dev.reset());
+      ov.hidden = true; title();
     };
   };
-  rebind = render; render();
+  render();
+  BK.hall().then(h => { H = h; if (rebind === render && !ov.hidden) render(); }).catch(() => {});
 }
 $('#b-menu').onclick = () => { Snd.sfx('tap'); menu(); };
 $('#b-book').onclick = () => { Snd.sfx('tap'); gallery('notes'); };
-$('#b-rew').onclick = () => { Snd.sfx('tap'); if (!$('#mini').hidden) return; rewindList(); };
+$('#b-rew').onclick = () => { Snd.sfx('tap'); if (!$('#mini').hidden) return; mapScreen(); };
+$('#b-skip').onclick = () => {
+  Snd.sfx('tap'); setSkip(!skipOn);
+  if (skipOn) { toast(`${ic('rew')}<div><small>Скип включён</small>Уже прочитанное пролетает. На новом тексте и на выборе игра остановится.</div>`); if (!typing && tapWaiter && wasRead($('#text').textContent)) onTap(); }
+};
 
 function title() {
-  runTok++; tapWaiter = null; if (typing) typing.finish();
+  runTok++; tapWaiter = null; if (typing) typing.finish(); setSkip(false);
   ['#choices', '#mini', '#overlay', '#card', '#dialog', '#phone'].forEach(s => { $(s).hidden = true; });
   $('#hud').classList.add('off'); $('#sprites').innerHTML = ''; $('#cg').classList.remove('on'); CSV.set(false); Snd.muffle(false);
+  document.querySelectorAll('.flowers,.fixbox').forEach(b => b.remove());
   Snd.music('title');
-  const t = $('#title'), saved = store.get('run', null);
-  const nE = Object.keys(meta.ends).length, nN = Object.keys(meta.notes).length;
+  const t = $('#title'), a = Eco.a, nE = openedN();
   t.hidden = false; t.style.backgroundImage = `url(${A('cg_title')})`;
   t.innerHTML = `<div class="age">18+</div><div class="logo"><small>Свидание с</small><b>Крис</b></div>
-    <div class="menu"><div class="tag">Она ответила на твоё сообщение.<br>Один вечер в Барселоне. ${Object.keys(ENDINGS).length} концовок.</div>
-    ${saved ? `<button class="btn" id="t-cont">Продолжить вечер</button><button class="btn alt" id="t-new">Начать заново</button>` : `<button class="btn" id="t-new">Играть</button>`}
-    <div class="row"><button class="btn alt" id="t-gal">Концовки ${nE}/${Object.keys(ENDINGS).length}</button><button class="btn alt spinb${spinReady() ? ' ready' : ''}" id="t-spin">${ic('gem')} ${spinReady() ? 'Крутка дня' : meta.gems}</button></div>
-    <div class="foot"><span>Прототип 0.3</span><button id="t-snd">${meta.mute ? 'звук выключен' : 'звук включён'}</button></div></div>`;
-  $('#t-new').onclick = () => { Snd.init(); Snd.sfx('great'); store.del('run'); t.hidden = true; start(); };
-  if (saved) $('#t-cont').onclick = () => { Snd.init(); Snd.sfx('good'); t.hidden = true; hist = []; start(saved); };
+    <div class="menu"><div class="tag">Она ответила на твоё сообщение.<br>Один вечер в Барселоне. ${TOTAL_E} концовок. Второй эпизод скоро.</div>
+    ${RUN ? `<button class="btn" id="t-cont">Продолжить вечер</button><button class="btn alt" id="t-new">Новый вечер <small>${Eco.eveTag()}</small></button>` : `<button class="btn" id="t-new">${meta.runs ? 'Новый вечер' : 'Начать вечер'} <small>${Eco.eveTag()}</small></button>`}
+    <div class="row"><button class="btn alt" id="t-gal">Концовки ${nE}/${TOTAL_E}</button><button class="btn alt spinb${spinReady() ? ' ready' : ''}" id="t-spin">${spinReady() ? 'Колесо дня' : `${ic('gem')} ${Eco.vip() ? '∞' : a.gems}`}</button></div>
+    <div class="row"><button class="btn alt" id="t-map">Карта вечера</button><button class="btn alt" id="t-hall">🏆 Зал славы</button></div>
+    <div class="foot"><span>Прототип 0.4${a.tier ? ' · ' + CATALOG.tiers[a.tier].name : ''}</span><button id="t-snd">${meta.mute ? 'звук выключен' : 'звук включён'}</button></div></div>`;
+  $('#t-new').onclick = () => { Snd.init(); Snd.sfx('great'); newEvening(); };
+  if (RUN) $('#t-cont').onclick = () => { Snd.init(); Snd.sfx('good'); t.hidden = true; hist = []; start(RUN); };
   $('#t-gal').onclick = () => { Snd.init(); gallery('ends'); };
-  $('#t-spin').onclick = () => { Snd.init(); Snd.sfx('tap'); if (spinReady()) wheel(title); else shop(title); };
+  $('#t-spin').onclick = async () => { Snd.init(); Snd.sfx('tap'); if (spinReady()) await wheel(); else await shop(); if (!t.hidden) title(); };
+  $('#t-map').onclick = () => { Snd.init(); Snd.sfx('tap'); mapScreen(); };
+  $('#t-hall').onclick = () => { Snd.init(); Snd.sfx('tap'); hallScreen(); };
   $('#t-snd').onclick = e => { Snd.init(); Snd.mute(!meta.mute); e.currentTarget.textContent = meta.mute ? 'звук выключен' : 'звук включён'; };
+  /* после оплаты тарифа — один раз благодарность от Крис */
+  if (a.tier && !(meta.thx || {})[a.tier] && !title.thx) { title.thx = 1; thanks(a.tier).then(() => { title.thx = 0; }); }
 }
 
-/* ---------- крутка дня (идея Кристины, как в «Клубе романтики»): раз в сутки колесо с Крис-коинами ---------- */
+/* ---------- колесо дня (п. 7): бесплатно, раз в день, 8 равных секторов, сектор выбирает сервер ---------- */
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-const spinReady = () => meta.spinDay !== today();
-const WHEEL = [0, 1, 0, 2, 1, 3, 0, 1];
-function wheel(onClose) {
-  const ov = $('#overlay'); ov.className = ''; ov.hidden = false;
-  const seg = 360 / WHEEL.length, cols = ['#ff5c7c', '#ffd884', '#7fd9d4', '#7a5cff'];
-  const grad = WHEEL.map((v, i) => `${cols[i % 4]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',');
-  ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr" style="align-items:center;text-align:center"><div class="eyebrow">Раз в сутки</div><h3>Крутка дня</h3>
-    <p>Крути колесо — может выпасть до трёх Крис-коинов. Завтра — снова.</p>
-    <div class="wheel"><div class="wd" style="background:conic-gradient(${grad})">${WHEEL.map((v, i) => `<b style="rotate:${i * seg + seg / 2}deg"><span>${v || '—'}</span></b>`).join('')}</div><i class="wp"></i></div>
-    <button class="btn gold" id="w-go">Крутить</button><p class="small" id="w-res"></p></div>`;
-  const close = () => { ov.hidden = true; onClose && onClose(); };
-  ov.querySelector('.x').onclick = close;
-  $('#w-go').onclick = () => {
-    if (!spinReady()) return;
-    const k = Math.random() * WHEEL.length | 0, prize = WHEEL[k];
-    meta.spinDay = today(); meta.gems += prize; saveMeta(); drawRew();
-    const d = ov.querySelector('.wd'); d.style.transition = 'rotate 3.6s cubic-bezier(.15,.85,.2,1)'; d.style.rotate = `${360 * 5 - (k * seg + seg / 2)}deg`;
-    $('#w-go').disabled = true; Snd.sfx('card');
-    setTimeout(() => { Snd.sfx(prize ? 'great' : 'bad'); if (prize) FX.rain('#ffd884', 30); $('#w-res').textContent = prize ? `+${prize} Крис-коин${prize > 1 ? 'а' : ''}. Всего: ${meta.gems}` : 'Пусто. Завтра повезёт.'; $('#w-go').textContent = 'Готово'; $('#w-go').disabled = false; $('#w-go').onclick = close; }, 3700);
-  };
+const spinReady = () => !!Eco.a.tier && Eco.a.spinDay !== today();
+function wheel() {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+    const W = CATALOG.wheel, seg = 360 / W.length;
+    const grad = W.map((v, i) => `${v.kind === 'content' ? '#ff8fa6' : i % 4 === 1 ? '#ffd884' : '#ffe9b8'} ${i * seg}deg ${(i + 1) * seg}deg`).join(',');
+    let busy = false, spun = false;
+    const close = () => { if (busy) return; Snd.sfx('tap'); back(); res(spun); };
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr" style="align-items:center;text-align:center"><div class="eyebrow">Раз в день, бесплатно</div><h3>Колесо дня</h3>
+      <p>Восемь равных секторов, шанс каждого — 1 из 8. Четыре 🎁 — фото или голосовое Крис, четыре — алмазы: 1, 1, 2 и 3.</p>
+      <div class="wheel"><div class="wd" style="background:conic-gradient(${grad})">${W.map((v, i) => `<b style="rotate:${i * seg + seg / 2}deg"><span>${v.kind === 'content' ? '🎁' : v.n}</span></b>`).join('')}</div><i class="wp"></i></div>
+      <button class="btn gold" id="w-go"${spinReady() ? '' : ' disabled'}>${spinReady() ? 'Крутить' : 'Сегодня уже крутил'}</button><div id="w-res" class="list" style="width:100%"></div>
+      <p class="small">Платных круток нет. Пропустил день — ничего не теряешь.</p></div>`;
+    ov.querySelector('.x').onclick = close;
+    $('#w-go').onclick = async () => {
+      if (busy || !spinReady()) return; busy = true; $('#w-go').disabled = true;
+      let r; try { r = await BK.spin(); } catch (e) { r = { ok: false }; }
+      if (!r.ok) { busy = false; if (r.acct) Eco.set(r.acct); $('#w-go').textContent = 'Сегодня уже крутил'; return; }
+      spun = true; Snd.sfx('card');
+      const d = ov.querySelector('.wd'); d.style.transition = 'rotate 3.6s cubic-bezier(.15,.85,.2,1)'; d.style.rotate = `${360 * 5 - (r.sector * seg + seg / 2)}deg`;
+      await sleep(3700);
+      Eco.set(r.acct); Snd.sfx('great'); FX.rain('#ffd884', 30); busy = false;
+      const p = r.prize; BK.track('spin', { kind: p.kind, n: p.n || 0 });
+      const w = $('#w-res'); if (!w) return;
+      w.innerHTML = p.kind === 'content' ? `<p><b>Новое от Крис.</b> Оно уже в твоей галерее.</p>${recCard(p.id)}`
+        : `<p><b>+${p.n} ${gemW(p.n)}.</b>${p.dupe ? ' Все записи Крис у тебя уже есть, поэтому алмаз.' : ''} ${Eco.vip() ? 'Копятся на второй эпизод.' : `Теперь у тебя ${Eco.a.gems}.`}</p>`;
+      const g = $('#w-go'); g.textContent = 'Готово'; g.disabled = false; g.onclick = close;
+    };
+  });
+}
+
+/* ---------- подарки Крис (п. 8): только за настоящие деньги; на шкалы и концовки не влияют ---------- */
+function giftScene(g, mock) {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
+    const lux = g.group === 'luxury', o = (S && S.vis && S.vis.outfit) || 'eve';
+    ov.innerHTML = `<div class="scr gsc${lux ? ' lux' : ''}"><div class="gstage"><img alt="" src="${A(kFile(o, lux ? 'surprised' : 'laugh'))}"><div class="gbig">${g.em}</div></div>
+      <div class="eyebrow">${mock ? 'Понарошку подарено' : 'Подарено'}</div><h3>${g.name}</h3>
+      ${recCard('g_' + g.id)}
+      <p class="small">Подарок уже на полке Крис и в Зале славы. На сюжет он не влияет.</p>
+      <button class="btn" id="gs-ok">Дальше</button></div>`;
+    Snd.sfx(lux ? 'trump' : 'great'); FX.rain(lux ? '#ffd884' : '#ff8fa6', lux ? 90 : 40, [g.em]);
+    $('#gs-ok').onclick = () => { Snd.sfx('tap'); back(); res(); };
+  });
+}
+function giftShop() {
+  return new Promise(res => {
+    const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false; BK.track('gift_open', {});
+    let stock = {};
+    const here = S && S.vis && S.vis.hud && $('#title').hidden ? S.vis.bg : null;
+    const row = (g, sku, extra = '') => `<button class="gift${g.group === 'luxury' ? ' lux' : ''}" data-s="${sku}"><i>${g.em}</i><span>${g.name}${extra}</span><b>${eur(g.price)}</b></button>`;
+    function render() {
+      rebind = render;
+      const G = CATALOG.gifts, date = G.filter(g => g.group === 'date'), now = date.filter(g => here && g.where && g.where.includes(here));
+      ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Только за настоящие деньги</div><h3>Угостить Крис</h3>
+        <p>Подарок ничего не меняет в сюжете: шкалы и концовки от него не зависят. У каждого своя реакция Крис, он встаёт на её полку и идёт в Зал славы.</p>
+        ${now.length ? `<div class="eyebrow">К месту прямо сейчас</div>${now.map(g => row(g, 'gift:' + g.id)).join('')}` : ''}
+        <div class="eyebrow">На свидании</div>${date.filter(g => !now.includes(g)).map(g => row(g, 'gift:' + g.id)).join('')}
+        <div class="eyebrow">Ироничная роскошь</div>${G.filter(g => g.group === 'luxury').map(g => row(g, 'gift:' + g.id)).join('')}
+        <div class="eyebrow">Твоё имя в игре · тираж ограничен</div>${CATALOG.named.map(g => { const left = stock[g.id]; return row(g, 'named:' + g.id, `<small>${left == null ? `всего ${g.stock}` : left > 0 ? `осталось ${left} из ${g.stock}` : 'разобрали'}</small>`); }).join('')}
+        ${PROTO()}</div>`;
+      ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); res(); };
+      ov.querySelectorAll('[data-s]').forEach(b => b.onclick = () => give(b.dataset.s));
+    }
+    async function give(sku) {
+      const g = GIFT_ALL[sku.split(':')[1]];
+      if (!(await confirmBox(`${g.em} ${g.name}`, `${eur(g.price)}. Подарок не влияет на сюжет.`, `Подарить за ${eur(g.price)}`))) return;
+      const r = await BK.buy(sku, await nameOpts());
+      if (!r.ok) { toast(`${ic('heart')}<div><small>Подарок</small>${r.reason === 'stock' ? 'Этот тираж уже разобрали' : 'Оплата не прошла'}</div>`); return; }
+      Eco.set(r.acct); BK.track('gift', { id: g.id, price: g.price });
+      if (g.id === 'bear' && here) { S.f.bear = true; const sp = $('.sp[data-id="kris"]'); if (sp) sp.classList.add('bear'); }
+      await giftScene(g, r.mock);
+      await hallScreen({ you: true });   // покупатель сразу видит себя в Зале славы
+    }
+    render();
+    BK.hall().then(h => { stock = h.stock || {}; if (rebind === render && !ov.hidden) render(); }).catch(() => {});
+  });
+}
+function shelf() {
+  const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false;
+  const n = {}; for (const g of Eco.a.gifts) n[g.id] = (n[g.id] || 0) + 1;
+  ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">У Крис дома</div><h3>Полка подарков</h3>
+    ${Object.keys(n).length ? `<div class="grid3">${Object.keys(n).map(id => `<div class="shf"><i>${GIFT_ALL[id].em}</i><span>${GIFT_ALL[id].name}${n[id] > 1 ? ' ×' + n[id] : ''}</span></div>`).join('')}</div>` : '<p>Пока пусто. Всё, чем ты угостишь Крис, останется здесь.</p>'}
+    <button class="btn gold" id="sf-g">🎁 Угостить Крис</button></div>`;
+  ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
+  $('#sf-g').onclick = async () => { Snd.sfx('tap'); back(); await giftShop(); };
+}
+
+/* ---------- Зал славы, титры (п. 9): данные приходят с сервера ---------- */
+function hallScreen(opt = {}) {
+  let done; const fin = new Promise(r => { done = r; });
+  const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
+  let H = null, tab = opt.you ? 'month' : 'all';
+  const up = Eco.a.tier && Eco.a.tier !== 'patron' ? CATALOG.upgrades[Eco.a.tier + '>patron'] : 0;
+  const rowH = (r, i) => `<div class="hrw${r.mine ? ' me' : ''}"><em>${i + 1}</em><span>${esc(r.name || 'Кто-то')}${r.mine ? ' · это ты' : ''}</span><i>${(r.gifts || []).slice(0, 5).map(id => GIFT_ALL[id] ? GIFT_ALL[id].em : '').join('')}</i></div>`;
+  const reload = async () => { try { H = await BK.hall(); } catch (e) { H = { all: [], month: [], week: [], feed: [], fund: { pct: 0 }, patrons: [] }; } if (rebind === render && !ov.hidden) render(); };
+  function render() {
+    rebind = render;
+    ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">${opt.you ? 'Твоё имя уже здесь' : 'Те, кто угощал Крис'}</div><h3>${opt.you ? 'Ты в Зале славы' : 'Зал славы'}</h3>
+      ${opt.you ? '<p class="small">Ты видишь себя сразу. Другим игрокам имя покажется после проверки.</p>' : ''}
+      ${!H ? '<p>Загружаю…</p>' : `<div class="hweek"><div class="eyebrow">Топ недели · их Крис называет на стриме</div>${H.week.map(rowH).join('') || '<p class="small">Пока пусто. Первое место свободно.</p>'}</div>
+      <div class="tabs"><button data-t="all" class="${tab === 'all' ? 'on' : ''}">Всё время</button><button data-t="month" class="${tab === 'month' ? 'on' : ''}">Этот месяц</button></div>
+      <div class="list">${H[tab].map(rowH).join('') || '<p class="small">Пока пусто.</p>'}</div>
+      ${fundBar(H.fund.pct)}
+      <div class="feed">${H.feed.slice(0, 4).map(feedLine).join('')}</div>
+      <button class="btn gold" id="h-gift">🎁 Угостить Крис</button>
+      <button class="btn alt" id="h-name">Моя подпись: ${Eco.a.name && Eco.a.name.text ? esc(Eco.a.name.text) : 'не задана'}</button>
+      <button class="btn alt" id="h-cred">Титры</button>
+      ${up ? `<button class="btn alt" id="h-pat">Стать меценатом <small>${eur(up)}</small></button><p class="small">${CATALOG.tiers.patron.desc}.</p>` : ''}
+      ${H.mock ? '<p class="small proto">Прототип: имена и места выдуманы.</p>' : ''}`}</div>`;
+    ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); done(); };
+    ov.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; Snd.sfx('tap'); render(); });
+    if (!H) return;
+    if (opt.you) { const me = ov.querySelector('.list .hrw.me'); if (me) me.scrollIntoView({ block: 'center' }); }
+    const hp = $('#h-pat'); if (hp) hp.onclick = async () => { Snd.sfx('tap'); if (await buyTier('patron')) { opt.you = true; reload(); } };
+    $('#h-gift').onclick = async () => { Snd.sfx('tap'); await giftShop(); reload(); };
+    $('#h-name').onclick = async () => { Snd.sfx('tap'); const v = await askName(); if (!v) return; const r = await BK.setName({ text: v.name, public: v.public }); Eco.set(r.acct); reload(); };
+    $('#h-cred').onclick = () => { Snd.sfx('tap'); credits(H); };
+  }
+  render(); reload();
+  return fin;
+}
+function credits(H) {
+  const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
+  const P = (H && H.patrons) || [];
+  ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr crd"><div class="eyebrow">Титры</div><h3>Свидание с Крис</h3>
+    <p><small>В роли самой себя</small>Кристина · @kris_is__peace</p>
+    <p><small>Фокусник и игра</small>Paul Bach</p>
+    <div class="eyebrow" style="margin-top:8px">Меценаты</div>
+    ${P.length ? P.map(n => `<p class="pat">${esc(n)}</p>`).join('') : '<p class="small">Здесь будут имена тех, кто взял тариф «Меценат».</p>'}
+    <p class="small">Второй эпизод «Париж» — в работе.</p></div>`;
+  ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); };
+}
+
+/* ---------- карточка в сторис (п. 5): картинка 9:16 с концовкой и адресом игры ---------- */
+async function shareCard(E) {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const [bg, sp] = await Promise.all([load(A(E.art)), E.sprite ? load(A(E.sprite)) : null]);
+  const site = CATALOG.site.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  g.fillStyle = '#120c14'; g.fillRect(0, 0, W, H);
+  if (bg) { const k = Math.max(W / bg.width, H / bg.height); g.drawImage(bg, (W - bg.width * k) / 2, (H - bg.height * k) * .3, bg.width * k, bg.height * k); }
+  if (sp) { const h = H * .74, w = sp.width * h / sp.height; g.drawImage(sp, (W - w) / 2, H * .2, w, h); }
+  let gr = g.createLinearGradient(0, H * .5, 0, H); gr.addColorStop(0, 'rgba(18,12,20,0)'); gr.addColorStop(.6, 'rgba(18,12,20,.93)'); gr.addColorStop(1, '#120c14'); g.fillStyle = gr; g.fillRect(0, H * .5, W, H * .5);
+  gr = g.createLinearGradient(0, 0, 0, H * .24); gr.addColorStop(0, 'rgba(18,12,20,.85)'); gr.addColorStop(1, 'rgba(18,12,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H * .24);
+  g.textAlign = 'center';
+  g.fillStyle = '#ffd884'; g.font = '900 46px Nunito, sans-serif'; g.fillText('М О Й   В Е Ч Е Р   С   К Р И С', W / 2, 190);
+  g.fillStyle = '#f3e3d3'; g.font = '800 44px Nunito, sans-serif'; g.fillText(`Концовка ${E.n} из ${TOTAL_E}`, W / 2, 1420);
+  g.fillStyle = '#fff4e6'; let fs = 128; do { g.font = `400 ${fs}px Pacifico, cursive`; fs -= 6; } while (g.measureText('«' + E.title + '»').width > W - 120 && fs > 60);
+  g.fillText('«' + E.title + '»', W / 2, 1560);
+  g.fillStyle = '#ff8fa6'; g.font = '900 50px Nunito, sans-serif'; g.fillText('А чем закончится твой?', W / 2, 1700);
+  g.fillStyle = '#fff4e6'; g.font = '800 40px Nunito, sans-serif'; g.fillText(site, W / 2, 1790);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)), url = URL.createObjectURL(blob);
+  const file = new File([blob], 'vecher-s-kris.jpg', { type: 'image/jpeg' }), can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false; BK.track('share_open', { id: E.title });
+  ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Карточка для сторис</div><h3>Мой вечер с Крис</h3>
+    <img class="shr" alt="" src="${url}">
+    ${can ? '<button class="btn" id="sr-go">Поделиться</button>' : ''}
+    ${window.self === window.top ? `<a class="btn ${can ? 'alt' : ''}" id="sr-dl" download="vecher-s-kris.jpg" href="${url}">Сохранить картинку</a>` : ''}
+    <button class="btn alt" id="sr-link">Скопировать ссылку на игру</button>
+    <p class="small">Чтобы сохранить картинку, зажми её пальцем. В Инстаграме добавь на сторис наклейку «Ссылка» и вставь адрес игры.</p></div>`;
+  ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); URL.revokeObjectURL(url); back(); };
+  if (can) $('#sr-go').onclick = async () => { try { await navigator.share({ files: [file], text: 'Мой вечер с Крис: ' + CATALOG.site }); BK.track('share', {}); } catch (e) {} };
+  $('#sr-link').onclick = async e => { try { await navigator.clipboard.writeText(CATALOG.site); e.currentTarget.textContent = 'Ссылка скопирована'; } catch (x) { e.currentTarget.textContent = CATALOG.site; } };
 }
 
 /* ---------- загрузка ---------- */
@@ -3587,11 +4406,12 @@ window.__kd = { get S() { return S; }, get meta() { return meta; }, start, title
     ['#choices', '#mini', '#overlay', '#card', '#title'].forEach(s => { $(s).hidden = true; });
     if (!S) S = newState(meta);
     Object.assign(S, patch || {}); S.stack = [{ label, i: 0 }]; S.vis.ui = null; S.vis.hud = true;
-    if (!R) R = { free: 1 };
+    R = {};
     applyVis(); drawRew(); loop(runTok);
-  } };
-S = newState(meta); R = { free: 1 };
+  }, Eco, get hist() { return hist; }, get skip() { return skipOn; } };
+S = newState(meta); R = {};
 (async () => {
+  try { await Eco.init(); RUN = await BK.loadRun(); } catch (e) { console.error('не загрузилось состояние игрока', e); }
   await preload();
   FX.size(); title();
   const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 520);
