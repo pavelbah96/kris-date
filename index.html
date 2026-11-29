@@ -2100,7 +2100,9 @@ const FX = (() => {
     ps = ps.filter(p => p.life > 0);
     for (const p of ps) {
       p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life -= p.d; g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c;
-      if (p.k === 'h') heart(p.x, p.y, p.s); else { g.beginPath(); g.arc(p.x, p.y, p.s * .45, 0, 7); g.fill(); }
+      if (p.k === 'h') heart(p.x, p.y, p.s);
+      else if (p.k === 'e') { g.font = `${p.s * 2.3 | 0}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.ch, p.x, p.y); }
+      else { g.beginPath(); g.arc(p.x, p.y, p.s * .45, 0, 7); g.fill(); }
     }
     g.globalAlpha = 1;
     raf = ps.length ? requestAnimationFrame(frame) : 0;
@@ -2112,9 +2114,10 @@ const FX = (() => {
       for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 1.5 + Math.random() * 4; ps.push({ x: xr * W, y: yr * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2.5, g: .09, s: 5 + Math.random() * 9, c, life: 1, d: .012 + Math.random() * .012, k }); }
       if (!raf) raf = requestAnimationFrame(frame);
     },
-    rain(c, n = 46) {
+    /* em — список смайликов: тогда вместо сердечек падают они (поцелуй: 😘 и 💋, правка Павла) */
+    rain(c, n = 46, em) {
       if (!W) size();
-      for (let i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * .8, vy: 1.6 + Math.random() * 2.6, g: .01, s: 6 + Math.random() * 10, c, life: 1.6, d: .006, k: 'h' });
+      for (let i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * .8, vy: 1.6 + Math.random() * 2.6, g: .01, s: em ? 8 + Math.random() * 9 : 6 + Math.random() * 10, c, life: 1.6, d: .006, k: em ? 'e' : 'h', ch: em ? em[Math.random() * em.length | 0] : '' });
       if (!raf) raf = requestAnimationFrame(frame);
     },
   };
@@ -2744,7 +2747,7 @@ async function kissScene(tok) {
   const k2 = el('div', 'cgk'); k2.style.backgroundImage = `url(${A('cg_kiss2')})`; stage.append(k2);
   requestAnimationFrame(() => k2.classList.add('on'));
   Snd.sfx('kiss'); buzz([30, 60, 30]);
-  setTimeout(() => FX.rain('#ff8fa6', 60), 350);
+  setTimeout(() => FX.rain('#ff8fa6', 46, ['😘', '😘', '💋']), 350);
   await sleep(2100);
 }
 
