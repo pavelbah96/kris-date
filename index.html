@@ -181,6 +181,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #phone .date{font-weight:700;font-size:16px;opacity:.9} #phone .clock{font-weight:800;font-size:clamp(64px,22cqw,96px);line-height:1;letter-spacing:-.02em}
 #phone .ntf{margin-top:12%;width:100%;background:rgba(245,245,250,.92);color:#161016;border-radius:20px;padding:12px;display:flex;gap:10px;align-items:center;animation:bnin .6s .5s backwards cubic-bezier(.2,1.3,.4,1);text-align:left}
 #phone .ntf .ig{width:40px;height:40px;border-radius:11px;background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7);flex:none}
+/* уведомление как в айфоне: её фото, в углу значок Инстаграма */
+#phone .ntf .nav{width:42px;height:42px;border-radius:50%;background:center 30%/cover no-repeat;flex:none;position:relative}
+#phone .ntf .nav::after{content:"";position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:5px;border:2px solid rgba(245,245,250,.95);background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7)}
 #phone .ntf b{display:block;font-size:14px} #phone .ntf span{font-size:13.5px;font-weight:600;color:#3a3340}
 #phone .hint{margin-top:auto;margin-bottom:12%;font-weight:800;font-size:13px;opacity:.7;animation:bob 1.4s infinite}
 #phone .story{flex:1;background-size:cover;background-position:center 20%;position:relative}
@@ -208,6 +211,12 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #phone.replying .stx{top:14%;transition:top .4s}
 .msg{max-width:78%;padding:9px 13px;border-radius:19px;font-weight:600;font-size:clamp(14px,4.1cqw,16.5px);line-height:1.3;animation:optin .3s cubic-bezier(.2,1.3,.4,1) backwards}
 .msg.k{align-self:flex-start;background:#2a2230;border-bottom-left-radius:6px}
+/* как в директе: её кружок с фото у последнего сообщения подряд, кольцо историй у аватарки в шапке */
+#phone .msg.k{margin-left:30px;position:relative}
+#phone .msg.k:not(:has(+ .msg.k))::before{content:"";position:absolute;left:-30px;bottom:0;width:24px;height:24px;border-radius:50%;background:url(assets/ig_avatar.jpg) center 30%/cover}
+#phone .dmh .igring{padding:2px;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none;display:flex}
+#phone .dmh .igring .ava{box-shadow:none;border:2px solid #0f0b12}
+#phone .who .ava{border:0}
 .msg.me{align-self:flex-end;background:linear-gradient(135deg,#7a5cff,#ff5c7c);border-bottom-right-radius:6px}
 .msg.typing{display:flex;gap:4px;padding:13px} .msg.typing i{width:7px;height:7px;border-radius:50%;background:#9a8fa5;animation:bob .9s infinite} .msg.typing i:nth-child(2){animation-delay:.15s} .msg.typing i:nth-child(3){animation-delay:.3s}
 .seen{align-self:flex-end;font-size:11.5px;font-weight:700;color:var(--mut);animation:fade .5s}
@@ -350,6 +359,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pick button span{font-size:clamp(11px,3.2cqw,12.5px);font-weight:600;color:var(--mut);line-height:1.3}
 .pick button.on{border-color:var(--rose);background:rgba(255,92,124,.16)}
 .pick.p3 button.on{border-color:var(--gold);background:rgba(255,216,132,.14)}
+.pick.part{grid-template-columns:repeat(3,1fr)}
+.pick.part button{align-items:center;text-align:center;padding:6px 6px 8px}
+.pick.part button i{display:block;width:100%;aspect-ratio:1/1.05;border-radius:11px;background:#1c1622 center 8%/170% no-repeat}
+.pick.part button.on{border-color:#7fd9d4;background:rgba(127,217,212,.14)}
 .scr p.small{font-size:13px;color:var(--mut)}
 /* чат братиков */
 .gc{position:absolute;inset:0;background:#0f0b12;display:flex;flex-direction:column}
@@ -384,7 +397,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cgk.out{opacity:0;transition:opacity .6s}
 .cgk::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 72%,rgba(255,176,196,.9),transparent 62%);opacity:0;animation:bloom 1.5s .15s}
 @keyframes bloom{25%{opacity:1}100%{opacity:0}}
-.bdg.art{color:#fff;background:linear-gradient(90deg,#7a5cff,#ff5c7c);font-family:inherit}
 /* итоги: манеры точками */
 .mrows{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
 .mrow{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--mut)}
@@ -521,6 +533,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   <div id="load"><div>Свидание с Крис<small>загружаю вечер…</small></div></div>
 </div></div>
 <script>
+const ART_FILES = { anime: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], pixel: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], orig: ["cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under"] };
 /* ====== СЦЕНАРИЙ v0.2 «Свидание с Крис» ======
    Это содержание для новой версии. Движок (engine.js) под него ещё НЕ переписан — см. design/ПЛАН-v2.md.
 
@@ -2144,14 +2157,22 @@ const HAVE = new Set(IMAGES);
 const VARS = {};   // k_wet_cold → ['k_wet_cold', 'k_wet_cold_2', 'k_wet_cold_3']
 for (const n of IMAGES) { const m = n.match(/^(.*)_(\d)$/); if (m && HAVE.has(m[1])) (VARS[m[1]] = VARS[m[1]] || [m[1]]).push(n); }
 const VROT = {};
-const variant = f => { const l = VARS[f]; if (!l) return f; VROT[f] = ((VROT[f] ?? -1) + 1) % l.length; return l[VROT[f]]; };
-const A = n => 'assets/' + n + '.webp';
-/* Тест стилей: только сцена в кафе (глава 1) есть ещё в аниме и пикселях. Остальное — всегда оригинал. */
-const ALT_LIST = ['bg_cafe', 'k_day_smile', 'k_day_laugh', 'k_day_flirt', 'k_day_shy', 'k_day_annoyed'];
-const ALT = { anime: new Set(ALT_LIST), pixel: new Set(ALT_LIST) };
+/* Рисовка (просьба Павла 29.11): выбирается перед свиданием и идёт на всю игру, включая кат-сцену.
+   Файлы: оригинал — assets/, аниме — assets/anime/, пиксели — assets/pixel/. Кадры кат-сцены cs_* нарисованы в аниме,
+   поэтому для аниме берутся из assets/, а для оригинала — из assets/orig/. Списки файлов ART_FILES пишет build.sh.
+   Если картинки в выбранной рисовке нет, показывается оригинал. */
+const ALT = { anime: new Set(ART_FILES.anime), pixel: new Set(ART_FILES.pixel), orig: new Set(ART_FILES.orig) };
 const ART_NAME = { orig: 'оригинал', anime: 'аниме', pixel: 'пиксели' };
-const curArt = () => (S && S.ch === 1 && S.vis.art && S.vis.art !== 'orig') ? S.vis.art : null;
-const pic = n => { const a = curArt(); return a && ALT[a].has(n) ? `assets/${a}/${n}.webp` : A(n); };
+const artNow = () => (S && S.vis && S.vis.art) || meta.art || 'orig';
+const curArt = () => { const a = artNow(); return a !== 'orig' ? a : null; };
+const A = n => {
+  const a = artNow();
+  if (n.startsWith('cs_')) return a !== 'anime' && ALT[a].has(n) ? `assets/${a}/${n}.webp` : 'assets/' + n + '.webp';
+  return a !== 'orig' && ALT[a].has(n) ? `assets/${a}/${n}.webp` : 'assets/' + n + '.webp';
+};
+const pic = A;
+/* версии одной эмоции чередуются; в другой рисовке — только те версии, что в ней нарисованы */
+const variant = f => { const a = curArt(), l = (VARS[f] || [f]).filter(x => !a || ALT[a].has(x)); if (l.length < 2) return f; VROT[f] = ((VROT[f] ?? -1) + 1) % l.length; return l[VROT[f]]; };
 const TONE = { cafe: 'day', street: 'dusk', graffiti: 'day', plaza: 'dusk', roof: 'night', beach: 'night', door: 'night', home: 'dusk' };
 const MOOD_SHORT = { fun: 'хочет смеяться', romance: 'ждёт ухаживаний', test: 'проверяет на прочность', warm: 'хочет тепла и тишины' };
 const NAMES = { k: 'Крис', m: 'Марта', g: 'Фокусник', me: 'Ты' };
@@ -2308,12 +2329,13 @@ const FX = (() => {
 
 /* ---------- состояние забега ---------- */
 let S = null, R = null, hist = [], runTok = 0;
+const ALT_OK = a => a === 'orig' || ((a === 'anime' || a === 'pixel') && ALT[a].size > 0);
 function newState(cfg = {}) {
   const moods = Object.keys(MOODS);
   return { stack: [{ label: 'start', i: 0 }], sp: START.sp, tr: START.tr, fu: START.fu, f: {}, m: {}, n: {}, picks: {}, streak: 0, funs: 0, ch: 0, offered: -1,
     manner: cfg.manner || 'bold', trump: cfg.trump || 'magic', trumpUsed: false, mood: cfg.mood || rnd(moods),
     combo: 0, lastM: null, flip: 1, since: 0, lastCh: -1,
-    vis: { bg: null, cg: null, outfit: 'day', sprites: {}, music: 'title', ui: null, dm: [], hud: false, art: 'orig' } };
+    vis: { bg: null, cg: null, outfit: 'day', sprites: {}, music: 'title', ui: null, dm: [], hud: false, art: ALT_OK(cfg.art) ? cfg.art : 'orig' } };
 }
 const tot = () => S.sp + S.tr + S.fu;
 
@@ -2343,9 +2365,7 @@ function drawBadges() {
   let h = `<span class="bdg m">${MANNERS[S.manner].name} <i>${dots}</i></span>`;
   if (S.trump) h += `<span class="bdg t${S.trumpUsed ? ' used' : ''}">${ic('fun')}${TRUMPS[S.trump].name}</span>`;
   if (S.f.moodKnown) h += `<span class="bdg md">Она ${MOOD_SHORT[S.mood]}</span>`;
-  if (S.ch === 1 && S.vis.hud) h += `<button class="bdg art" id="artsw">Стиль: ${ART_NAME[S.vis.art || 'orig']}</button>`;
   badges.innerHTML = h;
-  const b = $('#artsw'); if (b) b.onclick = () => { Snd.init(); Snd.sfx('tap'); const o = ['orig', 'anime', 'pixel']; S.vis.art = o[(o.indexOf(S.vis.art || 'orig') + 1) % 3]; applyVis(); };
 }
 let chipN = 0;
 function floatChip(text, color, neg, xr) {
@@ -2409,7 +2429,7 @@ function spriteFile(id, e) {
 function showSprite(id, e, at, instant) {
   const cur = S.vis.sprites[id] || {}; e = e || cur.e || 'smile'; at = at || cur.at || 'c';
   /* та же эмоция подряд — та же картинка; новая эмоция — следующая её версия (если версий несколько) */
-  const base = spriteFile(id, e), file = (id === 'kris' && cur.e === e && cur.f && (cur.f === base || (VARS[base] || []).includes(cur.f))) ? cur.f : id === 'kris' && !curArt() ? variant(base) : base;
+  const base = spriteFile(id, e), file = (id === 'kris' && cur.e === e && cur.f && (cur.f === base || (VARS[base] || []).includes(cur.f))) ? cur.f : id === 'kris' ? variant(base) : base;
   S.vis.sprites[id] = { e, at, f: file };
   let s = $(`.sp[data-id="${id}"]`);
   if (!s) { s = el('div', 'sp breath'); s.dataset.id = id; $('#sprites').append(s); }
@@ -2522,12 +2542,12 @@ const Phone = {
     if (!ui) { p.hidden = true; p.innerHTML = ''; return; }
     p.hidden = false;
     if (ui === 'lock') p.innerHTML = `<div class="lock" style="background-image:url(${A('cg_title')})"><div class="date">суббота, 27 июня</div><div class="clock">23:40</div>
-      <div class="ntf"><div class="ig"></div><div><b>kris_is__peace</b><span>добавила историю · только что</span></div></div><div class="hint">коснись, чтобы открыть</div></div>`;
+      <div class="ntf"><div class="nav" style="background-image:url(assets/ig_avatar.jpg)"></div><div><b>kris_is__peace</b><span>добавила историю · только что</span></div></div><div class="hint">коснись, чтобы открыть</div></div>`;
     else if (ui === 'story') p.innerHTML = `<div class="story" style="background-image:url(${A('cg_title')})"><div class="prog"><i></i></div>
       <div class="who"><div class="ava" style="background-image:url(assets/ig_avatar.jpg)"></div>kris_is__peace ${ic('ok')}<span style="opacity:.7;font-weight:600">2 мин</span></div>
       <div class="stx">Барса, я дома 🧡<br>Кто знает, где тут лучший закат?</div><div class="tapr">Коснись, чтобы ответить</div><div class="rep">Ответить kris_is__peace…</div></div>`;
     else {
-      p.innerHTML = `<div class="dm"><div class="dmh"><div class="ava" style="background-image:url(assets/ig_avatar.jpg)"></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div><div class="tapr">Коснись, чтобы ответить</div><div class="dmbar">Сообщение…</div></div>`;
+      p.innerHTML = `<div class="dm"><div class="dmh"><div class="igring"><div class="ava" style="background-image:url(assets/ig_avatar.jpg)"></div></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div><div class="tapr">Коснись, чтобы ответить</div><div class="dmbar">Сообщение…</div></div>`;
       p.querySelector('.dmh svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
       for (const m of S.vis.dm) this.bubble(m[0], m[1], true);
       if (ui === 'seen') this.seen();
@@ -2812,7 +2832,8 @@ async function doUi(ui, tok) {
 function setupScreen(tok) {
   return new Promise(res => {
     const ov = $('#overlay'); ov.className = 'solid'; ov.hidden = false;
-    let man = MANNERS[meta.manner] ? meta.manner : 'bold', tr = TRUMPS[meta.trump] ? meta.trump : 'magic';
+    let man = MANNERS[meta.manner] ? meta.manner : 'bold', tr = TRUMPS[meta.trump] ? meta.trump : 'magic', art = S.vis.art || 'orig';
+    const arts = ['orig', 'anime', 'pixel'].filter(ALT_OK), thumb = a => a === 'orig' ? 'assets/k_day_smile.webp' : `assets/${a}/k_day_smile.webp`;
     const draw = () => {
       ov.innerHTML = `<div class="scr"><div class="eyebrow">Перед свиданием</div><h3>Какой ты сегодня?</h3>
         <p>Манера — как ты с ней говоришь. Держишь её — растёт бонус. Сменить можно в любой момент, но не слишком часто.</p>
@@ -2820,13 +2841,17 @@ function setupScreen(tok) {
         <div class="eyebrow">Твой козырь</div>
         <p>Один на весь вечер. Разыгранный в нужный момент, бьёт сильнее любого ответа. Не в тот момент — мимо.</p>
         <div class="pick p3">${Object.entries(TRUMPS).map(([k, v]) => `<button data-t="${k}" class="${k === tr ? 'on' : ''}"><b>${v.name}</b><span>${v.d}</span></button>`).join('')}</div>
+        ${arts.length > 1 ? `<div class="eyebrow">Рисовка</div><p>В ней пойдёт весь вечер. Поменять можно в меню.</p>
+        <div class="pick part">${arts.map(a => `<button data-a="${a}" class="${a === art ? 'on' : ''}"><i style="background-image:url(${thumb(a)})"></i><b>${ART_NAME[a]}</b></button>`).join('')}</div>` : ''}
         <p class="small">Крис каждый вечер разная. Её настроение придётся угадать.</p>
         <button class="btn" id="su-go">Начать вечер</button></div>`;
       ov.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { man = b.dataset.m; Snd.sfx('tap'); draw(); });
       ov.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tr = b.dataset.t; Snd.sfx('tap'); draw(); });
+      ov.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { art = b.dataset.a; Snd.sfx('tap'); draw(); });
       $('#su-go').onclick = () => {
         Snd.init(); Snd.sfx('great');
-        meta.manner = man; meta.trump = tr; saveMeta();
+        meta.manner = man; meta.trump = tr; meta.art = art; saveMeta();
+        if (S.vis.art !== art) { S.vis.art = art; applyVis(); preloadArt(); }
         S.manner = man; S.trump = tr; S.trumpUsed = false; S.lastM = null; S.combo = 0; S.flip = 1; S.since = 0;
         ov.hidden = true; drawBadges(); res();
       };
@@ -2836,7 +2861,6 @@ function setupScreen(tok) {
 }
 async function chapterCard(n, tok) {
   S.ch = n; const c = CHAPTERS[n], card = $('#card');
-  if (n !== 1 && S.vis.art && S.vis.art !== 'orig') { S.vis.art = 'orig'; applyVis(); }
   $('#dialog').hidden = true; setChip();
   card.className = ''; card.hidden = false;
   card.innerHTML = `<div class="in"><div class="no">Глава ${n} из ${CHAPTERS.length - 1}</div><h2>${c.title}</h2><div class="ln"></div><div class="tp">${c.time} · ${c.place}</div></div>`;
@@ -2847,7 +2871,6 @@ async function chapterCard(n, tok) {
   setHud(true); drawBadges();
   card.classList.add('out'); await sleep(480); card.hidden = true;
   if (n === 1 && !meta.coach) { meta.coach = 1; meta.tut = 1; saveMeta(); await sleep(250); await coach(COACH_INTRO); }
-  else if (n === 1) setTimeout(() => toast(`${ic('fun')}<div><small>Тест стилей</small>Только в кафе: кнопка «Стиль» сверху переключает картинки</div>`, 'egg'), 300);
 }
 
 /* ---------- обучение: затемнение и подсветка (идея Кристины) ---------- */
@@ -2870,7 +2893,6 @@ const COACH_INTRO = [
   { sel: '#m-tr', t: 'Доверие — веришь ли ты ему. Честность, внимание и то, что ты помнишь её слова. Без доверия поцелуй кончится такси.' },
   { sel: '#m-fu', t: 'Веселье — смешно ли с тобой. Три удачные шутки подряд стоят хорошего комплимента.' },
   { sel: '#badges .bdg.m', t: 'Твоя манера и бонус «Цельный образ». Держишь манеру — растёт искра. Сменить можно, но не прыгай туда-сюда.' },
-  { sel: '#artsw', t: 'Только в кафе: переключи картинки — оригинал, аниме или пиксели. Потыкай, это тест стилей.' },
   { sel: '#b-book', t: 'Блокнот. Ключики — то, что ты узнал о Крис. Они остаются между забегами и открывают золотые ответы.' },
   { sel: '#b-rew', t: 'Перемотка к любой развилке. Первая за вечер — бесплатно, дальше — Крис-коин.' },
   { t: 'Крис каждый вечер разная. Пойми, какая она сегодня, — и выбирай ответы под её настроение. Поехали.' },
@@ -3464,6 +3486,7 @@ function menu() {
       <button class="btn" id="mn-go">Продолжить</button>
       <button class="btn alt" id="mn-snd">${ic(meta.mute ? 'mute' : 'snd')} Звук: ${meta.mute ? 'выключен' : 'включён'}</button>
       <button class="btn alt" id="mn-gal">Концовки, ключики, пасхалки</button>
+      ${['anime', 'pixel'].some(ALT_OK) ? `<button class="btn alt" id="mn-art">Рисовка: ${ART_NAME[artNow()]}</button>` : ''}
       <button class="btn alt" id="mn-shop">${ic('gem')} Крис-коины: ${meta.gems}</button>
       <button class="btn alt" id="mn-coach">Показать подсказки заново</button>
       <button class="btn alt" id="mn-home">Выйти на заставку</button>
@@ -3472,6 +3495,10 @@ function menu() {
     const close = () => { ov.hidden = true; };
     ov.querySelector('.x').onclick = close; $('#mn-go').onclick = close;
     $('#mn-snd').onclick = () => { Snd.mute(!meta.mute); render(); };
+    if ($('#mn-art')) $('#mn-art').onclick = () => {
+      const o = ['orig', 'anime', 'pixel'].filter(ALT_OK), a = o[(o.indexOf(artNow()) + 1) % o.length];
+      meta.art = a; saveMeta(); if (S) { S.vis.art = a; applyVis(); } preloadArt(); render();
+    };
     $('#mn-gal').onclick = () => gallery('ends', () => { ov.className = ''; ov.hidden = false; render(); });
     $('#mn-shop').onclick = () => shop(() => { ov.className = ''; ov.hidden = false; render(); });
     $('#mn-home').onclick = () => { ov.hidden = true; title(); };
@@ -3539,16 +3566,22 @@ function wheel(onClose) {
    Раньше грузилось всё разом (больше сотни файлов), и на медленном телефоне нужные кадры (фокусник) не успевали. */
 const LOAD_ORDER = ['cg_title', 'bg_cafe', 'k_day', 'bg_street', 'bg_graffiti', 'm_', 'cg_hands', 'bg_plaza', 'mag', 'bg_roof', 'k_eve', 'cg_kiss_roof', 'bg_beach', 'cs_', 'k_wet', 'cg_kiss', 'bg_door', 'bg_home', 'k_home', 'cg_'];
 const loadRank = f => { const i = LOAD_ORDER.findIndex(p => f.startsWith(p)); return i < 0 ? 99 : i; };
-function preload() {
-  const first = new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'assets/cg_title.webp'; });
-  const q = IMAGES.filter(f => f !== 'cg_title').sort((a, b) => loadRank(a) - loadRank(b));
-  const next = () => { const f = q.shift(); if (!f) return; const i = new Image(); i.onload = i.onerror = next; i.src = 'assets/' + f + '.webp'; };
+let loadTok = 0;
+function preloadArt() {   // очередь загрузки в текущей рисовке; при смене рисовки старая очередь бросается
+  const tk = ++loadTok, seen = new Set();
+  const q = IMAGES.filter(f => f !== 'cg_title' && (!curArt() || !/_\d$/.test(f) || ALT[curArt()].has(f))).sort((a, b) => loadRank(a) - loadRank(b)).map(A).filter(u => !seen.has(u) && seen.add(u));
+  const next = () => { if (tk !== loadTok) return; const u = q.shift(); if (!u) return; const i = new Image(); i.onload = i.onerror = next; i.src = u; };
   for (let k = 0; k < 4; k++) next();
+}
+function preload() {
+  if (!ALT_OK(meta.art)) meta.art = 'orig';
+  const first = new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = A('cg_title'); });
+  preloadArt();
   { const i = new Image(); i.src = 'assets/ig_avatar.jpg'; }   // настоящая аватарка Кристины из Инстаграма
-  for (const a in ALT) ALT_LIST.forEach(f => { const i = new Image(); i.src = `assets/${a}/${f}.webp`; });
+  for (const a of ['anime', 'pixel']) if (ALT[a].has('k_day_smile')) { const i = new Image(); i.src = `assets/${a}/k_day_smile.webp`; }   // для выбора рисовки
   return first;
 }
-window.__kd = { get S() { return S; }, get meta() { return meta; }, start, title, endGame, tap: onTap,
+window.__kd = { get S() { return S; }, get meta() { return meta; }, start, title, endGame, tap: onTap, A, ART_FILES,
   jump(label, patch) {
     runTok++; tapWaiter = null; if (typing) typing.finish();
     ['#choices', '#mini', '#overlay', '#card', '#title'].forEach(s => { $(s).hidden = true; });
