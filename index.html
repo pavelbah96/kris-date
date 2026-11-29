@@ -196,7 +196,16 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #phone .dm{flex:1;display:flex;flex-direction:column;background:#0f0b12;min-height:0}
 #phone .dmh{display:flex;align-items:center;gap:10px;padding:12px var(--gr) 10px var(--gl);border-bottom:1px solid rgba(255,255,255,.1);font-weight:800}
 #phone .dmh small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
-#phone .msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px var(--gr) 46% var(--gl);transition:padding .3s}
+#phone .msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding:12px var(--gr) 118px var(--gl);transition:padding .3s;scrollbar-width:none}
+#phone .msgs::-webkit-scrollbar{display:none}
+#phone .msgs>:first-child{margin-top:auto}
+/* поле ответа: пока оно пульсирует, игрок спокойно читает её сообщения; касание — и выезжают варианты */
+#phone .dmbar{position:absolute;left:var(--gl);right:var(--gr);bottom:calc(16px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:11px 16px;font-weight:700;font-size:14px;color:rgba(255,255,255,.55);background:#0f0b12;transition:border-color .3s,color .3s}
+#phone.gate .dmbar{border-color:#ff8fa6;color:#fff;box-shadow:0 0 0 4px rgba(255,92,124,.18);animation:blink 1.6s infinite}
+#phone .tapr{position:absolute;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:900;font-size:clamp(13px,3.8cqw,15px);color:#ffd884;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+#phone.gate .tapr{opacity:1;animation:bob 1.4s infinite}
+#phone .story .tapr{bottom:calc(23% + 58px + env(safe-area-inset-bottom,0px))}
+#phone.replying .stx{top:14%;transition:top .4s}
 .msg{max-width:78%;padding:9px 13px;border-radius:19px;font-weight:600;font-size:clamp(14px,4.1cqw,16.5px);line-height:1.3;animation:optin .3s cubic-bezier(.2,1.3,.4,1) backwards}
 .msg.k{align-self:flex-start;background:#2a2230;border-bottom-left-radius:6px}
 .msg.me{align-self:flex-end;background:linear-gradient(135deg,#7a5cff,#ff5c7c);border-bottom-right-radius:6px}
@@ -394,6 +403,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .coach .crow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .coach .crow small{font-weight:800;color:#8a6a7a;font-size:12px}
 .coach .crow .btn{width:auto;padding:10px 18px}
+.coach .crow .skip{margin-left:auto;font:inherit;font-weight:800;font-size:13px;color:#8a6a7a;padding:8px 4px}
+.coach .crow small+.btn{margin-left:auto}
 /* тайная фотка */
 .spy{position:absolute;inset:0}
 .spy .tmr{position:absolute;left:var(--gl);right:var(--gr);top:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;z-index:5}
@@ -1937,7 +1948,7 @@ const saveMeta = () => store.set('meta', meta);
 const OUTFIT = {
   day: ['smile', 'laugh', 'flirt', 'shy', 'surprised', 'annoyed', 'sad', 'listen', 'wink', 'facepalm', 'offended', 'excited', 'think', 'whisper', 'coffee', 'hand'],
   eve: ['smile', 'laugh', 'flirt', 'shy', 'surprised', 'annoyed', 'sad', 'toast', 'dreamy', 'offended', 'close', 'hand'],
-  wet: ['laugh', 'shy', 'cold', 'jacket'],
+  wet: ['laugh', 'shy', 'cold', 'jacket', 'wow'],
   home: ['smile', 'flirt', 'shy', 'laugh', 'annoyed'],
 };
 /* если нужной эмоции в этом наряде нет — берём ближайшую по цепочке */
@@ -1946,8 +1957,14 @@ const FB = { wink: 'flirt', whisper: 'flirt', excited: 'laugh', facepalm: 'laugh
 const IMAGES = ['cg_title', 'bg_cafe', 'bg_street', 'bg_graffiti', 'bg_plaza', 'bg_roof', 'bg_beach', 'bg_door', 'bg_home',
   'cg_kiss', 'cg_morning', 'cg_window', 'cg_couch1', 'cg_couch2', 'cg_couch3', 'cg_hands',
   'm_smile', 'm_laugh', 'm_whisper', 'mag', 'mag_fan6', 'mag_back', 'mag_pocket', 'mag_fan5', 'cg_kiss2', 'k_day_pose1', 'k_day_pose2', 'k_day_pose3',
-  ...Object.entries(OUTFIT).flatMap(([o, l]) => l.map(e => `k_${o}_${e}`))];
+  ...Object.entries(OUTFIT).flatMap(([o, l]) => l.map(e => `k_${o}_${e}`)),
+  /* вторые и третьи версии эмоций (по фото Кристины 29.11): игра показывает их по очереди, когда эмоция повторяется */
+  'k_wet_cold_2', 'k_wet_cold_3', 'k_wet_shy_2', 'k_wet_shy_3', 'k_wet_jacket_2', 'k_wet_jacket_3', 'k_day_coffee_2', 'k_eve_dreamy_2', 'k_home_flirt_2'];
 const HAVE = new Set(IMAGES);
+const VARS = {};   // k_wet_cold → ['k_wet_cold', 'k_wet_cold_2', 'k_wet_cold_3']
+for (const n of IMAGES) { const m = n.match(/^(.*)_(\d)$/); if (m && HAVE.has(m[1])) (VARS[m[1]] = VARS[m[1]] || [m[1]]).push(n); }
+const VROT = {};
+const variant = f => { const l = VARS[f]; if (!l) return f; VROT[f] = ((VROT[f] ?? -1) + 1) % l.length; return l[VROT[f]]; };
 const A = n => 'assets/' + n + '.webp';
 /* Тест стилей: только сцена в кафе (глава 1) есть ещё в аниме и пикселях. Остальное — всегда оригинал. */
 const ALT_LIST = ['bg_cafe', 'k_day_smile', 'k_day_laugh', 'k_day_flirt', 'k_day_shy', 'k_day_annoyed'];
@@ -2205,11 +2222,13 @@ function spriteFile(id, e) {
 }
 function showSprite(id, e, at, instant) {
   const cur = S.vis.sprites[id] || {}; e = e || cur.e || 'smile'; at = at || cur.at || 'c';
-  S.vis.sprites[id] = { e, at };
+  /* та же эмоция подряд — та же картинка; новая эмоция — следующая её версия (если версий несколько) */
+  const base = spriteFile(id, e), file = (id === 'kris' && cur.e === e && cur.f && (cur.f === base || (VARS[base] || []).includes(cur.f))) ? cur.f : id === 'kris' && !curArt() ? variant(base) : base;
+  S.vis.sprites[id] = { e, at, f: file };
   let s = $(`.sp[data-id="${id}"]`);
   if (!s) { s = el('div', 'sp breath'); s.dataset.id = id; $('#sprites').append(s); }
   s.dataset.at = at;
-  const file = spriteFile(id, e), old = s.querySelector('img:not(.old)');
+  const old = s.querySelector('img:not(.old)');
   if (!old || old.dataset.f !== pic(file)) {
     const src = pic(file);
     const im = el('img'); im.src = src; im.dataset.f = src; im.alt = ''; im.draggable = false;
@@ -2229,7 +2248,7 @@ function applyVis() {
   $('#bgA').classList.remove('on'); $('#bgB').classList.remove('on');
   const sp = v.sprites; v.sprites = {};
   setBg(v.bg); setCg(v.cg);
-  for (const id in sp) showSprite(id, sp[id].e, sp[id].at, true);
+  for (const id in sp) { v.sprites[id] = sp[id]; showSprite(id, sp[id].e, sp[id].at, true); }   // сохраняем ту же версию эмоции
   Snd.music(v.music); setHud(v.hud); setChip(); drawMeters(); drawBadges();
   Phone.render();
 }
@@ -2284,22 +2303,22 @@ const Phone = {
       <div class="ntf"><div class="ig"></div><div><b>kris_is__peace</b><span>добавила историю · только что</span></div></div><div class="hint">коснись, чтобы открыть</div></div>`;
     else if (ui === 'story') p.innerHTML = `<div class="story" style="background-image:url(${A('cg_title')})"><div class="prog"><i></i></div>
       <div class="who"><div class="ava" style="background-image:url(${A('cg_title')})"></div>kris_is__peace ${ic('ok')}<span style="opacity:.7;font-weight:600">2 мин</span></div>
-      <div class="stx">Барса, я дома 🧡<br>Кто знает, где тут лучший закат?</div><div class="rep">Ответить kris_is__peace…</div></div>`;
+      <div class="stx">Барса, я дома 🧡<br>Кто знает, где тут лучший закат?</div><div class="tapr">Коснись, чтобы ответить</div><div class="rep">Ответить kris_is__peace…</div></div>`;
     else {
-      p.innerHTML = `<div class="dm"><div class="dmh"><div class="ava" style="background-image:url(${A('cg_title')})"></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div></div>`;
+      p.innerHTML = `<div class="dm"><div class="dmh"><div class="ava" style="background-image:url(${A('cg_title')})"></div><div>kris_is__peace ${ic('ok')}<small>В сети</small></div></div><div class="msgs"></div><div class="tapr">Коснись, чтобы ответить</div><div class="dmbar">Сообщение…</div></div>`;
       p.querySelector('.dmh svg').style.cssText = 'width:14px;height:14px;vertical-align:-2px';
       for (const m of S.vis.dm) this.bubble(m[0], m[1], true);
       if (ui === 'seen') this.seen();
     }
   },
-  bubble(w, t, instant) { const b = el('div', 'msg ' + (w === 'me' ? 'me' : 'k')); b.textContent = t; if (instant) b.style.animation = 'none'; $('#phone .msgs').append(b); return b; },
+  bubble(w, t, instant) { const b = el('div', 'msg ' + (w === 'me' ? 'me' : 'k')); b.textContent = t; if (instant) b.style.animation = 'none'; const m = $('#phone .msgs'); m.append(b); m.scrollTop = m.scrollHeight; return b; },
   seen() { $('#phone .msgs').append(el('div', 'seen', 'Просмотрено')); },
   async dm(w, t, tok) {
     t = tx(t);
-    if (w !== 'me') { const ty = el('div', 'msg k typing', '<i></i><i></i><i></i>'); $('#phone .msgs').append(ty); await sleep(650 + Math.min(900, t.length * 22)); ty.remove(); if (tok !== runTok) return; Snd.sfx('msg'); }
+    if (w !== 'me') { const m = $('#phone .msgs'), ty = el('div', 'msg k typing', '<i></i><i></i><i></i>'); m.append(ty); m.scrollTop = m.scrollHeight; await sleep(700 + Math.min(1100, t.length * 26)); ty.remove(); if (tok !== runTok) return; Snd.sfx('msg'); }
     else Snd.sfx('whoosh');
     S.vis.dm.push([w, t]); this.bubble(w, t);
-    await sleep(w === 'me' ? 520 : 620);
+    await sleep(w === 'me' ? 520 : 900);
   },
 };
 
@@ -2317,8 +2336,10 @@ function choose(c, tok, title) {
     box.append(el('div', 'ttl', esc(title || c.title)));
     let done = false, tmr = 0, view = c.styled ? (c.styled[S.manner] ? S.manner : Object.keys(c.styled)[0]) : null, hintO = null;
     const tabs = c.styled ? el('div', 'mtabs') : null, note = el('div', 'flipnote'), list = el('div', 'olist');
+    const lift = () => { if (!c.dm) return; const ph = $('#phone'), m = $('#phone .msgs'); if (ph) ph.classList.add('replying'); if (m) { m.style.paddingBottom = box.offsetHeight + 10 + 'px'; m.scrollTop = m.scrollHeight; } };
     const pick = (o, btn, timeout) => {
       if (done || tok !== runTok) return; done = true; clearTimeout(tmr);
+      if (c.dm) { const ph = $('#phone'), m = $('#phone .msgs'); if (ph) ph.classList.remove('replying'); if (m) m.style.paddingBottom = ''; }
       Snd.sfx('tap'); buzz(8);
       if (btn) btn.classList.add('picked');
       box.querySelectorAll('.opt').forEach(b => { if (b !== btn) b.classList.add('gone'); });
@@ -2345,6 +2366,7 @@ function choose(c, tok, title) {
       }
       visible(c.opts).forEach(addOpt);
       visible(c.extra).forEach(addOpt);
+      requestAnimationFrame(lift);
     };
     if (c.timer) { const t = el('div', 'tm', '<i></i>'); t.firstChild.style.animationDuration = c.timer + 's'; box.append(t); }
     if (tabs) {
@@ -2370,19 +2392,30 @@ function choose(c, tok, title) {
       box.querySelector('.ttl').append(hb);
     }
     draw();
-    if (tabs && !meta.coachTabs) setTimeout(() => {
-      if (done || box.hidden || tok !== runTok || meta.coachTabs) return;
-      meta.coachTabs = 1; saveMeta();
-      coach([{ sel: '#choices .mtabs', t: 'Вкладки — это манеры. Посмотри, как ответил бы Скромный или Дерзкий. Ответишь из другой вкладки — сменишь манеру. В новой сцене это бесплатно, внутри сцены — не чаще раза в четыре ответа.' }]);
-    }, 450);
+    /* первое знакомство с игрой — на первом же ответе (правка Павла: «начало должно быть ебать понятным») */
+    if (tabs && !meta.coach2) setTimeout(() => {
+      if (done || box.hidden || tok !== runTok || meta.coach2) return;
+      meta.coach2 = 1; meta.coachTabs = 1; saveMeta();
+      coach(COACH_START());
+    }, 500);
     if (c.timer) tmr = setTimeout(() => {
       const all = allOpts(c), o = all.find(x => x.silent) || visible(c.opts).concat(visible(c.extra)).pop() || all[all.length - 1];
       toast('Ты промолчал — это тоже ответ'); pick(o, null, true);
     }, c.timer * 1000);
   });
 }
+/* Перед ответом в директе: её сообщения видны целиком, поле ответа пульсирует, варианты — только по касанию */
+async function replyGate(tok) {
+  const p = $('#phone'); if (!p || p.hidden) return;
+  const m = $('#phone .msgs'); if (m) m.scrollTop = m.scrollHeight;
+  await sleep(350); if (tok !== runTok) return;
+  $('#dialog').hidden = true; p.classList.add('gate'); tapLock = performance.now() + 250;
+  await waitTap();
+  p.classList.remove('gate');
+}
 async function doChoice(c, tok) {
   snapshot(c);
+  if (c.dm) { await replyGate(tok); if (tok !== runTok) return 'dead'; }
   const { o, timeout } = await choose(c, tok); if (tok !== runTok) return 'dead';
   const key = optKey(o);
   (meta.seen[c.id] = meta.seen[c.id] || {})[key] = 1; saveMeta();
@@ -2582,6 +2615,20 @@ async function chapterCard(n, tok) {
 }
 
 /* ---------- обучение: затемнение и подсветка (идея Кристины) ---------- */
+const COACH_TAB = { bold: 'подкалываешь и ведёшь. Большие качели: либо искра, либо мимо.', shy: 'честный и чуть неловкий. Медленно, зато она тебе верит.',
+  smart: 'остроумие и галантность. Она любит умных — если без занудства.', bro: 'прямо, с шутками ниже пояса, сердце на месте.',
+  toxic: 'хамишь и обесцениваешь. Посмотришь, как она отшивает. Второй раз — и вечер кончен.' };
+const COACH_START = () => {
+  const tab = m => () => { const b = document.querySelector(`#choices .mtabs [data-m="${m}"]`); if (b && !b.classList.contains('on')) b.click(); };
+  const ms = Object.keys(MANNERS).filter(m => document.querySelector(`#choices .mtabs [data-m="${m}"]`));
+  return [
+    { t: 'Крис ответила на твоё сообщение. Дальше — один вечер с ней в Барселоне. Каждый твой ответ меняет, как она к тебе относится. От ответов зависит, чем кончится вечер: концовок двадцать.' },
+    { sel: '#choices .mtabs', t: 'Сверху — манеры, то есть стиль общения. В каждой вкладке свои ответы. Сейчас пролистаю их по очереди.' },
+    ...ms.map(m => ({ sel: '#choices', do: tab(m), t: `${MANNERS[m].name}: ${COACH_TAB[m]}` })),
+    { sel: '#choices .mtabs', do: tab(S.manner), t: 'Подстраиваться под ситуацию можно: на улице дерзкий, в ресторане умный. В новой сцене манера меняется бесплатно. Но если прыгать туда-сюда в одной сцене, она решит, что ты лицемеришь: минус доверие.' },
+    { sel: '#choices .olist', t: 'Теперь выбирай ответ. Не торопись: сначала читай, что она пишет, — переписку можно листать.' },
+  ];
+};
 const COACH_INTRO = [
   { sel: '#m-sp', t: 'Искра — насколько ты ей нравишься как мужчина. Растёт от смелости, флирта и комплиментов к месту.' },
   { sel: '#m-tr', t: 'Доверие — веришь ли ты ему. Честность, внимание и то, что ты помнишь её слова. Без доверия поцелуй кончится такси.' },
@@ -2598,7 +2645,8 @@ function coach(steps) {
     const box = el('div', 'coach'), spot = el('div', 'spot'), tip = el('div', 'ctip');
     box.append(spot, tip); stage.append(box);
     const show = () => {
-      const st = steps[i], t = st.sel && document.querySelector(st.sel), sr = stage.getBoundingClientRect();
+      const st = steps[i]; if (st.do) st.do();
+      const t = st.sel && document.querySelector(st.sel), sr = stage.getBoundingClientRect();
       if (st.sel && (!t || !t.getClientRects().length)) { i++; if (i >= steps.length) return fin(); return show(); }
       if (t) {
         const r = t.getBoundingClientRect(), pad = 6;
@@ -2607,8 +2655,9 @@ function coach(steps) {
         const below = r.bottom - sr.top < sr.height * .55;
         tip.style.top = below ? (r.bottom - sr.top + 16) + 'px' : 'auto'; tip.style.bottom = below ? 'auto' : (sr.bottom - r.top + 16) + 'px';
       } else { spot.hidden = true; tip.style.top = '38%'; tip.style.bottom = 'auto'; }
-      tip.innerHTML = `<p>${esc(st.t)}</p><div class="crow"><small>${i + 1} из ${steps.length}</small><button class="btn">${i + 1 < steps.length ? 'Дальше' : 'Понятно'}</button></div>`;
+      tip.innerHTML = `<p>${esc(st.t)}</p><div class="crow"><small>${i + 1} из ${steps.length}</small>${steps.length > 2 && i + 1 < steps.length ? '<button class="skip">Пропустить</button>' : ''}<button class="btn">${i + 1 < steps.length ? 'Дальше' : 'Понятно'}</button></div>`;
       tip.querySelector('.btn').onclick = e => { e.stopPropagation(); Snd.sfx('tap'); i++; if (i >= steps.length) fin(); else show(); };
+      const sk = tip.querySelector('.skip'); if (sk) sk.onclick = e => { e.stopPropagation(); Snd.sfx('tap'); const last = steps[steps.length - 1]; if (last.do) last.do(); fin(); };
     };
     const fin = () => { box.classList.add('out'); setTimeout(() => box.remove(), 300); res(); };
     box.addEventListener('click', e => e.stopPropagation());
@@ -3117,7 +3166,7 @@ function menu() {
     $('#mn-gal').onclick = () => gallery('ends', () => { ov.className = ''; ov.hidden = false; render(); });
     $('#mn-shop').onclick = () => shop(() => { ov.className = ''; ov.hidden = false; render(); });
     $('#mn-home').onclick = () => { ov.hidden = true; title(); };
-    $('#mn-coach').onclick = () => { meta.coach = 0; meta.coachTabs = 0; saveMeta(); ov.hidden = true; if (S && S.ch >= 1 && S.vis.hud) { meta.coach = 1; saveMeta(); coach(COACH_INTRO); } else toast(`${ic('heart')}<div><small>Подсказки</small>Покажутся снова в начале свидания</div>`); };
+    $('#mn-coach').onclick = () => { meta.coach = 0; meta.coachTabs = 0; meta.coach2 = 0; saveMeta(); ov.hidden = true; if (S && S.ch >= 1 && S.vis.hud) { meta.coach = 1; saveMeta(); coach(COACH_INTRO); } else toast(`${ic('heart')}<div><small>Подсказки</small>Покажутся снова в начале свидания</div>`); };
     let armed = false;
     $('#mn-reset').onclick = e => {
       if (!armed) { armed = true; e.currentTarget.textContent = 'Точно стереть? Нажми ещё раз'; return; }
