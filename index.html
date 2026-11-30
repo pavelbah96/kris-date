@@ -37,8 +37,11 @@
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
 }
 html{box-sizing:border-box}
-html,body{height:100%}
-body{background:var(--ink);color:var(--cream);font-family:var(--f-ui);overflow:hidden;
+/* Айфон (жалоба тестеров 30.11: «внизу отступ, экран ездит вверх-вниз»). Шапка сайта web/head.html даёт :root отступы под вырез и полоску,
+   а игра сама отступает от полоски, отсюда пустая полоса снизу. Поэтому: страница прибита к экрану, сверху отступ под вырез, снизу без отступа. */
+:root{padding:0!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;margin:0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:var(--ink);color:var(--cream);font-family:var(--f-ui);
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -149,7 +152,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* экраны поверх: заставка, итоги, концовка, галерея, магазин */
 #overlay{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;background:rgba(13,9,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .35s;overflow:hidden}
 #overlay.solid{background:#120c14;backdrop-filter:none;-webkit-backdrop-filter:none}
-.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px var(--gr) calc(18px + env(safe-area-inset-bottom,0px)) var(--gl);display:flex;flex-direction:column;gap:14px;min-height:0}
+.scr{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px var(--gr) calc(18px + env(safe-area-inset-bottom,0px)) var(--gl);display:flex;flex-direction:column;gap:14px;min-height:0}
 .scr h3{margin:0;font-family:var(--f-logo);font-weight:400;font-size:clamp(26px,8cqw,36px);line-height:1.15;text-wrap:balance}
 .scr .eyebrow{font-weight:900;letter-spacing:.2em;font-size:11.5px;text-transform:uppercase;color:var(--gold)}
 .scr p{margin:0;font-size:clamp(14px,4cqw,16.5px);line-height:1.45;font-weight:600;color:#f3e3d3}
@@ -368,7 +371,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .gch{display:flex;align-items:center;gap:10px;padding:14px var(--gr) 10px var(--gl);border-bottom:1px solid rgba(255,255,255,.1);font-weight:800}
 .gch small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
 .gav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3a7bd5,#00d2ff);display:grid;place-items:center;font-weight:900;flex:none}
-.gmsgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:12px var(--gr) 12px var(--gl);min-height:0}
+.gmsgs{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:12px var(--gr) 12px var(--gl);min-height:0}
 .gmsgs::before{content:"";flex:1}
 .msg b{display:block;font-size:12px;font-weight:900;margin-bottom:2px}
 .gin{display:flex;flex-direction:column;gap:8px;padding:10px var(--gr) calc(16px + env(safe-area-inset-bottom,0px)) var(--gl);border-top:1px solid rgba(255,255,255,.08)}
@@ -510,6 +513,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .gift i{font-style:normal;font-size:26px;flex:none;width:34px;text-align:center}
 .gift span{flex:1;font-weight:800;font-size:14.5px;line-height:1.2} .gift span small{display:block;font-weight:700;font-size:11.5px;color:var(--mut)}
 .gift b{flex:none;font-weight:900;color:var(--gold)}
+.gift span small em{font-style:normal;color:#ffb3c4;font-weight:900}
+.gspark{align-self:center;font-weight:900;font-size:clamp(18px,5.6cqw,24px);color:#ffd884;background:rgba(255,92,124,.18);border:1px solid rgba(255,143,166,.45);border-radius:99px;padding:6px 18px;margin:2px 0 4px;animation:gsp .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gsp{from{scale:.4;opacity:0}}
 .gift.lux{background:linear-gradient(135deg,rgba(255,216,132,.22),rgba(255,92,124,.16));border:1px solid rgba(255,216,132,.4)}
 .scr.gsc{align-items:center;text-align:center}
 .gstage{position:relative;width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2540,#120c14);flex:none}
@@ -593,7 +599,7 @@ a.btn{text-decoration:none;box-sizing:border-box}
 <script>
 const ART_FILES = { anime: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], pixel: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], orig: ["cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under"] };
 const CATALOG = {
-  "_": "Единый список цен и товаров: его читает и игра (build.sh вшивает в index.html как CATALOG), и сервер оплаты. Решения Павла 29.11.2026, см. design/МОНЕТИЗАЦИЯ-ИТОГ.md. Названия и описания тарифов — его тексты для сайта продажи (29.11), их же показывает игра; short — короткое имя для тесных мест в игре. Цены в евроцентах, НДС включён.",
+  "_": "Единый список цен и товаров: его читает и игра (build.sh вшивает в index.html как CATALOG), и сервер оплаты. Решения Павла 29.11.2026, см. design/МОНЕТИЗАЦИЯ-ИТОГ.md. Названия и описания тарифов — его тексты для сайта продажи (29.11), их же показывает игра; short — короткое имя для тесных мест в игре. Цены в евроцентах, НДС включён. sp у подарков — сколько искры подарок даёт, если подарить во время свидания (решение Павла 30.11: подарок даёт искру, обычный до +15, самый дорогой +20; лестница по цене — моя, чтобы дорогой подарок не был хуже кофе).",
   "currency": "EUR",
   "site": "https://krisispeacedate.com/",
   "tiers": {
@@ -615,21 +621,21 @@ const CATALOG = {
   ],
   "wheelContent": ["w1", "p1", "w2", "w3", "p2", "w4", "w5", "p3", "w6", "w7", "p4", "w8"],
   "gifts": [
-    { "id": "coffee",    "name": "Кофе",                         "price": 299,   "group": "date",   "em": "☕", "where": ["cafe"] },
-    { "id": "dessert",   "name": "Десерт",                       "price": 499,   "group": "date",   "em": "🍰", "where": ["cafe", "roof"] },
-    { "id": "song",      "name": "Песня уличного гитариста",     "price": 499,   "group": "date",   "em": "🎸", "where": ["street", "graffiti", "plaza"] },
-    { "id": "bear",      "name": "Огромный плюшевый медведь из тира", "price": 799, "group": "date", "em": "🧸", "where": ["street", "plaza"] },
-    { "id": "champagne", "name": "Шампанское",                   "price": 999,   "group": "date",   "em": "🍾", "where": ["roof", "home"] },
-    { "id": "bouquet",   "name": "Букет",                        "price": 1999,  "group": "date",   "em": "💐" },
-    { "id": "limo",      "name": "Лимузин до дома",              "price": 2999,  "group": "luxury", "em": "🚘" },
-    { "id": "star",      "name": "Звезда её имени",              "price": 4999,  "group": "luxury", "em": "🌟" },
-    { "id": "yacht",     "name": "Яхта на вечер",                "price": 9900,  "group": "luxury", "em": "🛥️" },
-    { "id": "heli",      "name": "Вертолёт над городом",         "price": 19900, "group": "luxury", "em": "🚁" }
+    { "id": "coffee",    "name": "Кофе",                         "price": 299, "sp": 5,   "group": "date",   "em": "☕", "where": ["cafe"] },
+    { "id": "dessert",   "name": "Десерт",                       "price": 499, "sp": 8,   "group": "date",   "em": "🍰", "where": ["cafe", "roof"] },
+    { "id": "song",      "name": "Песня уличного гитариста",     "price": 499, "sp": 8,   "group": "date",   "em": "🎸", "where": ["street", "graffiti", "plaza"] },
+    { "id": "bear",      "name": "Огромный плюшевый медведь из тира", "price": 799, "sp": 10, "group": "date", "em": "🧸", "where": ["street", "plaza"] },
+    { "id": "champagne", "name": "Шампанское",                   "price": 999, "sp": 12,   "group": "date",   "em": "🍾", "where": ["roof", "home"] },
+    { "id": "bouquet",   "name": "Букет",                        "price": 1999, "sp": 15,  "group": "date",   "em": "💐" },
+    { "id": "limo",      "name": "Лимузин до дома",              "price": 2999, "sp": 20,  "group": "luxury", "em": "🚘" },
+    { "id": "star",      "name": "Звезда её имени",              "price": 4999, "sp": 20,  "group": "luxury", "em": "🌟" },
+    { "id": "yacht",     "name": "Яхта на вечер",                "price": 9900, "sp": 20,  "group": "luxury", "em": "🛥️" },
+    { "id": "heli",      "name": "Вертолёт над городом",         "price": 19900, "sp": 20, "group": "luxury", "em": "🚁" }
   ],
   "named": [
-    { "id": "bench",    "name": "Именная скамейка в парке",              "price": 2999, "stock": 10, "em": "🪑" },
-    { "id": "cocktail", "name": "Коктейль с твоим именем в меню кафе",  "price": 4999, "stock": 5,  "em": "🍸" },
-    { "id": "cameo",    "name": "Камео во втором эпизоде",               "price": 9900, "stock": 3,  "em": "🎬" }
+    { "id": "bench",    "name": "Именная скамейка в парке",              "price": 2999, "sp": 20, "stock": 10, "em": "🪑" },
+    { "id": "cocktail", "name": "Коктейль с твоим именем в меню кафе",  "price": 4999, "sp": 20, "stock": 5,  "em": "🍸" },
+    { "id": "cameo",    "name": "Камео во втором эпизоде",               "price": 9900, "sp": 20, "stock": 3,  "em": "🎬" }
   ],
   "giftcode": { "name": "Подарить игру другу", "price": 599 },
   "legal": {
@@ -663,6 +669,7 @@ const T = {
   nightSp: 91, nightTr: 82,   // позовёт подняться
   taxiTr: 55, secondTr: 72, secondSp: 90,
   trioFu: 55, trioSp: 55,     // когда шутки «втроём» ей заходят
+  starFu: 75,             // концовка «Звезда сторис»: столько веселья у двери без поцелуя (подобрано tools/sim2.js 30.11)
 };
 const STREAK = { every: 3, fx: { fu: 3, sp: 1 } };
 /* «Тяжёлый верх»: выше soft очков прирост умножается на k (минусы — без изменений). Без этого к концу вечера всё упиралось в 100. */
@@ -819,7 +826,10 @@ const ENDINGS = {
   night:      { n: 19, title: 'До утра', art: 'cg_morning',
                 text: 'Вино так и не допили. Утром она стояла у балкона в твоей рубашке: «Только не думай, что я так с каждым из четырёхсот тысяч».',
                 verdict: '«Не буди его. Пусть думает, что это сон».', hint: 'Искра, доверие, поцелуй — и читай её сигналы.' },
-  paris:      { n: 20, title: 'Париж', locked: true, hint: 'Скоро.' },
+  /* 20-я концовка (Павел 30.11: «сделаем 20 концовок»). Ветка веселья: много смеха, без поцелуя, доверия на дружбу не хватило. Забирает самых весёлых из «Мемов по утрам». */
+  stories:    { n: 20, title: 'Звезда сторис', art: 'bg_door', sprite: 'k_eve_laugh',
+                text: 'У двери она достала телефон: «Стой. Скажи это ещё раз, на камеру». Ты сказал. Потом ещё дубль, уже вдвоём, потому что вы опять ржали. К утру сторис посмотрели все её четыреста тысяч, а в директе спрашивали одно: «Кто он?»',
+                verdict: '«Марта, мне впервые пишут не про меня, а про него. Мне это не нравится. Ладно, нравится».', hint: 'Рассмеши её так, чтобы она достала телефон. Целоваться не обязательно.' },
 };
 
 /* ───────── ЧАТ «БРАТИКИ» ─────────
@@ -885,6 +895,7 @@ const CHATS = {
       block:    [['Ты', 'Меня заблокировали'], ['Санёк', 'За что?'], ['Ты', 'За характер'], ['Лёха', 'Перезагрузись и будь человеком']],
       ghost:    [['Ты', 'Ей срочно написала подруга'], ['Тоха', 'Классика. Подруга не писала'], ['Лёха', 'Меньше яда, брат']],
       gent:     [['Ты', 'Она позвала. Я ушёл'], ['Санёк', 'ТЫ БОЛЬНОЙ?'], ['Лёха', 'Он гений. Смотрите и учитесь']],
+      stories:  [['Ты', 'Я у неё в сторис'], ['Санёк', 'ВИДЕЛ. Вся качалка видела'], ['Тоха', 'Брат, у тебя больше лайков, чем у меня за жизнь'], ['Лёха', 'Не зазнавайся. Напиши ей завтра первым']],
       second:   [['Ты', 'В субботу Париж'], ['Тоха', 'Полтос пополам? Десерт-то был'], ['Лёха', 'Бери цветы. Нечётное']],
       default:  [['Ты', 'Потом расскажу'], ['Тоха', 'Значит, полтос мой'], ['Лёха', 'Перезагрузись и иди заново']],
     } },
@@ -2078,6 +2089,11 @@ final: [
       ['k', 'smile', 'Иди сюда.'],
       ['n', 'Она обнимает тебя. Крепко. Так обнимают очень надёжных людей.'],
       { ending: 'bestfriend' } ] },
+  { if: S => S.fu >= T.starFu, then: [
+      ['k', 'laugh', 'Стой. Не двигайся. Скажи это ещё раз, на камеру.'],
+      ['n', 'Она снимает тебя. Потом вас обоих. Потом ещё дубль, потому что вы опять ржёте.'],
+      ['k', 'smile', 'Это пойдёт в сторис. Возражения не принимаются.'],
+      { ending: 'stories' } ] },
   ['k', 'laugh', 'Спасибо за вечер. Давно я так не смеялась.'],
   ['k', 'smile', 'Я пришлю тебе мем. Ты поймёшь какой.'],
   { ending: 'friendzone' },
@@ -2275,6 +2291,7 @@ const KRIS_REC = {
   end_marta:      { kind: 'voice', file: null, t: 'Ушёл к Марте. Посреди ужина. Я всё видела. Передавай ей привет.' },
   end_split:      { kind: 'voice', file: null, t: 'Пополам? На первом свидании? Ладно, шучу. Нет, не шучу.' },
   end_friendzone: { kind: 'voice', file: null, t: 'Теперь ты получаешь от меня мемы по утрам. Поздравляю, это пожизненно.' },
+  end_stories:    { kind: 'voice', file: null, t: 'Ты теперь звезда моих сторис. Мне пишут про тебя больше, чем про меня. Верни мне аудиторию.' },
   end_bestfriend: { kind: 'voice', file: null, t: 'Ты мне как брат. Да, я знаю, как это звучит. Прости.' },
   end_friend:     { kind: 'voice', file: null, t: 'Мы с Мартой решили, что ты хороший. Это комплимент. Наверное.' },
   end_kiss_taxi:  { kind: 'voice', file: null, t: 'Поцелуй был. Такси тоже. Я не жалею. А ты?' },
@@ -2788,6 +2805,8 @@ function drawBadges() {
   badges.innerHTML = h;
   $('#b-gift').onclick = e => { e.stopPropagation(); Snd.sfx('tap'); if (!$('#mini').hidden) return; giftShop(); };
 }
+/* айфон: тянуть пальцем можно только то, что само прокручивается; остальная страница стоит на месте (жалоба тестеров 30.11) */
+document.addEventListener('touchmove', e => { const t = e.target; if (e.touches.length > 1 || !(t.closest && t.closest('.scr,.msgs,.gmsgs'))) e.preventDefault(); }, { passive: false });
 let chipN = 0;
 function floatChip(text, color, neg, xr) {
   const sr = stage.getBoundingClientRect(), hudOn = !$('#hud').classList.contains('off');
@@ -2995,6 +3014,23 @@ const Phone = {
    hist — развилки этого вечера (для «Отменить последний ответ»); у сервера хранится последний снимок каждой развилки
    (для прыжка из «Карты вечера», в том числе из прошлых вечеров). */
 let RUN = null;
+/* Искра от подарков (решение Павла 30.11): подарок во время свидания сразу даёт искру из catalog.json (sp), без «тяжёлого верха».
+   Подарок куплен за настоящие деньги, поэтому «Отменить ответ», прыжок и перезагрузка не должны его съесть. Счёт подарков вечера (GL)
+   живёт отдельно от снимков; в S.gs записано, сколько из него уже вошло в шкалу. При восстановлении снимка доливаем разницу (glSync). */
+let GL = (() => { try { return JSON.parse(localStorage.getItem('kd2_gl')) || { ev: '', sp: 0 }; } catch (e) { return { ev: '', sp: 0 }; } })();
+const glSave = () => { try { localStorage.setItem('kd2_gl', JSON.stringify(GL)); } catch (e) {} };
+function glSync() {
+  const had = S.gs && S.gs.ev === GL.ev ? S.gs.sp : 0, d = GL.sp - had;
+  if (GL.ev && d > 0) S.sp = clamp(S.sp + d, 0, 100);
+  S.gs = { ev: GL.ev, sp: GL.sp };
+}
+function giftSpark(n) {
+  if (!n || !S) return 0;
+  if (!GL.ev) GL.ev = Math.random().toString(36).slice(2);
+  GL.sp += n; glSave();
+  const was = S.sp; S.sp = clamp(S.sp + n, 0, 100); S.gs = { ev: GL.ev, sp: GL.sp };
+  drawMeters(); return S.sp - was;
+}
 function snapshot(c) {
   const snap = clone({ S });
   hist.push({ snap, title: c.title, ch: S.ch, id: c.id, done: false });
@@ -3284,9 +3320,10 @@ function start(fromSnap) {
   ['#choices', '#mini', '#overlay', '#card', '#title', '#dialog'].forEach(s => { $(s).hidden = true; });
   $('#mini').innerHTML = ''; $('#banner') && $('#banner').remove(); $('#vibe').hidden = true;
   document.querySelectorAll('.flowers,.fixbox').forEach(b => b.remove());
-  if (fromSnap) { S = clone(fromSnap.S); if (S.rs == null) S.rs = (Math.random() * 4294967296) >>> 0; S.vis.art = ALT_OK(meta.art) ? meta.art : 'orig'; }
+  if (fromSnap) { S = clone(fromSnap.S); if (S.rs == null) S.rs = (Math.random() * 4294967296) >>> 0; S.vis.art = ALT_OK(meta.art) ? meta.art : 'orig'; glSync(); }
   else {
     S = newState({ manner: meta.manner, trump: meta.trump, art: meta.art, ev: Eco.a.lastEv && Eco.a.lastEv.id }); hist = [];
+    GL = { ev: Math.random().toString(36).slice(2), sp: 0 }; glSave(); S.gs = { ev: GL.ev, sp: 0 };
     RUN = clone({ S }); BK.saveRun(RUN);   // вечер сохранён с первой секунды: перезагрузка страницы его не съест
   }
   R = {};
@@ -4274,15 +4311,16 @@ function wheel() {
   });
 }
 
-/* ---------- подарки Крис (п. 8): только за настоящие деньги; на шкалы и концовки не влияют ---------- */
-function giftScene(g, mock) {
+/* ---------- подарки Крис (п. 8): только за настоящие деньги. С 30.11 (решение Павла) подарок во время свидания даёт искру: catalog.json → sp ---------- */
+function giftScene(g, mock, sp) {
   return new Promise(res => {
     const ov = $('#overlay'), back = ovPush(); ov.className = 'solid'; ov.hidden = false;
     const lux = g.group === 'luxury', o = (S && S.vis && S.vis.outfit) || 'eve';
     ov.innerHTML = `<div class="scr gsc${lux ? ' lux' : ''}"><div class="gstage"><img alt="" src="${A(kFile(o, lux ? 'surprised' : 'laugh'))}"><div class="gbig">${g.em}</div></div>
       <div class="eyebrow">${mock ? 'Понарошку подарено' : 'Подарено'}</div><h3>${g.name}</h3>
       ${recCard('g_' + g.id)}
-      <p class="small">Подарок уже на полке Крис и в Зале славы. На сюжет он не влияет.</p>
+      ${sp ? `<div class="gspark">${sp.got ? `✨ +${sp.got} искры` : '✨ Искра и так на максимуме'}</div>` : ''}
+      <p class="small">Подарок уже на полке Крис, а твоё имя — в ленте подарков и в Зале славы.${sp || !g.sp ? '' : ' Искру подарок даёт, если дарить во время свидания.'}</p>
       <button class="btn" id="gs-ok">Дальше</button></div>`;
     Snd.sfx(lux ? 'trump' : 'great'); FX.rain(lux ? '#ffd884' : '#ff8fa6', lux ? 90 : 40, [g.em]);
     $('#gs-ok').onclick = () => { Snd.sfx('tap'); back(); res(); };
@@ -4292,17 +4330,17 @@ function giftShop() {
   return new Promise(res => {
     const ov = $('#overlay'), back = ovPush(); ov.className = ''; ov.hidden = false; BK.track('gift_open', {});
     let stock = {};
-    const here = S && S.vis && S.vis.hud && $('#title').hidden ? S.vis.bg : null;
-    const row = (g, sku, extra = '') => `<button class="gift${g.group === 'luxury' ? ' lux' : ''}" data-s="${sku}"><i>${g.em}</i><span>${g.name}${extra}</span><b>${eur(g.price)}</b></button>`;
+    const inPlay = !!(S && S.vis && S.vis.hud && $('#title').hidden), here = inPlay ? S.vis.bg : null;   // идёт свидание / где оно сейчас
+    const row = (g, sku, extra = '') => `<button class="gift${g.group === 'luxury' ? ' lux' : ''}" data-s="${sku}"><i>${g.em}</i><span>${g.name}<small>${g.sp ? `<em>+${g.sp} искры</em>` : ''}${g.sp && extra ? ' · ' : ''}${extra}</small></span><b>${eur(g.price)}</b></button>`;
     function render() {
       rebind = render;
       const G = CATALOG.gifts, date = G.filter(g => g.group === 'date'), now = date.filter(g => here && g.where && g.where.includes(here));
       ov.innerHTML = `<button class="ib x" aria-label="Закрыть">${ic('x')}</button><div class="scr"><div class="eyebrow">Только за настоящие деньги</div><h3>Угостить Крис</h3>
-        <p>Подарок ничего не меняет в сюжете: шкалы и концовки от него не зависят. У каждого своя реакция Крис, он встаёт на её полку и идёт в Зал славы.</p>
+        <p>${inPlay ? 'Подарок сразу добавит искры' : 'Если дарить во время свидания, подарок сразу добавит искры'}: от +5 за кофе до +20 за роскошь. На каждый подарок у Крис своя реакция. Подарок встаёт на её полку, а твоё имя попадает в ленту подарков и Зал славы: их видят Крис и все игроки.</p>
         ${now.length ? `<div class="eyebrow">К месту прямо сейчас</div>${now.map(g => row(g, 'gift:' + g.id)).join('')}` : ''}
         <div class="eyebrow">На свидании</div>${date.filter(g => !now.includes(g)).map(g => row(g, 'gift:' + g.id)).join('')}
         <div class="eyebrow">Ироничная роскошь</div>${G.filter(g => g.group === 'luxury').map(g => row(g, 'gift:' + g.id)).join('')}
-        <div class="eyebrow">Твоё имя в игре · тираж ограничен</div>${CATALOG.named.map(g => { const left = stock[g.id]; return row(g, 'named:' + g.id, `<small>${left == null ? `всего ${g.stock}` : left > 0 ? `осталось ${left} из ${g.stock}` : 'разобрали'}</small>`); }).join('')}
+        <div class="eyebrow">Твоё имя в игре · тираж ограничен</div>${CATALOG.named.map(g => { const left = stock[g.id]; return row(g, 'named:' + g.id, left == null ? `всего ${g.stock}` : left > 0 ? `осталось ${left} из ${g.stock}` : 'разобрали'); }).join('')}
         ${PROTO()}</div>`;
       ov.querySelector('.x').onclick = () => { Snd.sfx('tap'); back(); res(); };
       ov.querySelectorAll('[data-s]').forEach(b => b.onclick = () => give(b.dataset.s));
@@ -4310,12 +4348,13 @@ function giftShop() {
     async function give(sku) {
       const g = GIFT_ALL[sku.split(':')[1]];
       /* в прототипе спрашиваем, чтобы не подарить случайно; с сервером подтверждением служит его окно оплаты */
-      if (BK.mode === 'local' && !(await confirmBox(`${g.em} ${g.name}`, `${eur(g.price)}. Подарок не влияет на сюжет.`, `Подарить за ${eur(g.price)}`))) return;
+      if (BK.mode === 'local' && !(await confirmBox(`${g.em} ${g.name}`, `${eur(g.price)}.${g.sp ? inPlay ? ` Сразу +${g.sp} искры.` : ` Искру (+${g.sp}) даёт только во время свидания.` : ''}`, `Подарить за ${eur(g.price)}`))) return;
       const r = await BK.buy(sku, await nameOpts());
       if (!r.ok) { if (r.reason === 'stock') toast(`${ic('heart')}<div><small>Подарок</small>Этот тираж уже разобрали</div>`); return; }   // закрыл окно оплаты — остаёмся где были
       Eco.set(r.acct); BK.track('gift', { id: g.id, price: g.price });
       if (g.id === 'bear' && here) { S.f.bear = true; const sp = $('.sp[data-id="kris"]'); if (sp) sp.classList.add('bear'); }
-      await giftScene(g, r.mock);
+      const sp = inPlay && g.sp ? { got: giftSpark(g.sp) } : null;   // искра сразу, но только во время свидания (до 100)
+      await giftScene(g, r.mock, sp);
       await hallScreen({ you: true });   // покупатель сразу видит себя в Зале славы
     }
     render();
