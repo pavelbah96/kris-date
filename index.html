@@ -57,6 +57,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #sprites{position:absolute;inset:0;z-index:3;pointer-events:none}
 .sp{position:absolute;left:50%;bottom:-3%;height:84%;transform:translateX(var(--x,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s,opacity .35s;opacity:0;pointer-events:auto}
 .sp.on{opacity:1}
+/* Айфон «вырезает» человека с картинки при долгом нажатии (вырезка объекта, iOS 16+): фигура Крис светилась и вылезала поверх текста (Павел 30.11).
+   Поэтому картинки не ловят пальцы; тыкать в Крис можно по невидимой области .sp::after. */
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+#stage img:not(.shr){pointer-events:none}
+.sp::after{content:'';position:absolute;left:50%;bottom:0;height:100%;width:52cqw;transform:translateX(-50%)}
 .sp img{height:100%;max-width:none;display:block;position:absolute;left:50%;bottom:0;transform:translateX(-50%);transition:opacity .22s;
   filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
 .sp .old{opacity:0}
@@ -1984,8 +1989,7 @@ ch5: [
 ],
 /* поцелуй в море: мини-игра «держи и отпусти» прямо в кат-сцене */
 kiss_sea: [
-  ['n', 'Держи кнопку и отпусти в нужный момент.'],
-  { mini: 'kiss' },
+  { mini: 'kiss' },   // без строки «Держи кнопку…»: Павел ждал кнопку и не понял, что надо коснуться ещё раз (30.11)
   { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [ { call: 'kiss_sea_ok' } ],
     else: [ { csimg: 'refuse' },
       { if: S => S.m.kiss === 'perfect', then: [ ['k', 'shy', 'Не сегодня. Но попытка красивая. Я её запомню.'] ],
@@ -2014,8 +2018,7 @@ ch5_jk: [
   { go: 'ch5_end' },
 ],
 kiss_jacket: [
-  ['n', 'Держи кнопку и отпусти в нужный момент.'],
-  { mini: 'kiss' },
+  { mini: 'kiss' },   // без строки «Держи кнопку…»: Павел ждал кнопку и не понял, что надо коснуться ещё раз (30.11)
   { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [
       { kissfx: true }, ['n', 'Куртка сползает с одного плеча. Никто её не поправляет.'], { cg: null },
       { flag: 'kissed' }, { fx: { sp: 6 } }, ['k', 'wow', 'Второй раз за вечер ты делаешь то, чего не было в плане.'] ],
@@ -2034,7 +2037,7 @@ ch5_sand: [
   ['n', 'Вы сидите на песке. С её волос капает тебе на плечо. Она почему-то перестала шутить.'],
   ['k', 'shy', 'Мне давно не было так… спокойно.'],
   C5_FLIRT,
-  ['n', 'Она поворачивается к тебе. Сейчас. Держи кнопку и отпусти в нужный момент.'],
+  ['n', 'Она поворачивается к тебе. Сейчас.'],
   { mini: 'kiss' },
   { if: S => S.m.kiss === 'perfect' && S.sp >= T.kissSp - (S.f.hand ? T.handKissBonus : 0), then: [
       { kissfx: true }, ['n', 'Море замолчало. Или тебе показалось.'], ['n', 'Поцелуй получился солёный и очень долгий.'], { cg: null },
@@ -2735,12 +2738,25 @@ const FX = (() => {
   function size() { const r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
   window.addEventListener('resize', size); size();
   function heart(x, y, s) { g.beginPath(); g.moveTo(x, y + s * .3); g.bezierCurveTo(x - s, y - s * .5, x - s * .5, y - s * 1.1, x, y - s * .45); g.bezierCurveTo(x + s * .5, y - s * 1.1, x + s, y - s * .5, x, y + s * .3); g.fill(); }
+  /* Губки для поцелуя (правка Павла 30.11: вместо 😘 и 💋 — «миленькие, розовенькие, сладенькие», эмодзи слишком пошлые). Рисуются один раз в запас. */
+  const LIPS = (() => {
+    const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = 240; c.height = 150; q.scale(2.2, 2.2); q.translate(5, 8);
+    const up = new Path2D('M50 20C45 9 35 5 27 10C19 14 10 21 1 30C17 32 34 31 50 33C66 31 83 32 99 30C90 21 81 14 73 10C65 5 55 9 50 20Z');
+    const lo = new Path2D('M1 30C13 47 30 57 50 57C70 57 87 47 99 30C83 34 67 36 50 36C33 36 17 34 1 30Z');
+    let gr = q.createLinearGradient(0, 5, 0, 35); gr.addColorStop(0, '#ffb3cf'); gr.addColorStop(1, '#ff6f9f'); q.fillStyle = gr; q.fill(up);
+    gr = q.createLinearGradient(0, 30, 0, 58); gr.addColorStop(0, '#ff7aa8'); gr.addColorStop(1, '#ff4f88'); q.fillStyle = gr; q.fill(lo);
+    q.strokeStyle = 'rgba(190,40,95,.55)'; q.lineWidth = 1.6; q.beginPath(); q.moveTo(4, 31); q.bezierCurveTo(30, 35, 70, 35, 96, 31); q.stroke();
+    q.fillStyle = 'rgba(255,255,255,.75)'; q.beginPath(); q.ellipse(38, 45, 10, 3.2, -.12, 0, 7); q.fill();
+    q.beginPath(); q.ellipse(33, 17, 5, 2, -.5, 0, 7); q.fill();
+    return c;
+  })();
   function frame() {
     g.clearRect(0, 0, W, H);
     ps = ps.filter(p => p.life > 0);
     for (const p of ps) {
       p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life -= p.d; g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c;
       if (p.k === 'h') heart(p.x, p.y, p.s);
+      else if (p.k === 'l') { const w = p.s * 3.4; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.drawImage(LIPS, -w / 2, -w * .31, w, w * .62); g.restore(); }
       else if (p.k === 'e') { g.font = `${p.s * 2.3 | 0}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.ch, p.x, p.y); }
       else { g.beginPath(); g.arc(p.x, p.y, p.s * .45, 0, 7); g.fill(); }
     }
@@ -2754,10 +2770,13 @@ const FX = (() => {
       for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 1.5 + Math.random() * 4; ps.push({ x: xr * W, y: yr * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2.5, g: .09, s: 5 + Math.random() * 9, c, life: 1, d: .012 + Math.random() * .012, k }); }
       if (!raf) raf = requestAnimationFrame(frame);
     },
-    /* em — список смайликов: тогда вместо сердечек падают они (поцелуй: 😘 и 💋, правка Павла) */
+    /* em — список: 'lips' — нарисованные губки, 'h' — сердечко, остальное — смайлик. Без em падают сердечки. */
     rain(c, n = 46, em) {
       if (!W) size();
-      for (let i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * .8, vy: 1.6 + Math.random() * 2.6, g: .01, s: em ? 8 + Math.random() * 9 : 6 + Math.random() * 10, c, life: 1.6, d: .006, k: em ? 'e' : 'h', ch: em ? em[Math.random() * em.length | 0] : '' });
+      for (let i = 0; i < n; i++) {
+        const ch = em ? em[Math.random() * em.length | 0] : 'h', k = ch === 'lips' ? 'l' : ch === 'h' ? 'h' : 'e';
+        ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * .8, vy: 1.6 + Math.random() * 2.6, g: .01, s: k === 'e' ? 8 + Math.random() * 9 : k === 'l' ? 7 + Math.random() * 7 : 6 + Math.random() * 10, c, life: 1.6, d: .006, k, ch, r: (Math.random() - .5) * .6 });
+      }
       if (!raf) raf = requestAnimationFrame(frame);
     },
   };
@@ -3233,7 +3252,7 @@ async function exec(st, tok) {
   if ('cs' in st) { S.vis.cs = !!st.cs; if (!st.cs) S.vis.csimg = null; CSV.set(st.cs); Snd.muffle(false); $('#dialog').hidden = true; await sleep(st.cs ? 900 : 700); return; }
   if ('csimg' in st) { S.vis.csimg = st.csimg; S.vis.csnear = !!st.near; CSV.img(st.csimg, st.near); Snd.sfx('whoosh'); await nap(st.wait || 1100); return; }
   if ('muffle' in st) { Snd.muffle(st.muffle); return; }
-  if (st.csfx === 'kiss') { CSV.flash(); Snd.sfx('kiss'); buzz([30, 60, 30]); [0, 700, 1300].forEach(t => setTimeout(() => { if (tok === runTok) Snd.sfx('heart'); }, t)); setTimeout(() => FX.rain('#9fd4ff', 34, ['😘', '💋', '✨']), 300); await sleep(1600); return; }
+  if (st.csfx === 'kiss') { CSV.flash(); Snd.sfx('kiss'); buzz([30, 60, 30]); [0, 700, 1300].forEach(t => setTimeout(() => { if (tok === runTok) Snd.sfx('heart'); }, t)); setTimeout(() => FX.rain('#ffb3cf', 34, ['lips', 'lips', 'h']), 300); await sleep(1600); return; }
   if ('bg' in st) { setBg(st.bg); Snd.sfx('whoosh'); await nap(450); return; }
   if ('cg' in st) { setCg(st.cg); await nap(st.cg ? 900 : 500); return; }
   if (st.show) { showSprite(st.show, st.e, st.at); await nap(260); return; }
@@ -3393,11 +3412,11 @@ const COACH_START = () => {
   const tab = m => () => { const b = document.querySelector(`#choices .mtabs [data-m="${m}"]`); if (b && !b.classList.contains('on')) b.click(); };
   const ms = Object.keys(MANNERS).filter(m => document.querySelector(`#choices .mtabs [data-m="${m}"]`));
   return [
-    { t: 'Крис ответила на твоё сообщение. Дальше — один вечер с ней в Барселоне. Каждый твой ответ меняет, как она к тебе относится. От ответов зависит, чем кончится вечер: концовок двадцать.' },
+    { t: 'Это сторис Крис. Ответишь интересно — начнётся один вечер с ней в Барселоне. Каждый твой ответ меняет, как она к тебе относится. От ответов зависит, чем кончится вечер: концовок двадцать.' },
     { sel: '#choices .mtabs', t: 'Сверху — манеры, то есть стиль общения. В каждой вкладке свои ответы. Сейчас пролистаю их по очереди.' },
     ...ms.map(m => ({ sel: '#choices', do: tab(m), t: `${MANNERS[m].name}: ${COACH_TAB[m]}` })),
     { sel: '#choices .mtabs', do: tab(S.manner), t: 'Подстраиваться под ситуацию можно: на улице дерзкий, в ресторане умный. В новой сцене манера меняется бесплатно. Но если прыгать туда-сюда в одной сцене, она решит, что ты лицемеришь: минус доверие.' },
-    { sel: '#choices .olist', t: 'Теперь выбирай ответ. Не торопись: сначала читай, что она пишет, — переписку можно листать.' },
+    { sel: '#choices .olist', t: 'А теперь ответь на её сторис: выбери, что ей написать. Не торопись, сначала прочитай, что у неё в сторис.' },
   ];
 };
 const COACH_INTRO = [
@@ -3521,7 +3540,7 @@ async function kissScene(tok, first = 'kiss', second = 'kiss2') {
   if (second) { const k2 = el('div', 'cgk'); k2.style.backgroundImage = `url(${A('cg_' + second)})`; stage.append(k2); requestAnimationFrame(() => k2.classList.add('on')); }
   else { const f = el('div', 'kflash'); stage.append(f); setTimeout(() => f.remove(), 1300); }
   Snd.sfx('kiss'); buzz([30, 60, 30]);
-  setTimeout(() => FX.rain('#ff8fa6', 46, ['😘', '😘', '💋']), 350);
+  setTimeout(() => FX.rain('#ff8fb6', 46, ['lips', 'lips', 'h']), 350);
   await sleep(2100);
 }
 
@@ -3531,7 +3550,7 @@ async function kissSoft(tok) {
   sp.style.transition = 'transform 2.2s cubic-bezier(.35,.05,.35,1)'; sp.style.transformOrigin = '50% 30%'; sp.style.transform = 'scale(1.55) translateY(10%)';
   [0, 650, 1200, 1650].forEach(t => setTimeout(() => { if (tok === runTok) { Snd.sfx('heart'); buzz(18); } }, t));
   await sleep(2100); if (tok !== runTok) return;
-  Snd.sfx('kiss'); buzz([30, 60, 30]); FX.rain('#ff8fa6', 40, ['😘', '😘', '💋']);
+  Snd.sfx('kiss'); buzz([30, 60, 30]); FX.rain('#ff8fb6', 40, ['lips', 'lips', 'h']);
   const f = el('div', 'kflash'); stage.append(f); setTimeout(() => f.remove(), 1300);
   await sleep(1300);
   sp.style.transition = 'transform .9s ease'; sp.style.transform = '';
@@ -4494,7 +4513,7 @@ function preload() {
   for (const a of ['anime', 'pixel']) if (ALT[a].has('k_day_smile')) { const i = new Image(); i.src = `assets/${a}/k_day_smile.webp`; }   // для выбора рисовки
   return first;
 }
-window.__kd = { get S() { return S; }, get meta() { return meta; }, start, title, endGame, tap: onTap, A, ART_FILES,
+window.__kd = { FX, get S() { return S; }, get meta() { return meta; }, start, title, endGame, tap: onTap, A, ART_FILES,
   jump(label, patch) {
     runTok++; tapWaiter = null; if (typing) typing.finish();
     ['#choices', '#mini', '#overlay', '#card', '#title'].forEach(s => { $(s).hidden = true; });
