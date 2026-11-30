@@ -456,7 +456,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 /* ===== кат-сцена «Ночное море»: кино-рамка, синий цвет, зерно, искры, субтитры ===== */
 #csv{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#020814;overflow:hidden}
 #stage.cs #csv{opacity:1}
-#csv .csi{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease}
+/* contain, а не cover (30.11): на высоком экране айфона cover увеличивал кадр так, что лицо уходило под верхнюю полосу; кадр 9:16 по ширине как раз встаёт между полосами */
+#csv .csi{position:absolute;inset:-5%;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0;transition:opacity 1.5s ease}
 #csv .csi.on{opacity:1;animation:kb 16s ease-out forwards}
 #csv .csi.on.near{animation:kbn 9s ease-out forwards}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-1.5%)}}
@@ -487,6 +488,34 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #stage.cs .opt{background:rgba(10,26,52,.66);color:#e8f5ff;border:1px solid rgba(160,215,255,.36);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #stage.cs .opt.key{border-color:rgba(255,216,132,.7);color:#fff3d6}
 #stage.cs .mtabs{background:rgba(6,18,40,.6)}
+/* тёплая кат-сцена: «Танец на площади» (30.11), фонари вместо синей ночи */
+#stage[data-cs="warm"] #csv{background:#140806}
+#stage[data-cs="warm"] #csv .tint{background:radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(22,6,4,.72) 100%),linear-gradient(180deg,rgba(255,170,90,.08),rgba(80,20,40,.2))}
+#stage[data-cs="warm"] #csv .flash{background:radial-gradient(circle at 50% 50%,rgba(255,225,190,.85),rgba(255,150,120,.2) 60%,transparent)}
+#stage[data-cs="warm"] #text{color:#fff4e8;text-shadow:0 2px 10px #000,0 0 26px rgba(80,24,10,.95)}
+#stage[data-cs="warm"] #dialog[data-w="n"] #text{color:#ffd9b0}
+#stage[data-cs="warm"] #name{background:rgba(255,190,130,.18);color:#ffe2c4}
+#stage[data-cs="warm"] #choices{background:linear-gradient(180deg,transparent,rgba(26,8,6,.9) 28%)}
+#stage[data-cs="warm"] #choices .ttl{color:#ffd0a0}
+#stage[data-cs="warm"] #choices .ttl::after{background:linear-gradient(90deg,rgba(255,208,160,.6),transparent)}
+#stage[data-cs="warm"] .opt{background:rgba(52,20,12,.66);color:#fff1e4;border-color:rgba(255,200,150,.36)}
+/* жест пальцем по линии (допсцены 30.11) */
+.trace{position:absolute;inset:0;touch-action:none;background:radial-gradient(ellipse at 50% 55%,transparent 42%,rgba(10,4,12,.5))}
+.trace .tl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trace polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trace .t0{stroke:rgba(255,240,228,.7);stroke-width:4;stroke-dasharray:1 11;filter:drop-shadow(0 0 4px rgba(0,0,0,.6))}
+.trace .t1{stroke:#ffd3df;stroke-width:9;filter:drop-shadow(0 0 9px #ff8fb6)}
+.trace .tdot{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 20%,rgba(255,206,222,.9) 30%,rgba(255,143,182,0) 70%);box-shadow:0 0 24px rgba(255,143,182,.8)}
+.trace .tdot.ghost{opacity:.8;animation:tpulse 1.1s ease-in-out infinite}
+.trace .tend{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;display:grid;place-items:center;color:#ff8fb6;pointer-events:none;animation:tpulse 1.2s ease-in-out infinite}
+.trace .tend svg{width:30px;height:30px;fill:currentColor;filter:drop-shadow(0 0 10px #ff8fb6)}
+@keyframes tpulse{50%{scale:1.22}}
+.trace .tip{position:absolute;left:8%;right:8%;top:11%;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.42);text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 10px #000;font-size:clamp(15px,4.4cqw,19px);
+  animation:tipout .6s ease 4.2s forwards;pointer-events:none}
+.trace.go .tip{animation:tipout .3s ease forwards}   /* подсказка не висит на лице: уходит через 4 с или при первом касании */
+@keyframes tipout{to{opacity:0;translate:0 -8px}}
+.trace .tskip{position:absolute;left:50%;bottom:calc(10% + 8px);translate:-50% 0;font-size:13px;color:#ffe7ee;background:rgba(0,0,0,.4);padding:7px 14px;border-radius:99px}
 @media (prefers-reduced-motion:reduce){.sp.breath,.kbtn,#next.on{animation:none}}
 
 /* v0.4: алмазы, вечера, «Карта вечера», подарки, Зал славы (решения Павла 29.11) */
@@ -602,7 +631,7 @@ a.btn{text-decoration:none;box-sizing:border-box}
   <div id="load"><div>Свидание с Крис<small>загружаю вечер…</small></div></div>
 </div></div>
 <script>
-const ART_FILES = { anime: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], pixel: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_window","cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], orig: ["cs_after","cs_call","cs_close","cs_exit","cs_kiss","cs_refuse","cs_splash","cs_stars","cs_under"] };
+const ART_FILES = { anime: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_trio","cg_window","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], pixel: ["bg_beach","bg_cafe","bg_door","bg_graffiti","bg_home","bg_plaza","bg_roof","bg_street","cg_couch1","cg_couch2","cg_couch3","cg_hands","cg_kiss","cg_kiss2","cg_kiss_door","cg_kiss_roof","cg_kiss_roof2","cg_morning","cg_title","cg_trio","cg_window","cs_after","cs_call","cs_close","cs_d_close","cs_d_end","cs_d_invite","cs_d_laugh","cs_d_react","cs_d_spin","cs_d_waist","cs_exit","cs_kiss","cs_refuse","cs_s_hair","cs_s_jacket","cs_s_lean","cs_s_rail","cs_s_star","cs_s_view","cs_splash","cs_stars","cs_under","k_day_annoyed","k_day_coffee","k_day_coffee_2","k_day_excited","k_day_facepalm","k_day_flirt","k_day_hand","k_day_laugh","k_day_listen","k_day_offended","k_day_pose1","k_day_pose2","k_day_pose3","k_day_sad","k_day_shy","k_day_smile","k_day_surprised","k_day_surprised_2","k_day_think","k_day_whisper","k_day_wink","k_eve_annoyed","k_eve_close","k_eve_dreamy","k_eve_dreamy_2","k_eve_flirt","k_eve_hand","k_eve_laugh","k_eve_offended","k_eve_sad","k_eve_shy","k_eve_smile","k_eve_surprised","k_eve_surprised_2","k_eve_toast","k_home_annoyed","k_home_flirt","k_home_flirt_2","k_home_laugh","k_home_shy","k_home_smile","k_wet_cold","k_wet_cold_2","k_wet_cold_3","k_wet_jacket","k_wet_jacket_2","k_wet_jacket_3","k_wet_laugh","k_wet_shy","k_wet_shy_2","k_wet_shy_3","k_wet_wow","m_laugh","m_smile","m_whisper","mag","mag_back","mag_fan5","mag_fan6","mag_pocket"], orig: ["cs_after","cs_call","cs_close","cs_d_close","cs_d_end","cs_d_invite","cs_d_laugh","cs_d_react","cs_d_spin","cs_d_waist","cs_exit","cs_kiss","cs_refuse","cs_s_hair","cs_s_jacket","cs_s_lean","cs_s_rail","cs_s_star","cs_s_view","cs_splash","cs_stars","cs_under"] };
 const CATALOG = {
   "_": "Единый список цен и товаров: его читает и игра (build.sh вшивает в index.html как CATALOG), и сервер оплаты. Решения Павла 29.11.2026, см. design/МОНЕТИЗАЦИЯ-ИТОГ.md. Названия и описания тарифов — его тексты для сайта продажи (29.11), их же показывает игра; short — короткое имя для тесных мест в игре. Цены в евроцентах, НДС включён. sp у подарков — сколько искры подарок даёт, если подарить во время свидания (решение Павла 30.11: подарок даёт искру, обычный до +15, самый дорогой +20; лестница по цене — моя, чтобы дорогой подарок не был хуже кофе).",
   "currency": "EUR",
@@ -813,9 +842,11 @@ const ENDINGS = {
   gent:       { n: 13, title: 'Джентльмен', art: 'bg_door', sprite: 'k_eve_surprised', secret: true,
                 text: 'Она позвала подняться. Ты сказал: «Сегодня — нет. Хочу, чтобы было завтра». Она стояла у двери ещё минуту. Потом написала: «Ты только что стал опаснее в десять раз».',
                 verdict: '«Он ОТКАЗАЛСЯ. Марта, я, кажется, влипла».', hint: 'Иногда лучший ход — уйти. Но сначала надо, чтобы позвали.' },
-  trio:       { n: 14, title: 'Втроём', art: 'bg_home', sprite: 'm_laugh', secret: true,
-                text: 'Марта приехала через двенадцать минут. С вином и коробкой. Вы втроём не спали до шести утра. Играли в «Монополию». Марта обанкротила тебя трижды, Крис отжала вокзал.',
-                verdict: '«Он продержался с нами обеими до шести утра. Марта, не начинай».', hint: 'Возьми номер подруги и доведи шутку «втроём» до конца. Если хватит наглости и веселья.' },
+  /* «Втроём» по-настоящему (Павел 30.11: «если реально приедет подруга и они реально займутся сексом втроём… похожим образом на прошлое»).
+     Как «До утра» — намёком: запотевшее окно, но ладоней на стекле три (cg_trio). Без откровенного. Раньше здесь была «Монополия». */
+  trio:       { n: 14, title: 'Втроём', art: 'cg_trio', secret: true,
+                text: 'Марта, оказывается, ждала за углом. С вином и «Монополией». «Монополию» так и не распечатали. Утром на полу нашлись три бокала, две пары каблуков и твой носок. Второй носок не нашёлся до сих пор.',
+                verdict: '«Марта, это была твоя идея. Не спорь. Ладно, моя. И никому ни слова».', hint: 'Возьми номер подруги и доведи шутку «втроём» до конца. Если хватит наглости и веселья.' },
   taxi240:    { n: 15, title: 'Такси в 2:40', art: 'bg_home', sprite: 'k_home_smile',
                 text: 'Ты торопился. Дважды. Она не обиделась — поцеловала в щёку и вызвала тебе такси. «Ты мне нравишься. Но у меня свои скорости». Таксист всю дорогу молчал с пониманием.',
                 verdict: '«Хороший. Но куда он так летел? Я же никуда не убегала».', hint: 'У неё дома: жми на газ, когда она отодвигается.' },
@@ -890,7 +921,7 @@ const CHATS = {
       ['Лёха', 'Оставьте человека. Он занят'],
     ], after: {
       night:    [['Ты', '☕🥐'], ['Тоха', 'ПОЛТОС ТВОЙ. Но я требую подробностей'], ['Лёха', 'Не требуй. Молодец, брат']],
-      trio:     [['Ты', 'Нас было трое. До шести утра'], ['Санёк', 'ЧТО'], ['Ты', '«Монополия». Я банкрот'], ['Тоха', 'Саня упал со стула и лежит']],
+      trio:     [['Ты', 'Нас было трое. До шести утра'], ['Санёк', 'В «Монополию»?'], ['Ты', 'Её так и не распечатали'], ['Санёк', 'ЧТО'], ['Тоха', 'Саня упал со стула и лежит'], ['Лёха', 'Брат. Легенда. Но теперь у тебя две проблемы, и они подруги']],
       shoulder: [['Ты', 'Она уснула у меня на плече. Не шевелюсь'], ['Лёха', 'Вот это и есть любовь, пацаны'], ['Санёк', 'Это остеохондроз']],
       sleepy:   [['Ты', 'Сделал массаж. Уснула'], ['Санёк', 'В СМЫСЛЕ УСНУЛА'], ['Лёха', 'Она тебе позвонит. Зуб даю']],
       taxi240:  [['Ты', 'Еду в такси'], ['Тоха', 'Один?'], ['Ты', 'С водителем'], ['Лёха', 'Говорил же: не гони']],
@@ -2112,7 +2143,14 @@ final_door: [
     { t: 'А Марту позовём?', tag: 'Втроём', if: S => S.f.trioOk, then: [
       ['k', 'surprised', 'Ты серьёзно?'],
       ['k', 'laugh', '…Марта! Он спросил! Ты проиграла!'],
-      ['n', 'Из-за угла выходит Марта с бутылкой и большой плоской коробкой. Она, оказывается, ждала.'],
+      ['n', 'Из-за угла выходит Марта с бутылкой вина и большой плоской коробкой. Она, оказывается, ждала.'],
+      ['m', 'laugh', 'Я взяла «Монополию». На всякий случай.'],
+      ['k', 'flirt', 'На какой ещё случай?'],
+      ['m', 'whisper', 'На тот, если вы окажетесь скучными.'],
+      ['n', 'Они переглядываются. Потом обе смотрят на тебя. Дверь закрывается.'],
+      { hide: 'kris' }, { hide: 'marta' }, { cg: 'trio' }, { wait: 2600 },
+      ['n', 'Дальше — как в «Титанике». Только рук на стекле было три.'],
+      ['n', '«Монополию» так и не распечатали.'],
       { ending: 'trio' } ] },
     { t: 'Сегодня — нет. Хочу, чтобы было завтра', tag: 'Уйти красиво', then: [
       ['k', 'surprised', '…Что?'],
@@ -2245,30 +2283,84 @@ toxic: [
 
 };
 /* Допсцена «Танец на площади». Лежит отдельно от story2.js: в сборке с сервером (./build.sh server) этого файла в странице нет,
-   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить. */
+   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить.
+   С 30.11 — кат-сцена от первого лица в тёплом свете фонарей (Павел: «как с бассейном», рука на талии обязательно, она реагирует, он смущается).
+   Кадры cs_d_*, жест { mini: 'trace' } — игрок сам ведёт пальцем руку к её талии, выбор { pick } без развилок и подсказок. */
 STORY.x_dance = [
   ['n', 'У фонтана садится гитарист и начинает что-то медленное. Крис останавливается на полуслове.'],
-  ['k', 'excited', 'О нет. Это же моя песня. Пойдём.'],
-  ['me', 'Куда?'],
-  ['k', 'hand', 'Танцевать. Прямо тут. Не смотри так, нас тут никто не знает.'],
-  ['n', 'Ты не умеешь. Она, как выясняется, тоже. Вы топчетесь по кругу и наступаете друг другу на ноги.'],
-  ['k', 'laugh', 'Ты ведёшь или я? Кто-то из нас должен вести!'],
-  ['n', 'Туристы снимают вас на телефоны. Старушка на скамейке показывает большой палец.'],
+  { cs: 'warm' }, { music: 'love' },
+  { csimg: 'd_invite', wait: 1500 },
+  ['k', 'excited', 'О нет. Это же моя песня. Пойдём танцевать.'],
+  ['me', 'Я не умею.'],
+  ['k', 'laugh', 'Я тоже. Идеальная пара. Давай руку.'],
+  ['n', 'Она тянет тебя на середину площади и останавливается. Ждёт. Теперь твой ход.'],
+  { mini: 'trace', hint: 'Положи руку ей на талию: веди пальцем по линии', path: [[88, 92], [80, 84], [70, 77], [61, 71]] },
+  { csimg: 'd_waist', near: true, wait: 1400 },
+  ['n', 'Ты кладёшь руку ей на талию. Она замирает и смотрит вниз, на твою ладонь.'],
+  { csimg: 'd_react', near: true, wait: 1300 },
+  ['k', 'flirt', 'Смело.'],
+  ['k', 'shy', 'Ну? Веди, раз начал.'],
+  { pick: { title: 'Танец', opts: [
+    { t: '«Прости… я первый раз так»', tag: 'Смутиться', then: [
+      { csimg: 'd_laugh', wait: 1200 },
+      ['k', 'laugh', 'Ты покраснел! Ты правда покраснел!'],
+      ['n', 'От этого ты краснеешь ещё сильнее. Ей это, кажется, очень нравится.'],
+      ['k', 'smile', 'Не бойся. Я тоже первый раз танцую посреди площади с незнакомцем.'] ] },
+    { t: '«Я веду. Просто доверься»', tag: 'Вести', then: [
+      ['n', 'Ты делаешь шаг. Она делает шаг. Получается. Почти.'],
+      ['k', 'shy', '…Ладно. Веди.'] ] },
+    { t: 'Покружить её', tag: 'Покружить', then: [
+      { csimg: 'd_spin', wait: 1200 },
+      ['n', 'Она кружится под твоей рукой. Волосы разлетаются, куртка тоже.'],
+      ['k', 'laugh', 'Ещё! Ещё раз! Нет, стой, у меня кружится голова!'] ] },
+  ] } },
+  { csimg: 'd_close', near: true, wait: 1500 },
+  ['n', 'Песня медленная. Она кладёт голову тебе на грудь. Вы почти не двигаетесь.'],
+  ['k', 'shy', 'Только не наступи мне на ногу. Момент испортишь.'],
+  ['n', 'Ты наступаешь. Она смеётся тебе в рубашку.'],
+  { csimg: 'd_end', wait: 1400 },
+  ['n', 'Гитарист доигрывает и кивает вам, как старым знакомым. Туристы хлопают.'],
   ['k', 'shy', 'Всё, хватит. А то я привыкну.'],
-  ['n', 'Гитарист кивает вам, как старым знакомым.'],
+  { cs: false }, { music: 'eve' },
   { ret: true },
 ];
 /* Допсцена «Звёзды над крышей». Лежит отдельно от story2.js: в сборке с сервером (./build.sh server) этого файла в странице нет,
-   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить. */
+   сервер отдаёт его только тем, у кого сцена открыта или есть VIP. На шкалы, флаги и концовки не влияет. Текст выдуман — Кристине проверить.
+   С 30.11 — кат-сцена от первого лица (Павел: выйти к перилам крыши, посмотреть на вид, романтическое касание, «интерактивный в том числе»).
+   Кадры cs_s_*, выбор { pick }, жест { mini: 'trace' } — игрок сам убирает ей прядь за ухо. */
 STORY.x_stars = [
   ['n', 'На соседних столиках гасят свечи. Над крышей проступает небо.'],
+  ['k', 'dreamy', 'Пойдём к краю. Отсюда звёзд не видно.'],
+  { cs: true }, { music: 'night' },
+  { csimg: 's_rail', wait: 1500 },
+  ['n', 'Она встаёт из-за стола и идёт к перилам. Оглядывается: идёшь?'],
+  { csimg: 's_view', wait: 1700 },
+  ['n', 'Внизу вся Барселона. Саграда светится, как торт на день рождения.'],
+  { csimg: 's_star', near: true, wait: 1400 },
   ['k', 'dreamy', 'Смотри. Вон та, яркая. В детстве я думала, что это моя личная звезда.'],
   ['me', 'А теперь?'],
   ['k', 'smile', 'А теперь знаю, что это самолёт на Майорку. Но привычка осталась.'],
-  ['n', 'Она запрокидывает голову. Ты смотришь не на небо.'],
+  ['n', 'Ветер бросает ей прядь на лицо. Она не замечает. Ты замечаешь.'],
+  { pick: { title: 'Под звёздами', opts: [
+    { t: 'Убрать прядь ей за ухо', tag: 'Прядь', then: [
+      { mini: 'trace', hint: 'Убери прядь ей за ухо: веди пальцем по линии', path: [[42, 27], [33, 28], [24, 32], [16, 37]] },
+      { csimg: 's_hair', near: true, wait: 1500 },
+      ['n', 'Ты убираешь прядь ей за ухо. Медленно. Она закрывает глаза.'],
+      ['k', 'shy', '…Так нечестно. Я тут про звёзды, а ты…'] ] },
+    { t: 'Накинуть ей пиджак на плечи', tag: 'Пиджак', then: [
+      { csimg: 's_jacket', wait: 1400 },
+      ['k', 'smile', 'Я не замёрзла.'],
+      ['n', 'Но пиджак она запахивает обеими руками.'],
+      ['k', 'shy', 'Ладно. Чуть-чуть замёрзла.'] ] },
+    { t: 'Ничего не делать. Просто стоять рядом', tag: 'Рядом', then: [
+      ['n', 'Вы молчите. Это хорошее молчание: в нём не надо ничего придумывать.'] ] },
+  ] } },
+  { csimg: 's_lean', wait: 1600 },
+  ['n', 'Она кладёт голову тебе на плечо. Город внизу шумит, а здесь тихо.'],
   ['k', 'shy', 'Ты не туда смотришь.'],
   ['me', 'Туда.'],
   ['k', 'flirt', 'Ладно. Засчитано.'],
+  { cs: false }, { music: 'eve' },
   { ret: true },
 ];
 /* ====== ЗАПИСИ КРИСТИНЫ: черновики текстов ======
@@ -2300,7 +2392,7 @@ const KRIS_REC = {
   end_kiss_taxi:  { kind: 'voice', file: null, t: 'Поцелуй был. Такси тоже. Я не жалею. А ты?' },
   end_second:     { kind: 'voice', file: null, t: 'Я сама позвала тебя второй раз. Запомни этот день, со мной такое редко.' },
   end_gent:       { kind: 'voice', file: null, t: 'Ты отказался подняться. Я до сих пор стою у двери и не понимаю, что это было. Красиво.' },
-  end_trio:       { kind: 'voice', file: null, t: 'До шести утра. Втроём. Только никому не рассказывай, кто в итоге выиграл.' },
+  end_trio:       { kind: 'voice', file: null, t: 'Нет, в «Монополию» мы так и не сыграли. И нет, я не буду это комментировать. Марта тоже.' },
   end_taxi240:    { kind: 'voice', file: null, t: 'Куда ты так летел? Я же никуда не убегала. В следующий раз медленнее.' },
   end_shoulder:   { kind: 'voice', file: null, t: 'Три часа не шевелился, чтобы меня не разбудить. Вот это, между прочим, и есть романтика.' },
   end_sleepy:     { kind: 'voice', file: null, t: 'Я уснула на шестой минуте массажа. Это лучший комплимент, который я умею делать.' },
@@ -2588,6 +2680,10 @@ const IMAGES = ['cg_title', 'bg_cafe', 'bg_street', 'bg_graffiti', 'bg_plaza', '
   ...Object.entries(OUTFIT).flatMap(([o, l]) => l.map(e => `k_${o}_${e}`)),
   /* вторые и третьи версии эмоций (по фото Кристины 29.11): игра показывает их по очереди, когда эмоция повторяется */
   'k_wet_cold_2', 'k_wet_cold_3', 'k_wet_shy_2', 'k_wet_shy_3', 'k_wet_jacket_2', 'k_wet_jacket_3', 'k_day_coffee_2', 'k_eve_dreamy_2', 'k_home_flirt_2',
+  /* кат-сцены допсцен за алмазы (30.11): «Танец на площади» (cs_d_*, тёплый свет) и «Звёзды над крышей» (cs_s_*). Грузятся, только когда сцена пошла. */
+  'cs_d_invite', 'cs_d_waist', 'cs_d_react', 'cs_d_laugh', 'cs_d_spin', 'cs_d_close', 'cs_d_end',
+  'cs_s_rail', 'cs_s_view', 'cs_s_star', 'cs_s_hair', 'cs_s_jacket', 'cs_s_lean',
+  'cg_trio',   // концовка «Втроём»: три ладони на запотевшем окне (Павел 30.11)
   /* кат-сцена «Ночное море» (аниме, синий ночной цвет) */
   'cs_call', 'cs_splash', 'cs_under', 'cs_stars', 'cs_exit', 'cs_close', 'cs_kiss', 'cs_after', 'cs_refuse',
   /* поцелуи в ресторане и у двери, удивление по её фото (29.11) */
@@ -2925,7 +3021,7 @@ function applyVis() {
 /* ---------- кат-сцена: кино-рамка, смена кадров, плывущие искры ---------- */
 const CSV = (() => {
   const v = $('#csv'), L = v.querySelectorAll('.csi'), cv = v.querySelector('canvas'), g = cv.getContext('2d');
-  let on = false, raf = 0, top = 0, ps = [], W = 0, H = 0;
+  let on = false, raf = 0, top = 0, ps = [], W = 0, H = 0, warm = false;
   function size() { const r = stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
   function frame(t) {
     if (!on) { raf = 0; g.clearRect(0, 0, W, H); return; }
@@ -2933,14 +3029,15 @@ const CSV = (() => {
     for (const p of ps) {
       p.y -= p.v; p.x += Math.sin(t / 1300 + p.ph) * .25; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
       const a = .25 + .55 * (.5 + .5 * Math.sin(t / 420 + p.ph));
-      g.fillStyle = `rgba(${p.w ? '255,236,190' : '170,225,255'},${a})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+      g.fillStyle = `rgba(${p.w ? '255,236,190' : warm ? '255,168,196' : '170,225,255'},${a})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
     }
     raf = requestAnimationFrame(frame);
   }
   return {
+    /* onNow: true — синяя ночь («Ночное море», крыша), 'warm' — тёплые фонари (танец на площади) */
     set(onNow) {
-      on = !!onNow; stage.classList.toggle('cs', on);
-      if (on) { size(); ps = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .4, r: .6 + Math.random() * 1.9, ph: Math.random() * 7, w: Math.random() < .25 })); if (!raf) raf = requestAnimationFrame(frame); }
+      on = !!onNow; warm = onNow === 'warm'; stage.classList.toggle('cs', on); stage.dataset.cs = warm ? 'warm' : '';
+      if (on) { size(); ps = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .4, r: .6 + Math.random() * 1.9, ph: Math.random() * 7, w: Math.random() < (warm ? .6 : .25) })); if (!raf) raf = requestAnimationFrame(frame); }
       else { L.forEach(l => l.classList.remove('on')); }
     },
     img(name, near) {
@@ -3108,7 +3205,7 @@ function choose(c, tok, title) {
     }
     box.append(list);
     /* подсказка за алмаз: подсвечивает самый сильный ответ (идея Кристины про «ключевой ответ»). Первый раз бесплатно. */
-    if (c.id !== 'sig' && !c.dm) {
+    if (c.id !== 'sig' && !c.dm && !c.free) {
       const hb = el('button', 'hintb', Eco.vip() ? `${ic('gem')} Подсказка` : Eco.a.free.hint ? `${ic('gem')} Подсказка · первый раз бесплатно` : `${ic('gem')} Подсказка · ${COST.hint}`);
       hb.onclick = e => { e.stopPropagation(); Snd.init(); spend('hint', () => {
         const pool = c.styled ? Object.entries(c.styled).flatMap(([m, l]) => visible(l).map(o => [m, o])) : [];
@@ -3249,7 +3346,9 @@ async function exec(st, tok) {
   }
   if (st.choice) return doChoice(st.choice, tok);
   /* кат-сцена: обрабатывается раньше общего wait — у смены кадра свой параметр wait */
-  if ('cs' in st) { S.vis.cs = !!st.cs; if (!st.cs) S.vis.csimg = null; CSV.set(st.cs); Snd.muffle(false); $('#dialog').hidden = true; await sleep(st.cs ? 900 : 700); return; }
+  /* выбор внутри допсцены: без снимка, развилки, подсказки и счёта вариантов (текст допсцен приходит с сервера отдельно) */
+  if (st.pick) { const { o } = await choose({ id: 'pick', title: st.pick.title, opts: st.pick.opts, free: true }, tok); if (tok !== runTok) return 'dead'; if (o.then) return block(o.then, tok); return; }
+  if ('cs' in st) { S.vis.cs = st.cs || false; if (!st.cs) S.vis.csimg = null; CSV.set(st.cs); Snd.muffle(false); $('#dialog').hidden = true; await sleep(st.cs ? 900 : 700); return; }
   if ('csimg' in st) { S.vis.csimg = st.csimg; S.vis.csnear = !!st.near; CSV.img(st.csimg, st.near); Snd.sfx('whoosh'); await nap(st.wait || 1100); return; }
   if ('muffle' in st) { Snd.muffle(st.muffle); return; }
   if (st.csfx === 'kiss') { CSV.flash(); Snd.sfx('kiss'); buzz([30, 60, 30]); [0, 700, 1300].forEach(t => setTimeout(() => { if (tok === runTok) Snd.sfx('heart'); }, t)); setTimeout(() => FX.rain('#ffb3cf', 34, ['lips', 'lips', 'h']), 300); await sleep(1600); return; }
@@ -3273,7 +3372,7 @@ async function exec(st, tok) {
   if (st.chat) return chat(st.chat, tok);
   if (st.chapter != null) return chapterCard(st.chapter, tok);
   if (st.summary != null) return summary(st.summary, tok);
-  if (st.mini) { $('#dialog').hidden = true; const r = await MINI[st.mini](tok); if (tok !== runTok) return 'dead'; S.m[st.mini] = r; return; }
+  if (st.mini) { $('#dialog').hidden = true; const r = await MINI[st.mini](tok, st); if (tok !== runTok) return 'dead'; S.m[st.mini] = r; return; }
   if (st.distract) return distract(st.distract, tok);
   if (st.kissfx) return st.kissfx === 'soft' ? kissSoft(tok) : st.kissfx === 'roof' ? kissScene(tok, 'kiss_roof', 'kiss_roof2') : st.kissfx === 'door' ? kissScene(tok, 'kiss_door', null) : kissScene(tok);
   if (st.extra) return extraScene(st.extra, tok);
@@ -3286,6 +3385,11 @@ async function exec(st, tok) {
 const MAX_OFFERS = 2;
 let NAMED = {};
 const loadNamed = () => BK.hall().then(h => { NAMED = h.named || {}; }).catch(() => {});
+const csFrames = (l, acc = new Set()) => { for (const st of l || []) if (st && typeof st === 'object' && !Array.isArray(st)) {
+  if (st.csimg) acc.add(st.csimg);
+  for (const k of ['then', 'else']) if (st[k]) csFrames(st[k], acc);
+  if (st.pick) st.pick.opts.forEach(o => csFrames(o.then, acc));
+} return [...acc]; };
 async function extraScene(id, tok) {
   const X = EXTRAS[id]; if (!X) return;
   /* С сервером текста сцены в странице нет: его отдаёт BK.scene(id) тем, у кого сцена открыта. Не пришёл — сцену не показываем. */
@@ -3294,6 +3398,7 @@ async function extraScene(id, tok) {
     const ok = await ready(); if (tok !== runTok) return 'dead';
     if (!ok) { if (fresh) toast(`${ic('heart')}<div><small>Допсцена куплена</small>Она откроется, когда появится связь</div>`); return; }
     if (!fresh) floatChip('Допсцена', 'var(--gold)');
+    csFrames(STORY[X.scene]).forEach(n => { const i = new Image(); i.src = A('cs_' + n); });   // кадры кат-сцены — сразу все, пока идёт первая реплика
     S.stack.push({ label: X.scene, i: 0 }); return 'jump';
   };
   if (Eco.vip() || Eco.a.scenes[id]) return play(false);
@@ -3727,6 +3832,58 @@ const MINI = {
       const down = e => { e.preventDefault(); if (over || held) return; Snd.init(); held = true; t0 = performance.now(); btn.classList.add('hold'); beat(); requestAnimationFrame(frame); };
       function up() { if (!held || over) return; btn.classList.remove('hold'); end(p < .68 ? 'early' : p <= .86 ? 'perfect' : 'late'); }
       btn.addEventListener('pointerdown', down); window.addEventListener('pointerup', up); btn.addEventListener('pointercancel', up);
+    });
+  },
+
+  /* Жест пальцем по линии (допсцены 30.11): положить руку ей на талию, убрать прядь за ухо. st.path — точки в процентах сцены,
+     st.hint — подсказка. Проиграть нельзя: через 9 с появляется «Не получается? Дальше». Результат: 'ok' | 'skip'. */
+  trace(tok, st) {
+    return new Promise(res => {
+      const m = $('#mini'); m.hidden = false; setHud(false);
+      const P = st.path || [[24, 80], [36, 66], [54, 60], [68, 50]], N = 64;
+      m.innerHTML = `<div class="trace"><div class="tip">${esc(st.hint || 'Веди пальцем по линии')}</div><svg class="tl" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="t0"/><polyline class="t1"/></svg>
+        <i class="tdot"></i><i class="tend">${ic('heart')}</i><button class="tskip" hidden>Не получается? Дальше</button></div>`;
+      const box = m.querySelector('.trace'), t0 = box.querySelector('.t0'), t1 = box.querySelector('.t1'), dot = box.querySelector('.tdot'), endI = box.querySelector('.tend'), sk = box.querySelector('.tskip');
+      /* плавная линия через точки (сплайн Катмулла — Рома), N+1 точка */
+      const pts = [];
+      for (let i = 0; i <= N; i++) {
+        const u = i / N * (P.length - 1), k = Math.min(P.length - 2, Math.floor(u)), f = u - k;
+        const p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)];
+        const cr = (a, b, c, d) => .5 * (2 * b + (-a + c) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (-a + 3 * b - 3 * c + d) * f * f * f);
+        pts.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]);
+      }
+      const str = l => l.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+      const place = (e, i) => { e.style.left = pts[i][0] + '%'; e.style.top = pts[i][1] + '%'; };
+      let prog = 0, over = false, ghost = 0, started = false, down = false;
+      const draw = () => { t1.setAttribute('points', str(pts.slice(0, prog + 1))); place(dot, prog); };
+      t0.setAttribute('points', str(pts)); place(endI, N); draw();
+      /* подсказка: светлячок сам пробегает линию, пока игрок не коснулся */
+      const gh = now => { if (over || started || tok !== runTok) return; place(dot, Math.floor((now / 1800 % 1) * N)); ghost = requestAnimationFrame(gh); };
+      dot.classList.add('ghost'); ghost = requestAnimationFrame(gh);
+      const sT = setTimeout(() => { if (!over) sk.hidden = false; }, 9000);
+      function fin(ok) {
+        if (over) return; over = true; cancelAnimationFrame(ghost); clearTimeout(sT);
+        if (ok) { Snd.sfx('great'); buzz([20, 40, 20]); FX.burst(pts[N][0] / 100, pts[N][1] / 100, '#ffc2d4', 24); }
+        setTimeout(() => { m.hidden = true; m.innerHTML = ''; setHud(true); res(ok ? 'ok' : 'skip'); }, ok ? 500 : 0);
+      }
+      const move = e => {
+        if (over || tok !== runTok) return;
+        const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, asp = r.height / r.width;
+        let best = -1, bd = 1e9;
+        for (let i = prog; i <= Math.min(N, prog + 10); i++) { const dx = pts[i][0] - x, dy = (pts[i][1] - y) * asp, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+        if (best > prog && bd < 16 * 16) {
+          if ((best >> 3) > (prog >> 3)) { Snd.sfx('tap'); buzz(6); }
+          prog = best; draw(); if (prog >= N - 1) { prog = N; draw(); fin(true); }
+        }
+      };
+      box.addEventListener('pointerdown', e => {
+        if (e.target === sk) return; Snd.init(); down = true;
+        if (!started) { started = true; box.classList.add('go'); cancelAnimationFrame(ghost); dot.classList.remove('ghost'); draw(); }
+        try { box.setPointerCapture(e.pointerId); } catch (err) {} move(e);
+      });
+      box.addEventListener('pointermove', e => { if (down) move(e); });
+      box.addEventListener('pointerup', () => { down = false; }); box.addEventListener('pointercancel', () => { down = false; });
+      sk.onclick = e => { e.stopPropagation(); Snd.sfx('tap'); fin(false); };
     });
   },
 
@@ -4501,7 +4658,7 @@ const loadRank = f => { const i = LOAD_ORDER.findIndex(p => f.startsWith(p)); re
 let loadTok = 0;
 function preloadArt() {   // очередь загрузки в текущей рисовке; при смене рисовки старая очередь бросается
   const tk = ++loadTok, seen = new Set();
-  const q = IMAGES.filter(f => f !== 'cg_title' && (!curArt() || !/_\d$/.test(f) || ALT[curArt()].has(f))).sort((a, b) => loadRank(a) - loadRank(b)).map(A).filter(u => !seen.has(u) && seen.add(u));
+  const q = IMAGES.filter(f => f !== 'cg_title' && !/^cs_[ds]_/.test(f) && (!curArt() || !/_\d$/.test(f) || ALT[curArt()].has(f))).sort((a, b) => loadRank(a) - loadRank(b)).map(A).filter(u => !seen.has(u) && seen.add(u));
   const next = () => { if (tk !== loadTok) return; const u = q.shift(); if (!u) return; const i = new Image(); i.onload = i.onerror = next; i.src = u; };
   for (let k = 0; k < 4; k++) next();
 }
